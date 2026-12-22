@@ -70,13 +70,18 @@ export class Course {
   /** Put the learner's own corrections on top of the bundled data. */
   applyCorrections(list) {
     for (const c of list || []) {
-      const w = this.words.get(c.id) || this.sentences.get(c.id);
+      const isWord = this.words.has(c.id);
+      const w = isWord ? this.words.get(c.id) : this.sentences.get(c.id);
       if (!w) continue;
       if (c.lo && c.lo !== w.lo) {
-        if (this.words.has(c.id)) this.renameToken(w.lo, c.lo);
+        // a sentence is only swapped in if every word in it is one the app knows;
+        // otherwise the fix is kept for the correction tool
+        if (!isWord && !wordsOf(c.lo).every((t) => this.lookup(t))) continue;
+        if (isWord) this.renameToken(w.lo, c.lo);
         w.lo = c.lo;
+        if (!isWord) delete w.orders;
       }
-      if (c.rom) w.rom = c.rom;
+      if (c.rom && isWord) w.rom = c.rom;
       if (c.en && c.en !== w.en) { w.en = c.en; }
       w.corrected = true;
     }

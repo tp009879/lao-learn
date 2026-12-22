@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lao Learn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Learn to speak everyday Lao, a few minutes at a time.">
+<meta name="theme-color" content="#fff7e6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lao Learn">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="preload" href="./fonts/baloo2-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/lao-looped-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/app.css">
+<script>
+// set the colours before anything is drawn, so dark mode does not flash
+try { var s = JSON.parse(localStorage.getItem('lao-learn') || '{}').settings || {}; var d = s.theme === 'dark' || (s.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = d ? 'dark' : 'light'; } catch (e) {}
+</script>
+<script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<div id="splash"><img src="./icons/icon-192.png" alt="" width="96" height="96"></div>
+<div id="screen"></div>
+<nav id="tabs" aria-label="Main"></nav>
+<noscript>Lao Learn needs JavaScript to run.</noscript>
+</body>
+</html>

@@ -3,9 +3,9 @@
   "dialect": "Vientiane",
   "units": 12,
   "names": {
-    "ແອນນາ": { "en": "Anna", "rom": "ɛ̌ɛn-náa" },
-    "ສົມສັກ": { "en": "Somsak", "rom": "sǒm-sák" },
-    "ມະນີ": { "en": "Manee", "rom": "ma-níi" }
+    "ແອນນາ": {"en": "Anna", "rom": "ɛ̌ɛn-náa"},
+    "ສົມສັກ": {"en": "Somsak", "rom": "sǒm-sák"},
+    "ມະນີ": {"en": "Manee", "rom": "ma-níi"}
   },
   "similar": [
     ["ເຮືອນ", "ກັບບ້ານ"],
