@@ -1,0 +1,94 @@
+{
+  "id": 4,
+  "title": "Numbers and Money",
+  "icon": "money-bag",
+  "color": "blue",
+  "blurb": "Count from 0 to 1,000, ask prices, bargain a little",
+  "tips": [
+    {"title": "Numbers stack up neatly", "body": "10 is ສິບ. 13 is ສິບສາມ (ten-three). 30 is ສາມສິບ (three-ten). 35 is ສາມສິບຫ້າ. The odd ones: 20 is ຊາວ, and a final \"one\" is ເອັດ, as in 11 ສິບເອັດ and 21 ຊາວເອັດ."},
+    {"title": "Kip prices are big", "body": "Prices are in thousands of kip. 30,000 is ສາມສິບພັນ, \"thirty thousand\"."},
+    {"title": "ໄດ້ at the end means \"can\"", "body": "ຫຼຸດໄດ້ບໍ is \"reduce, can?\", so \"Can you lower the price?\" Answer ໄດ້ for yes, ບໍ່ໄດ້ for no."}
+  ],
+  "lessons": [
+    {"id": "4-1", "title": "One to five", "words": ["nueng", "sawawng", "saam", "sii", "haa", "luuk"], "sentences": ["s04-01", "s04-02", "s04-03"], "talks": ["t04-01"]},
+    {"id": "4-2", "title": "Six to ten", "words": ["hok", "jet", "paeaet", "kao", "sip"], "sentences": ["s04-04", "s04-05", "s04-06", "s04-07"], "talks": ["t04-02"]},
+    {"id": "4-3", "title": "Big numbers", "words": ["suun", "et", "saao", "hawawi", "phan"], "sentences": ["s04-08", "s04-09", "s04-10", "s04-11", "s04-12", "s04-13"], "talks": ["t04-03"]},
+    {"id": "4-4", "title": "How much is it?", "words": ["thaodai", "laakhaa", "kiip", "ngoen", "an"], "sentences": ["s04-14", "s04-15", "s04-16", "s04-17"], "talks": ["t04-04"]},
+    {"id": "4-5", "title": "Buying and bargaining", "words": ["phaeaeng", "thueuek", "sueue2", "khaai", "dai", "lut"], "sentences": ["s04-18", "s04-19", "s04-20", "s04-21"], "talks": ["t04-05"]}
+  ],
+  "words": [
+    {"id": "nueng", "lo": "ໜຶ່ງ", "rom": "nʉng", "en": "one", "alt": ["1"], "pos": "num", "pic": "keycap-1", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "sawawng", "lo": "ສອງ", "rom": "sɔ̌ɔng", "en": "two", "alt": ["2"], "pos": "num", "pic": "keycap-2", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "saam", "lo": "ສາມ", "rom": "sǎam", "en": "three", "alt": ["3"], "pos": "num", "pic": "keycap-3", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "sii", "lo": "ສີ່", "rom": "sii", "en": "four", "alt": ["4"], "pos": "num", "pic": "keycap-4", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "haa", "lo": "ຫ້າ", "rom": "hàa", "en": "five", "alt": ["5"], "pos": "num", "pic": "keycap-5", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "luuk", "lo": "ລູກ", "rom": "lûuk", "en": "child (son or daughter)", "alt": ["child", "children", "kid", "kids"], "pos": "noun", "pic": "baby", "note": "Your own child, of any age.", "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
+    {"id": "hok", "lo": "ຫົກ", "rom": "hók", "en": "six", "alt": ["6"], "pos": "num", "pic": "keycap-6", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "jet", "lo": "ເຈັດ", "rom": "jét", "en": "seven", "alt": ["7"], "pos": "num", "pic": "keycap-7", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "paeaet", "lo": "ແປດ", "rom": "pɛ̀ɛt", "en": "eight", "alt": ["8"], "pos": "num", "pic": "keycap-8", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "kao", "lo": "ເກົ້າ", "rom": "kâo", "en": "nine", "alt": ["9"], "pos": "num", "pic": "keycap-9", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "sip", "lo": "ສິບ", "rom": "síp", "en": "ten", "alt": ["10"], "pos": "num", "pic": "keycap-10", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "suun", "lo": "ສູນ", "rom": "sǔun", "en": "zero", "alt": ["0"], "pos": "num", "pic": "keycap-0", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "et", "lo": "ເອັດ", "rom": "ét", "en": "one (after ten)", "alt": ["one"], "pos": "num", "pic": "keycap-1", "picHint": true, "note": "Used instead of ໜຶ່ງ at the end of 11, 21, 31…", "status": "unverified", "src": ["Wiktionary"]},
+    {"id": "saao", "lo": "ຊາວ", "rom": "sáao", "en": "twenty", "alt": ["20"], "pos": "num", "pic": "backhand-index-pointing-up", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "hawawi", "lo": "ຮ້ອຍ", "rom": "hɔ̂ɔi", "en": "hundred", "alt": ["100"], "pos": "num", "pic": "hundred-points", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "phan", "lo": "ພັນ", "rom": "phán", "en": "thousand", "alt": ["1000", "1,000"], "pos": "num", "pic": "bar-chart", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "thaodai", "lo": "ເທົ່າໃດ", "rom": "thao-dǎi", "en": "how much", "pos": "q", "pic": "thinking-face", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Preply"]},
+    {"id": "laakhaa", "lo": "ລາຄາ", "rom": "láa-kháa", "en": "price", "alt": ["cost"], "pos": "noun", "pic": "label", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "kiip", "lo": "ກີບ", "rom": "kìip", "en": "kip", "pos": "noun", "pic": "dollar-banknote", "note": "The money used in Laos.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "ngoen", "lo": "ເງິນ", "rom": "ngə́n", "en": "money", "alt": ["silver"], "pos": "noun", "pic": "money-bag", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "an", "lo": "ອັນ", "rom": "ǎn", "en": "thing (for counting)", "alt": ["piece", "one", "item"], "pos": "class", "pic": "package", "picHint": true, "note": "ອັນນີ້ is \"this one\".", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "phaeaeng", "lo": "ແພງ", "rom": "phɛ́ɛng", "en": "expensive", "pos": "adj", "pic": "money-with-wings", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "thueuek", "lo": "ຖືກ", "rom": "thʉ̀ʉk", "en": "cheap", "alt": ["inexpensive", "correct"], "pos": "adj", "pic": "coin", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "sueue2", "lo": "ຊື້", "rom": "sʉ̂ʉ", "en": "buy", "pos": "verb", "pic": "shopping-cart", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "khaai", "lo": "ຂາຍ", "rom": "khǎai", "en": "sell", "pos": "verb", "pic": "convenience-store", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "dai", "lo": "ໄດ້", "rom": "dâi", "en": "can", "alt": ["able to", "get", "okay"], "pos": "verb", "pic": "flexed-biceps", "picHint": true, "note": "After a verb it means \"can\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "lut", "lo": "ຫຼຸດ", "rom": "lút", "en": "lower (the price)", "alt": ["reduce", "discount", "lower"], "pos": "verb", "pic": "down-arrow", "picHint": true, "status": "confirmed", "src": ["Android Lao UI", "Ling"]}
+  ],
+  "sentences": [
+    {"id": "s04-01", "lo": "ໜຶ່ງ ສອງ ສາມ", "en": "one, two, three", "alt": ["1 2 3"]},
+    {"id": "s04-02", "lo": "ສາມ ສີ່ ຫ້າ", "en": "three, four, five", "alt": ["3 4 5"]},
+    {"id": "s04-03", "lo": "ຂ້ອຍ ມີ ລູກ ສອງ ຄົນ", "en": "I have two children.", "alt": ["I have two kids", "I have 2 children", "I have 2 kids"]},
+    {"id": "s04-04", "lo": "ຫົກ ເຈັດ ແປດ", "en": "six, seven, eight", "alt": ["6 7 8"]},
+    {"id": "s04-05", "lo": "ແປດ ເກົ້າ ສິບ", "en": "eight, nine, ten", "alt": ["8 9 10"]},
+    {"id": "s04-06", "lo": "ສິບ ຫ້າ", "en": "fifteen", "alt": ["15"]},
+    {"id": "s04-07", "lo": "ນ້ອງສາວ ຂອງ ຂ້ອຍ ອາຍຸ ສິບ ປີ", "en": "My younger sister is ten years old.", "alt": ["My little sister is ten years old", "My younger sister is ten", "My little sister is ten", "My younger sister is 10 years old"]},
+    {"id": "s04-08", "lo": "ສິບ ເອັດ", "en": "eleven", "alt": ["11"]},
+    {"id": "s04-09", "lo": "ຊາວ ຫ້າ", "en": "twenty-five", "alt": ["25"]},
+    {"id": "s04-10", "lo": "ສາມ ສິບ ເອັດ", "en": "thirty-one", "alt": ["31"]},
+    {"id": "s04-11", "lo": "ສອງ ຮ້ອຍ ຫ້າ ສິບ", "en": "two hundred fifty", "alt": ["250", "two hundred and fifty"]},
+    {"id": "s04-12", "lo": "ໜຶ່ງ ພັນ", "en": "one thousand", "alt": ["1000", "1,000", "a thousand"], "orders": ["ພັນ ໜຶ່ງ"]},
+    {"id": "s04-13", "lo": "ຂ້ອຍ ອາຍຸ ສາມ ສິບ ຫ້າ ປີ", "en": "I'm thirty-five years old.", "alt": ["I am thirty-five years old", "I'm 35 years old", "I am 35 years old", "I'm thirty-five", "I am thirty-five"]},
+    {"id": "s04-14", "lo": "ອັນ ນີ້ ເທົ່າໃດ ?", "en": "How much is this?", "alt": ["How much is this one?", "How much does this cost?"]},
+    {"id": "s04-15", "lo": "ລາຄາ ຊາວ ພັນ ກີບ", "en": "It costs twenty thousand kip.", "alt": ["The price is twenty thousand kip", "It costs 20,000 kip", "The price is 20,000 kip", "It is twenty thousand kip", "It's twenty thousand kip"]},
+    {"id": "s04-16", "lo": "ລາຄາ ເທົ່າໃດ ?", "en": "What's the price?", "alt": ["What is the price?", "How much?", "How much is it?", "How much does it cost?"]},
+    {"id": "s04-17", "lo": "ຂ້ອຍ ບໍ່ ມີ ເງິນ", "en": "I don't have money.", "alt": ["I have no money", "I do not have money", "I don't have any money"]},
+    {"id": "s04-18", "lo": "ແພງ ຫຼາຍ", "en": "Very expensive!", "alt": ["It's very expensive", "It is very expensive", "So expensive", "Too expensive"]},
+    {"id": "s04-19", "lo": "ຫຼຸດ ໄດ້ ບໍ ?", "en": "Can you lower the price?", "alt": ["Can you give a discount?", "Can you reduce the price?", "Can you reduce it?", "Can you lower it?"]},
+    {"id": "s04-20", "lo": "ຂ້ອຍ ຊື້ ອັນ ນີ້", "en": "I'll buy this one.", "alt": ["I buy this one", "I will buy this one", "I'll buy this", "I will buy this", "I'm buying this one"]},
+    {"id": "s04-21", "lo": "ອັນ ນັ້ນ ຖືກ ຫຼາຍ", "en": "That one is very cheap.", "alt": ["That is very cheap", "That's very cheap", "That one's very cheap"]}
+  ],
+  "talks": [
+    {"id": "t04-01", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ມີ ລູກ ຈັກ ຄົນ ?", "en": "How many children do you have?"},
+      {"who": "B", "lo": "ຂ້ອຍ ມີ ລູກ ສາມ ຄົນ", "en": "I have three children.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ແຕ່ງງານ ແລ້ວ", "en": "I'm married."}, {"lo": "ຂ້ອຍ ຮັກ ຄອບຄົວ ຂອງ ຂ້ອຍ", "en": "I love my family."}]}
+    ]},
+    {"id": "t04-02", "lines": [
+      {"who": "A", "lo": "ລູກຊາຍ ຂອງ ເຈົ້າ ອາຍຸ ຈັກ ປີ ?", "en": "How old is your son?"},
+      {"who": "B", "lo": "ອາຍຸ ແປດ ປີ", "en": "He's eight years old.", "ask": true, "wrong": [{"lo": "ມີ ລູກ ສາມ ຄົນ", "en": "There are three children."}, {"lo": "ຢູ່ ໂຮງຮຽນ", "en": "At school."}]}
+    ]},
+    {"id": "t04-03", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ອາຍຸ ຈັກ ປີ ?", "en": "How old are you?"},
+      {"who": "B", "lo": "ຊາວ ເຈັດ ປີ", "en": "Twenty-seven.", "ask": true, "wrong": [{"lo": "ສອງ ຄົນ", "en": "Two people."}, {"lo": "ຂ້ອຍ ຢູ່ ວຽງຈັນ", "en": "I live in Vientiane."}]}
+    ]},
+    {"id": "t04-04", "lines": [
+      {"who": "A", "lo": "ອັນ ນີ້ ເທົ່າໃດ ?", "en": "How much is this?"},
+      {"who": "B", "lo": "ສາມ ສິບ ພັນ ກີບ", "en": "Thirty thousand kip.", "ask": true, "wrong": [{"lo": "ສາມ ສິບ ປີ", "en": "Thirty years."}, {"lo": "ຂ້ອຍ ບໍ່ ມີ ເງິນ", "en": "I don't have money."}]}
+    ]},
+    {"id": "t04-05", "lines": [
+      {"who": "B", "lo": "ຫ້າ ສິບ ພັນ ກີບ", "en": "Fifty thousand kip."},
+      {"who": "A", "lo": "ແພງ ຫຼາຍ / ຫຼຸດ ໄດ້ ບໍ ?", "en": "That's very expensive. Can you lower it?"},
+      {"who": "B", "lo": "ໄດ້ / ສີ່ ສິບ ພັນ", "en": "Yes. Forty thousand.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ອາຍຸ ສີ່ ສິບ ປີ", "en": "I'm forty years old."}, {"lo": "ຍິນດີທີ່ໄດ້ຮູ້ຈັກ", "en": "Nice to meet you."}]}
+    ]}
+  ]
+}

@@ -9,6 +9,7 @@
 - [x] 1. Greetings
 - [x] 2. About Me
 - [x] 3. Family
+- [x] 4. Numbers and Money
 
 ## Next
 - App screens, game, drive mode, offline support
