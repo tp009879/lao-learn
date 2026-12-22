@@ -1,0 +1,98 @@
+{
+  "id": 7,
+  "title": "Taking Orders",
+  "icon": "bell",
+  "color": "blue",
+  "blurb": "What would you like, how many, anything else, the total",
+  "tips": [
+    {"title": "Thing first, number second", "body": "Orders go: item, number, counter. ເຝີສອງຖ້ວຍ is \"noodle soup, two bowls\". ເບຍສາມແກ້ວ is \"beer, three bottles\"."},
+    {"title": "ຂໍ … ແດ່ is a polite \"please\"", "body": "Wrap your request in it: ຂໍນ້ຳແດ່, \"Water, please\". Customers will say this to you a lot."},
+    {"title": "ເອົາ is how people order", "body": "ເອົາ means \"take\". ເອົາເຝີ is \"I'll have the noodle soup\". You can ask ເອົາຫຍັງຕື່ມບໍ, \"Anything else?\""}
+  ],
+  "lessons": [
+    {"id": "7-1", "title": "Welcome, have a seat", "words": ["nang", "to", "meenuu", "sang", "hap"], "sentences": ["s07-01", "s07-02", "s07-03", "s07-04"], "talks": ["t07-01"]},
+    {"id": "7-2", "title": "How many?", "words": ["ao", "thuai", "jawawk", "kaeaeo", "bia", "khawaw", "daeae"], "sentences": ["s07-05", "s07-06", "s07-07", "s07-08"], "talks": ["t07-02", "t07-03"]},
+    {"id": "7-3", "title": "Anything else?", "words": ["tueuem", "phawaw2", "lueue", "saa", "namkawawn"], "sentences": ["s07-09", "s07-10", "s07-11", "s07-12"], "talks": ["t07-04"]},
+    {"id": "7-4", "title": "For here or to go?", "words": ["hawaw", "kapbaan", "lawawthaa", "hai"], "sentences": ["s07-13", "s07-14", "s07-15"], "talks": ["t07-05"]},
+    {"id": "7-5", "title": "The bill", "words": ["thangmot", "laingoen", "jaai", "bat"], "sentences": ["s07-16", "s07-17", "s07-18", "s07-19"], "talks": ["t07-06", "t07-07"]}
+  ],
+  "words": [
+    {"id": "nang", "lo": "ນັ່ງ", "rom": "nang", "en": "sit", "alt": ["sit down"], "pos": "verb", "pic": "chair", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "to", "lo": "ໂຕະ", "rom": "tó", "en": "table", "pos": "noun", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "meenuu", "lo": "ເມນູ", "rom": "mée-núu", "en": "menu", "pos": "noun", "pic": "clipboard", "status": "unverified", "src": ["Android Lao UI"]},
+    {"id": "sang", "lo": "ສັ່ງ", "rom": "sang", "en": "order", "pos": "verb", "pic": "memo", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Ling"]},
+    {"id": "hap", "lo": "ຮັບ", "rom": "hap", "en": "receive", "alt": ["take", "would like", "accept"], "pos": "verb", "pic": "bellhop-bell", "picHint": true, "note": "A server's polite \"would you like\": ຮັບຫຍັງດີ?", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "ao", "lo": "ເອົາ", "rom": "ǎo", "en": "take", "alt": ["have", "want", "get"], "pos": "verb", "pic": "clapping-hands", "picHint": true, "note": "The normal way to say \"I'll have…\" when ordering.", "status": "unverified", "src": ["NIU Spoken Lao"]},
+    {"id": "thuai", "lo": "ຖ້ວຍ", "rom": "thùai", "en": "bowl", "pos": "noun", "pic": "bowl-with-spoon", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "jawawk", "lo": "ຈອກ", "rom": "jɔ̀ɔk", "en": "glass", "alt": ["cup"], "pos": "noun", "pic": "cup-with-straw", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "kaeaeo", "lo": "ແກ້ວ", "rom": "kɛ̂ɛo", "en": "bottle", "alt": ["glass"], "pos": "noun", "pic": "baby-bottle", "picHint": true, "note": "In Laos ແກ້ວ is usually a bottle. ຈອກ is what you drink from.", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
+    {"id": "bia", "lo": "ເບຍ", "rom": "bǐa", "en": "beer", "pos": "noun", "pic": "beer-mug", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
+    {"id": "khawaw", "lo": "ຂໍ", "rom": "khɔ̌ɔ", "en": "ask for", "alt": ["may I have", "request"], "pos": "verb", "pic": "raised-hand", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "daeae", "lo": "ແດ່", "rom": "dɛɛ", "en": "please (in requests)", "alt": ["please", "some"], "pos": "part", "pic": "folded-hands", "picHint": true, "note": "Goes at the end of a request.", "status": "confirmed", "src": ["MOPT dictionary", "NIU Spoken Lao"]},
+    {"id": "tueuem", "lo": "ຕື່ມ", "rom": "tʉʉm", "en": "more (add)", "alt": ["add", "more"], "pos": "verb", "pic": "plus", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "phawaw2", "lo": "ພໍ", "rom": "phɔ́ɔ", "en": "enough", "pos": "adj", "pic": "raised-hand", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "NIU Spoken Lao"]},
+    {"id": "lueue", "lo": "ຫຼື", "rom": "lʉ̌ʉ", "en": "or", "pos": "conj", "pic": "left-right-arrow", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "saa", "lo": "ຊາ", "rom": "sáa", "en": "tea", "pos": "noun", "pic": "teacup-without-handle", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
+    {"id": "namkawawn", "lo": "ນ້ຳກ້ອນ", "rom": "nâm-kɔ̂ɔn", "en": "ice", "pos": "noun", "pic": "ice", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "hawaw", "lo": "ຫໍ່", "rom": "hɔɔ", "en": "wrap up", "alt": ["wrap", "pack"], "pos": "verb", "pic": "takeout-box", "note": "Used for take-away food.", "status": "unverified", "src": ["Android Lao UI"]},
+    {"id": "kapbaan", "lo": "ກັບບ້ານ", "rom": "káp-bâan", "en": "go home", "alt": ["home", "take home"], "pos": "verb", "pic": "house", "picHint": true, "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "lawawthaa", "lo": "ລໍຖ້າ", "rom": "lɔ́ɔ-thàa", "en": "wait", "pos": "verb", "pic": "hourglass-not-done", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "hai", "lo": "ໃຫ້", "rom": "hài", "en": "give", "alt": ["for"], "pos": "verb", "pic": "wrapped-gift", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
+    {"id": "thangmot", "lo": "ທັງໝົດ", "rom": "tháng-mót", "en": "total", "alt": ["all", "altogether", "everything"], "pos": "adv", "pic": "input-numbers", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "laingoen", "lo": "ໄລ່ເງິນ", "rom": "lai-ngə́n", "en": "work out the bill", "alt": ["the bill", "calculate the bill"], "pos": "verb", "pic": "receipt", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Ling"]},
+    {"id": "jaai", "lo": "ຈ່າຍ", "rom": "jaai", "en": "pay", "alt": ["spend"], "pos": "verb", "pic": "dollar-banknote", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "bat", "lo": "ບັດ", "rom": "bát", "en": "card", "pos": "noun", "pic": "credit-card", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]}
+  ],
+  "sentences": [
+    {"id": "s07-01", "lo": "ເຊີນ ນັ່ງ", "en": "Please have a seat.", "alt": ["Please sit down", "Please sit", "Have a seat please", "Have a seat"]},
+    {"id": "s07-02", "lo": "ຮັບ ຫຍັງ ດີ ?", "en": "What would you like?", "alt": ["What can I get you?", "What will you have?"]},
+    {"id": "s07-03", "lo": "ນີ້ ແມ່ນ ເມນູ", "en": "Here is the menu.", "alt": ["This is the menu", "Here's the menu"]},
+    {"id": "s07-04", "lo": "ເຈົ້າ ຢາກ ສັ່ງ ຫຍັງ ?", "en": "What do you want to order?", "alt": ["What would you like to order?"]},
+    {"id": "s07-05", "lo": "ເອົາ ຈັກ ຖ້ວຍ ?", "en": "How many bowls?", "alt": ["How many bowls do you want?", "How many bowls would you like?"]},
+    {"id": "s07-06", "lo": "ຂ້ອຍ ເອົາ ເຝີ ສອງ ຖ້ວຍ", "en": "I'll have two bowls of noodle soup.", "alt": ["I'll have two bowls of pho", "I will have two bowls of noodle soup", "I'll take two bowls of noodle soup", "I'll take two bowls of pho", "I want two bowls of noodle soup", "I want two bowls of pho"]},
+    {"id": "s07-07", "lo": "ຂໍ ນ້ຳ ແດ່", "en": "Water, please.", "alt": ["May I have some water", "May I have water", "Can I have some water", "Some water please", "Can I have water please"]},
+    {"id": "s07-08", "lo": "ເອົາ ເບຍ ສາມ ແກ້ວ", "en": "Three bottles of beer.", "alt": ["I'll have three bottles of beer", "I'll take three bottles of beer", "Three beers", "Get three bottles of beer"]},
+    {"id": "s07-09", "lo": "ເອົາ ຫຍັງ ຕື່ມ ບໍ ?", "en": "Anything else?", "alt": ["Do you want anything else?", "Would you like anything else?", "Would you like anything more?", "Anything more?"]},
+    {"id": "s07-10", "lo": "ພໍ ແລ້ວ / ຂອບໃຈ", "en": "That's enough, thank you.", "alt": ["That's enough thanks", "Enough thank you", "That's all thank you", "That's all thanks", "That is enough thank you"]},
+    {"id": "s07-11", "lo": "ເອົາ ກາເຟ ຫຼື ຊາ ?", "en": "Coffee or tea?", "alt": ["Do you want coffee or tea?", "Would you like coffee or tea?"], "orders": ["ເອົາ ຊາ ຫຼື ກາເຟ"]},
+    {"id": "s07-12", "lo": "ໃສ່ ນ້ຳກ້ອນ ບໍ ?", "en": "Do you want ice in it?", "alt": ["With ice?", "Ice in it?", "Add ice?", "Put ice in it?"]},
+    {"id": "s07-13", "lo": "ກິນ ຢູ່ ນີ້ ຫຼື ຫໍ່ ກັບບ້ານ ?", "en": "Eat here or take it home?", "alt": ["For here or to go?", "Eat here or take away?", "Eat here or to go?"]},
+    {"id": "s07-14", "lo": "ລໍຖ້າ ແດ່ ເດີ", "en": "Please wait a moment.", "alt": ["Please wait", "Wait please", "Wait a moment please"]},
+    {"id": "s07-15", "lo": "ເອົາ ບ່ວງ ໃຫ້ ຂ້ອຍ ແດ່", "en": "Please give me a spoon.", "alt": ["Give me a spoon please", "Please give me the spoon", "Can you give me a spoon"]},
+    {"id": "s07-16", "lo": "ທັງໝົດ ເທົ່າໃດ ?", "en": "How much is it altogether?", "alt": ["How much altogether?", "How much in total?", "How much is the total?", "What's the total?", "What is the total?", "How much is everything?"]},
+    {"id": "s07-17", "lo": "ໄລ່ເງິນ ແດ່", "en": "The bill, please.", "alt": ["Can I have the bill", "Bill please", "Check please", "The check please"]},
+    {"id": "s07-18", "lo": "ທັງໝົດ ຮ້ອຍ ຊາວ ພັນ ກີບ", "en": "The total is 120,000 kip.", "alt": ["The total is one hundred twenty thousand kip", "Altogether it's 120,000 kip", "In total 120,000 kip"]},
+    {"id": "s07-19", "lo": "ຈ່າຍ ບັດ ໄດ້ ບໍ ?", "en": "Can I pay by card?", "alt": ["Can I pay with a card?", "Can you pay by card?", "Can I pay with card?"]}
+  ],
+  "talks": [
+    {"id": "t07-01", "lines": [
+      {"who": "A", "lo": "ສະບາຍດີ / ເຊີນ ນັ່ງ", "en": "Hello! Please have a seat."},
+      {"who": "B", "lo": "ຂອບໃຈ", "en": "Thank you."},
+      {"who": "A", "lo": "ຮັບ ຫຍັງ ດີ ?", "en": "What would you like?", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ອີ່ມ ແລ້ວ", "en": "I'm full."}, {"lo": "ເຈົ້າ ມາ ຈາກ ໃສ ?", "en": "Where are you from?"}]}
+    ]},
+    {"id": "t07-02", "lines": [
+      {"who": "A", "lo": "ຂໍ ເຝີ ແດ່", "en": "Noodle soup, please."},
+      {"who": "B", "lo": "ເອົາ ຈັກ ຖ້ວຍ ?", "en": "How many bowls?", "ask": true, "wrong": [{"lo": "ເຈົ້າ ອາຍຸ ຈັກ ປີ ?", "en": "How old are you?"}, {"lo": "ມີ ລູກ ຈັກ ຄົນ ?", "en": "How many children?"}]}
+    ]},
+    {"id": "t07-03", "lines": [
+      {"who": "A", "lo": "ເອົາ ຈັກ ແກ້ວ ?", "en": "How many bottles?"},
+      {"who": "B", "lo": "ເອົາ ສອງ ແກ້ວ", "en": "Two bottles.", "ask": true, "wrong": [{"lo": "ສອງ ຄົນ", "en": "Two people."}, {"lo": "ສິບ ພັນ ກີບ", "en": "Ten thousand kip."}]}
+    ]},
+    {"id": "t07-04", "lines": [
+      {"who": "A", "lo": "ເອົາ ຫຍັງ ຕື່ມ ບໍ ?", "en": "Anything else?"},
+      {"who": "B", "lo": "ພໍ ແລ້ວ / ຂອບໃຈ", "en": "That's enough, thank you.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ມາ ຈາກ ອາເມລິກາ", "en": "I'm from America."}, {"lo": "ນ້ຳກ້ອນ ຢູ່ ໃສ ?", "en": "Where is the ice?"}]}
+    ]},
+    {"id": "t07-05", "lines": [
+      {"who": "A", "lo": "ກິນ ຢູ່ ນີ້ ຫຼື ຫໍ່ ກັບບ້ານ ?", "en": "Eat here or take it home?"},
+      {"who": "B", "lo": "ຫໍ່ ກັບບ້ານ ແດ່", "en": "To go, please.", "ask": true, "wrong": [{"lo": "ເອົາ ສາມ ແກ້ວ", "en": "Three bottles."}, {"lo": "ເຊີນ ນັ່ງ", "en": "Please have a seat."}]}
+    ]},
+    {"id": "t07-06", "lines": [
+      {"who": "A", "lo": "ໄລ່ເງິນ ແດ່", "en": "The bill, please."},
+      {"who": "B", "lo": "ໂດຍ / ທັງໝົດ ເກົ້າ ສິບ ພັນ ກີບ", "en": "Yes. The total is 90,000 kip.", "ask": true, "wrong": [{"lo": "ເອົາ ຫຍັງ ຕື່ມ ບໍ ?", "en": "Anything else?"}, {"lo": "ເອົາ ຈັກ ຖ້ວຍ ?", "en": "How many bowls?"}]}
+    ]},
+    {"id": "t07-07", "lines": [
+      {"who": "A", "lo": "ຈ່າຍ ບັດ ໄດ້ ບໍ ?", "en": "Can I pay by card?"},
+      {"who": "B", "lo": "ໄດ້", "en": "Yes, you can.", "ask": true, "wrong": [{"lo": "ພໍ ແລ້ວ", "en": "That's enough."}, {"lo": "ຍິນດີ ຄືກັນ", "en": "Glad to meet you too."}]}
+    ]}
+  ]
+}
