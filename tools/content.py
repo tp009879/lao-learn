@@ -119,6 +119,14 @@ class Course:
         for lo, entries in self.extras().items():
             yield 0, 'alphabet or tones', f'extra:{lo}', lo, entries[0]['rom'], entries[0]['en'], entries[0]
 
+    def numbered(self):
+        """The same rows with their short number in front."""
+        count = {}
+        for r in self.rows():
+            k = r[:2]
+            count[k] = count.get(k, 0) + 1
+            yield (ref(r[0], r[1], r[2], count[k]), *r)
+
     def audio_texts(self):
         """Every text that needs a clip. Must match Course.audioTexts() in app/js/course.js (a test checks)."""
         lo, en = {}, {}
@@ -136,6 +144,11 @@ class Course:
         for x in self.alphabet['reading'] + [w for s in self.tones['sets'] for w in s['words']]:
             lo[x['lo']] = True
         return list(lo), list(en)
+
+
+def ref(unit, kind, id_, n):
+    """The short number printed on the review sheets."""
+    return f'w{unit:02d}-{n:02d}' if kind == 'word' else f'x-{n:02d}' if kind == 'alphabet or tones' else id_
 
 
 def show(lo):

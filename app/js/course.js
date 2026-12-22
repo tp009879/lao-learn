@@ -14,6 +14,9 @@ export const stripMarks = (s) =>
   s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/ɛ/g, 'e').replace(/ɔ/g, 'o').replace(/ə/g, 'e').replace(/ʉ/g, 'u');
 
+/** For search: no marks, no hyphens, and doubled letters count once, so "sabai" finds sa-bǎai-dǐi. */
+export const foldRom = (s) => stripMarks(s.toLowerCase()).replace(/[-\s]/g, '').replace(/(.)\1+/g, '$1');
+
 export class Course {
   constructor(meta, units, alphabet, tones) {
     this.meta = meta;

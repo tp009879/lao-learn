@@ -494,11 +494,11 @@ const VIEWS = {
     const label = (o) => (reading ? o.rom : o.sound);
     if (ex.mode === 'find') {
       return h('div', prompt(reading ? 'Which word is this?' : 'Which letter makes this sound?', h('p.ask-en.ask-rom', label(x)), reading && h('p.sub', x.en)),
-        choices(this, ex, (o) => h('span.glyph', { lang: 'lo' }, o.lo), 'glyphs'));
+        choices(this, ex, (o) => h('span.glyph', { lang: 'lo' }, o.lo), reading ? 'glyphs words' : 'glyphs'));
     }
     if (ex.mode === 'hear') {
       return h('div', prompt(reading ? 'Which word do you hear?' : 'Which letter do you hear?'), bigSound(says),
-        choices(this, ex, (o) => h('span.glyph', { lang: 'lo' }, o.lo), 'glyphs'));
+        choices(this, ex, (o) => h('span.glyph', { lang: 'lo' }, o.lo), reading ? 'glyphs words' : 'glyphs'));
     }
     return h('div', prompt(reading ? 'How do you read this?' : 'What sound does it make?', h('p.glyph.huge', { lang: 'lo' }, x.lo)),
       choices(this, ex, (o) => h('span.ask-rom', label(o)), 'glyphs small'));

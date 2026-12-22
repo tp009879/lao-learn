@@ -19,7 +19,7 @@
 <link rel="preload" href="./fonts/lao-looped-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/app.css">
 <script>
-// set the colours before anything is drawn, so dark mode does not flash
+// set the colors before anything is drawn, so dark mode does not flash
 try { var s = JSON.parse(localStorage.getItem('lao-learn') || '{}').settings || {}; var d = s.theme === 'dark' || (s.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = d ? 'dark' : 'light'; } catch (e) {}
 </script>
 <script type="module" src="./js/main.js"></script>

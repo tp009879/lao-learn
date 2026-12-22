@@ -26,9 +26,9 @@ export function save() {
 export const checkBadges = () => newBadges(app.state, app.now());
 
 export function resetState() {
-  const keep = app.state.settings;
+  const { settings, corrections } = app.state; // fixes to the Lao are work, not progress
   app.state = freshState(app.now());
-  app.state.settings = keep;
+  Object.assign(app.state, { settings, corrections });
   app.state.onboarded = true;
   save();
 }

@@ -6,7 +6,7 @@ import { AudioBox } from './audio.js';
 import { learnScreen } from './learn.js';
 import { reviewScreen, alphabetScreen, tonesScreen, wordsScreen, profileScreen, settingsScreen } from './screens.js';
 import { driveScreen } from './drive.js';
-import { startLesson, startPractice, startSkip, startTones, startLetters } from './sessions.js';
+import { startLesson, startPractice, startSkip, startTones, startLetters, startSpeaking } from './sessions.js';
 import { solution } from './engine.js';
 import { art } from './player.js';
 import * as G from './game.js';
@@ -135,7 +135,7 @@ function streakNews(c) {
 
 if (query.has('test')) {
   // used by the automated tests only
-  window.__lao = { app, G, solution: () => solution(app.course, app.session.ex), startLesson, startPractice, startSkip, startTones, startLetters, save };
+  window.__lao = { app, G, solution: () => solution(app.course, app.session.ex), startLesson, startPractice, startSkip, startTones, startLetters, startSpeaking, save };
   if (query.has('at')) { const shift = Number(query.get('at')) - Date.now(); app.now = () => Date.now() + shift; }
 }
 boot().catch((e) => {

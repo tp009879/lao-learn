@@ -33,7 +33,7 @@ export function startLesson(id) {
       const xp = 10 + (r.wrong === 0 ? 5 : r.accuracy >= 0.8 ? 2 : 0);
       if (r.wrong === 0) state.counts.perfect++;
       for (const w of L.words) if (!r.words.has(w)) r.words.set(w, true);
-      endScreen(ses, r, { xp, title: r.wrong === 0 ? 'Not one mistake!' : first ? 'Lesson complete' : 'Practised again', sub: L.title, words: L.words });
+      endScreen(ses, r, { xp, title: r.wrong === 0 ? 'Not one mistake!' : first ? 'Lesson complete' : 'Practiced again', sub: L.title, words: L.words });
     },
   });
   s.open();
@@ -72,7 +72,7 @@ function introTest(session, title, body, yes) {
     h('button.btn.quiet', { onclick: () => sh.close() }, 'Not now')), { label: title });
 }
 
-/** Words to practise: what is due, then what was missed, then the newest. */
+/** Words to practice: what is due, then what was missed, then the newest. */
 export function practiceWords(n = 10) {
   const s = app.state; const now = app.now();
   const due = G.dueWords(s, now);
@@ -176,7 +176,7 @@ function failScreen(ses, r, title, body) {
     h('button.btn.quiet', { onclick: () => ses.close() }, 'Back to the path'));
 }
 
-/** Falling woven diamonds, in the colours of the app. */
+/** Falling woven diamonds, in the colors of the app. */
 function confetti(root) {
   if (reduced()) return;
   const box = h('div.confetti', { 'aria-hidden': 'true' });

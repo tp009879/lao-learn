@@ -6,10 +6,11 @@
 Open review/index.html in a browser to print.
 """
 import csv, html, os
-from content import ROOT, Course, show
+from content import ROOT, Course, ref, show
 
 OUT = os.path.join(ROOT, 'review')
-COLUMNS = ['id', 'lao', 'pronunciation', 'english', 'checked', 'new_lao', 'new_pronunciation', 'new_english', 'note']
+COLUMNS = ['ref', 'lao', 'pronunciation', 'english', 'checked', 'new_lao', 'new_pronunciation', 'new_english', 'note', 'id']
+FILL_IN = COLUMNS[4:9]
 SPECIAL = {'ສະໜາມບິນ': 'Is the tone right? Wiktionary gives a high tone on ໜາມ. This app has a low rising one.'}
 
 CSS = '''
@@ -27,7 +28,7 @@ th{text-align:left;font-size:9.5pt;padding:1mm 1.5mm;border-bottom:2px solid #17
 td{padding:1.4mm 1.5mm;border-bottom:1px solid #c9bd9c;vertical-align:top}tr{break-inside:avoid}
 .lo{font-family:Lao;font-size:16pt;line-height:1.5;font-weight:500}
 .ok{width:9mm;text-align:center}.ok i{display:inline-block;width:5mm;height:5mm;border:1.3px solid #17264d;border-radius:1mm;margin-top:1.2mm}
-.fix{width:46mm}.id{width:16mm;font-size:8pt;color:#56628a;padding-top:3mm}
+.fix{width:50mm}.id{width:15mm;white-space:nowrap;font-size:8pt;color:#56628a;padding-top:3mm}
 .flag td{background:#fff1cc;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ask{font-size:9.5pt;color:#855600}.me td:nth-child(2){padding-left:9mm}
 .tip{border:1px solid #c9bd9c;border-radius:2mm;padding:2mm 3mm;margin-bottom:2mm;break-inside:avoid}
@@ -39,7 +40,7 @@ def e(s):
     return html.escape(str(s))
 
 
-def table(rows, lao_width='34%'):
+def table(rows, lao_width='26%'):
     out = [f'<table><thead><tr><th>Ref</th><th style="width:{lao_width}">Lao</th><th>Pronunciation and English</th><th class="ok">OK</th><th class="fix">Better version</th></tr></thead><tbody>']
     for r in rows:
         cls = ' '.join(c for c in (('flag' if r.get('flag') else ''), r.get('cls', '')) if c)
@@ -58,16 +59,16 @@ Shaded rows need the most care: only one source backs them. No Lao speaker has c
 
 
 def unit_page(c, u):
-    words = [dict(id=w['id'], lo=w['lo'], rom=w['rom'], en=', '.join([w['en']] + w.get('alt', [])), flag=w['status'] != 'confirmed',
-                  ask=SPECIAL.get(w['lo'])) for w in u['words']]
+    words = [dict(id=ref(u['id'], 'word', w['id'], n), lo=w['lo'], rom=w['rom'], en=', '.join([w['en']] + w.get('alt', [])), flag=w['status'] != 'confirmed',
+                  ask=SPECIAL.get(w['lo'])) for n, w in enumerate(u['words'], 1)]
     sents = [dict(id=s['id'], lo=s['lo'], rom=c.rom_of(s['lo']), en=s['en']) for s in u['sentences']]
     body = [f'<h1>Unit {u["id"]}: {e(u["title"])}</h1>', INTRO, f'<h2>Words ({len(words)})</h2>', table(words),
-            f'<h2>Sentences ({len(sents)})</h2>', table(sents, '40%'), '<h2>Conversations</h2>']
+            f'<h2>Sentences ({len(sents)})</h2>', table(sents, '36%'), '<h2>Conversations</h2>']
     for t in u['talks']:
         if t.get('title'):
             body.append(f'<h2>{e(t["title"])}</h2>')
         first = t['lines'][0]['who']
-        body.append(table([dict(id=f'{t["id"]}.{n}', lo=l['lo'], rom=c.rom_of(l['lo']), en=l['en'], cls='' if l['who'] == first else 'me') for n, l in enumerate(t['lines'], 1)], '40%'))
+        body.append(table([dict(id=f'{t["id"]}.{n}', lo=l['lo'], rom=c.rom_of(l['lo']), en=l['en'], cls='' if l['who'] == first else 'me') for n, l in enumerate(t['lines'], 1)], '36%'))
         body.append('<p></p>')
     body.append('<h2>Grammar tips in the app</h2>' + ''.join(f'<div class="tip"><b>{e(t["title"])}</b><br>{e(t["body"])}</div>' for t in u['tips']))
     return page(f'Unit {u["id"]}: {u["title"]}', ''.join(body))
@@ -132,13 +133,13 @@ def corrections_table(c):
     if os.path.isfile(path):  # keep anything that was typed but not applied yet
         with open(path, encoding='utf-8-sig', newline='') as f:
             for r in csv.DictReader(f):
-                if any((r.get(k) or '').strip() for k in COLUMNS[4:]):
+                if any((r.get(k) or '').strip() for k in FILL_IN):
                     return False
     with open(path, 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f)
         w.writerow(COLUMNS)
-        for unit, kind, id_, lo, rom, en, _ in c.rows():
-            w.writerow([id_, lo, rom, en, '', '', '', '', ''])
+        for num, _, _, id_, lo, rom, en, _ in c.numbered():
+            w.writerow([num, lo, rom, en, '', '', '', '', '', id_])
     return True
 
 
@@ -156,7 +157,7 @@ def main():
     pages.append(('alphabet-tones.html', 'Alphabet and tones', sum(v[0].get('status') != 'confirmed' for v in c.extras().values())))
     links = ''.join(f'<li><a href="{n}">{e(t)}</a>' + (f', {k} unverified' if k else '') + '</li>' for n, t, k in pages)
     with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(page('Review sheets', f'<h1>Review sheets</h1><p>Open one, then print it. Hand it to someone who grew up speaking Lao. Type what they change into <b>corrections.csv</b>.</p><ul style="line-height:2">{links}</ul>'))
+        f.write(page('Review sheets', f'<h1>Review sheets</h1><p>Open one, then print it. Hand it to someone who grew up speaking Lao. Find the same number in <b>corrections.csv</b> and type what they change there.</p><ul style="line-height:2">{links}</ul>'))
     n, ex = unverified(c)
     fresh = corrections_table(c)
     print(f'{len(pages)} review sheets in the review folder. {n} unverified course words, {ex} in the alphabet and tones sections.')

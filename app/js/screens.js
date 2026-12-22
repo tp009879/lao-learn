@@ -4,7 +4,7 @@ import { app, save, resetState, backupText, restore, giveFile } from './store.js
 import { art } from './player.js';
 import { startPractice, startTones, startLetters, startSpeaking } from './sessions.js';
 import { openWord, rom, say, soundButtons, toneShape, rich } from './lao.js';
-import { stripMarks } from './course.js';
+import { foldRom } from './course.js';
 import { week } from './learn.js';
 import * as G from './game.js';
 
@@ -144,7 +144,7 @@ export function wordsScreen() {
   const select = h('select', { 'aria-label': 'Which words to show' },
     [['all', 'All words'], ['met', 'Words I have met'], ['due', 'Ready to review'], ['flag', 'Unverified'], ...course.units.map((u) => [`u${u.id}`, `Unit ${u.id}: ${u.title}`])].map(([v, t]) => h('option', { value: v, selected: v === wordFilter.show }, t)));
   const draw = () => {
-    const q = wordFilter.q.trim().toLowerCase(); const plain = stripMarks(q).replace(/[-\s]/g, '');
+    const q = wordFilter.q.trim().toLowerCase(); const plain = foldRom(q);
     const now = app.now();
     const hit = (w) => {
       const s = state.srs[w.id];
@@ -155,7 +155,7 @@ export function wordsScreen() {
       if (/^u\d+$/.test(f) && w.unit !== Number(f.slice(1))) return false;
       if (!q) return true;
       return w.lo.includes(q) || [w.en, ...(w.alt || [])].some((e) => e.toLowerCase().includes(q))
-        || (plain && stripMarks(w.rom).replace(/-/g, '').includes(plain));
+        || (plain && foldRom(w.rom).includes(plain));
     };
     const words = [...course.words.values()].filter(hit);
     if (q) { // exact and early matches first
@@ -244,7 +244,7 @@ export function settingsScreen() {
       toggle('autoplay', 'Play words automatically'),
       toggle('sfx', 'Sound effects')),
     h('section.panel', h('h2', 'Look'),
-      choice('theme', 'Colours', [['auto', 'Like iPhone'], ['light', 'Light'], ['dark', 'Dark']]),
+      choice('theme', 'Colors', [['auto', 'Like iPhone'], ['light', 'Light'], ['dark', 'Dark']]),
       choice('font', 'Lao letters', [['looped', 'With loops'], ['modern', 'Modern']]),
       h('p.font-demo', { lang: 'lo' }, 'ສະບາຍດີ')),
     h('section.panel', h('h2', 'Your fixes'),
@@ -261,7 +261,7 @@ export function settingsScreen() {
       h('p', `${app.course.words.size} words, of which ${[...app.course.words.values()].filter((w) => w.status === 'unverified').length} are marked unverified. The example sentences have not been checked by a Lao speaker yet.`),
       h('button.linkish', { onclick: creditsSheet }, 'Sources and licenses'),
       h('button.linkish.danger', { onclick: async () => {
-        if (await ask({ title: 'Erase all progress?', body: 'XP, streak, badges and review history will be gone. Save a backup first if you might want them back.', yes: 'Erase everything', no: 'Keep my progress', danger: true, art: art('sad', 'mid') })) { resetState(); toast('Progress erased'); app.go('learn'); }
+        if (await ask({ title: 'Erase all progress?', body: 'XP, streak, badges and review history will be gone. Your fixes to the Lao stay. Save a backup first if you might want them back.', yes: 'Erase everything', no: 'Keep my progress', danger: true, art: art('sad', 'mid') })) { resetState(); toast('Progress erased'); app.go('learn'); }
       } }, 'Erase all progress')));
 }
 

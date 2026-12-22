@@ -175,9 +175,9 @@ def main():
         with open(DEFAULT, 'w', encoding='utf-8-sig', newline='') as f:
             w = csv.writer(f)
             w.writerow(make_sheets.COLUMNS)
-            for unit, kind, id_, lo, rom, en, _ in c.rows():
+            for num, _, _, id_, lo, rom, en, _ in c.numbered():
                 r = left.get(id_, {})
-                w.writerow([id_, lo, rom, en] + [r.get(k) or '' for k in make_sheets.COLUMNS[4:]])
+                w.writerow([num, lo, rom, en] + [r.get(k) or '' for k in make_sheets.FILL_IN] + [id_])
     make_sheets.main()
     version, n, _ = build.build()
     print(f'{len(done)} corrections are in. App version {version}.')

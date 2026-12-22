@@ -298,6 +298,7 @@ input:focus, textarea:focus, select:focus { outline: 3px solid var(--blue); outl
 .opts.pics .opt { flex-direction: column; justify-content: center; min-height: 150px; padding: 14px; gap: 6px; }
 .opt-pic { width: 88px; height: 88px; } .opt-after { font: 600 16px/1.2 var(--head); visibility: hidden; text-align: center; } .was-right .opt-after, .was-wrong .opt-after { visibility: visible; }
 .opts.glyphs { grid-template-columns: 1fr 1fr; } .opts.glyphs .opt { justify-content: center; min-height: 104px; text-align: center; } .opts.glyphs.small .opt { min-height: 76px; }
+.opts.glyphs.words { grid-template-columns: 1fr; } .opts.glyphs.words .opt { min-height: 72px; } .opts.glyphs.words .glyph { font-size: 32px; }
 .glyph { font-size: 46px; line-height: 1.5; } .glyph.huge { font-size: 92px; line-height: 1.6; text-align: center; }
 .opts.tones .opt { min-height: 84px; } .opt-sub { margin-left: auto; color: var(--sub); font-size: 16px; text-align: right; }
 .big-snds { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 4px 0 26px; }

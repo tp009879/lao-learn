@@ -5,7 +5,7 @@
   "description": "Lao Learn: a mobile-first app for learning everyday Lao (Vientiane)",
   "scripts": {
     "test": "node tests/content.test.mjs && node tests/game.test.mjs && python3 tests/tools_test.py && sh tests/engine-all.sh",
-    "test:ui": "node tests/ui.test.mjs",
+    "test:ui": "node tests/screens.test.mjs && node tests/ui.test.mjs",
     "serve": "python3 tools/serve.py"
   }
 }
