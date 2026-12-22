@@ -1,0 +1,92 @@
+{
+  "id": 1,
+  "title": "Greetings",
+  "icon": "waving-hand",
+  "color": "blue",
+  "blurb": "Say hello, be polite, say goodbye",
+  "tips": [
+    {"title": "Lao words never change", "body": "No plurals, no verb endings, no past-tense forms, and often no word for \"is\". ດີ means \"good\", and it can also mean \"it is good\"."},
+    {"title": "Make a question with ບໍ", "body": "Put ບໍ at the very end of a sentence and it becomes a yes-or-no question. ດີ is \"good\". ດີບໍ is \"Is it good?\""},
+    {"title": "Say no with ບໍ່", "body": "Put ບໍ່ right before the word it cancels. ໄປ is \"go\". ບໍ່ໄປ is \"not going\". It looks like ບໍ but has a small mark on top, and it goes before the word, not at the end."}
+  ],
+  "lessons": [
+    {"id": "1-1", "title": "Hello!", "words": ["sabaaidii", "khawawpjai", "jao", "khawawi", "bawaw"], "sentences": ["s01-01", "s01-02", "s01-03"], "talks": ["t01-01"]},
+    {"id": "1-2", "title": "Yes, no, good", "words": ["maeaen", "bawaw2", "dii", "laai"], "sentences": ["s01-04", "s01-05", "s01-06", "s01-07"], "talks": ["t01-02"]},
+    {"id": "1-3", "title": "Good manners", "words": ["khawawthoot", "bawawpennyang", "khawawpjailaailaai", "doeoe"], "sentences": ["s01-08", "s01-09", "s01-10"], "talks": ["t01-03", "t01-04"]},
+    {"id": "1-4", "title": "Goodbye", "words": ["pai", "kawawn", "laakawawn", "sookdii", "phopkanmai"], "sentences": ["s01-11", "s01-12", "s01-13", "s01-14"], "talks": ["t01-05"]},
+    {"id": "1-5", "title": "Nice to meet you", "words": ["nyindii", "huujak", "nyindiithiidaihuujak", "khueuekan", "laeaeo", "soeoen", "dooi"], "sentences": ["s01-15", "s01-16", "s01-17", "s01-18"], "talks": ["t01-06"]}
+  ],
+  "words": [
+    {"id": "sabaaidii", "lo": "ສະບາຍດີ", "rom": "sa-bǎai-dǐi", "en": "hello", "alt": ["hi", "be well", "fine"], "pos": "phrase", "pic": "waving-hand", "note": "Works any time of day. Say it with a small nod, palms together (a \"nop\") for elders.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "khawawpjai", "lo": "ຂອບໃຈ", "rom": "khɔ̀ɔp-jǎi", "en": "thank you", "alt": ["thanks"], "pos": "phrase", "pic": "folded-hands", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "jao", "lo": "ເຈົ້າ", "rom": "jâo", "en": "you", "pos": "pron", "pic": "index-pointing-at-the-viewer", "note": "The everyday polite \"you\". On its own it can also be a polite \"yes\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "khawawi", "lo": "ຂ້ອຍ", "rom": "khɔ̀ɔi", "en": "I", "alt": ["me", "my"], "pos": "pron", "pic": "person-raising-hand", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "bawaw", "lo": "ບໍ", "rom": "bɔ̌ɔ", "en": "(yes/no question)", "alt": ["question word"], "pos": "part", "pic": "white-question-mark", "picHint": true, "note": "Goes at the end of a sentence to make it a question.", "status": "unverified", "src": ["NIU Spoken Lao"]},
+    {"id": "maeaen", "lo": "ແມ່ນ", "rom": "mɛɛn", "en": "yes", "alt": ["that's right", "is", "correct"], "pos": "verb", "pic": "check-mark-button", "note": "Means \"is\" and also \"yes, that's right\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "bawaw2", "lo": "ບໍ່", "rom": "bɔɔ", "en": "no", "alt": ["not"], "pos": "part", "pic": "cross-mark", "note": "Before a word it means \"not\".", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
+    {"id": "dii", "lo": "ດີ", "rom": "dǐi", "en": "good", "alt": ["well"], "pos": "adj", "pic": "thumbs-up", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "laai", "lo": "ຫຼາຍ", "rom": "lǎai", "en": "very", "alt": ["a lot", "many", "much"], "pos": "adv", "pic": "hundred-points", "picHint": true, "note": "Comes after the word: ດີຫຼາຍ is \"very good\".", "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
+    {"id": "khawawthoot", "lo": "ຂໍໂທດ", "rom": "khɔ̌ɔ-thôot", "en": "sorry", "alt": ["excuse me"], "pos": "phrase", "pic": "person-bowing", "note": "Use it to apologize or to get someone's attention.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "bawawpennyang", "lo": "ບໍ່ເປັນຫຍັງ", "rom": "bɔɔ-pěn-nyǎng", "en": "no problem", "alt": ["you're welcome", "never mind", "it's okay", "it's nothing"], "pos": "phrase", "pic": "ok-hand", "picHint": true, "note": "The all-purpose friendly answer to \"thank you\" and \"sorry\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "khawawpjailaailaai", "lo": "ຂອບໃຈຫຼາຍໆ", "rom": "khɔ̀ɔp-jǎi-lǎai-lǎai", "en": "thank you very much", "alt": ["thanks a lot", "many thanks"], "pos": "phrase", "pic": "smiling-face-with-hearts", "picHint": true, "status": "unverified", "src": ["Preply"]},
+    {"id": "doeoe", "lo": "ເດີ", "rom": "də̌ə", "en": "(friendly softener)", "alt": ["okay?"], "pos": "part", "pic": "speech-balloon", "picHint": true, "note": "Added at the end to sound warm and friendly. Use it with people your age or younger.", "status": "unverified", "src": ["NIU Spoken Lao"]},
+    {"id": "pai", "lo": "ໄປ", "rom": "pǎi", "en": "go", "pos": "verb", "pic": "person-walking", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "kawawn", "lo": "ກ່ອນ", "rom": "kɔɔn", "en": "first", "alt": ["before"], "pos": "adv", "pic": "1st-place-medal", "picHint": true, "note": "After a verb it means \"before anything else\": ໄປກ່ອນ is \"go ahead, go first\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "laakawawn", "lo": "ລາກ່ອນ", "rom": "láa-kɔɔn", "en": "goodbye", "alt": ["bye", "farewell"], "pos": "phrase", "pic": "hand-with-fingers-splayed", "picHint": true, "note": "A real farewell. For a quick \"bye\", people say ໄປກ່ອນເດີ or ໂຊກດີ.", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "sookdii", "lo": "ໂຊກດີ", "rom": "sôok-dǐi", "en": "good luck", "pos": "phrase", "pic": "four-leaf-clover", "note": "Also a warm way to say bye.", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "phopkanmai", "lo": "ພົບກັນໃໝ່", "rom": "phop-kǎn-mai", "en": "see you again", "alt": ["see you", "see you later"], "pos": "phrase", "pic": "handshake", "picHint": true, "status": "unverified", "src": ["Preply"]},
+    {"id": "nyindii", "lo": "ຍິນດີ", "rom": "nyín-dǐi", "en": "glad", "alt": ["pleased", "happy to"], "pos": "adj", "pic": "smiling-face-with-smiling-eyes", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "huujak", "lo": "ຮູ້ຈັກ", "rom": "hûu-ják", "en": "know (someone)", "alt": ["know", "be acquainted with"], "pos": "verb", "pic": "bust-in-silhouette", "picHint": true, "note": "For knowing a person or a place.", "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "nyindiithiidaihuujak", "lo": "ຍິນດີທີ່ໄດ້ຮູ້ຈັກ", "rom": "nyín-dǐi-thii-dâi-hûu-ják", "en": "nice to meet you", "alt": ["pleased to meet you"], "pos": "phrase", "pic": "people-hugging", "picHint": true, "note": "Built from ຍິນດີ \"glad\" and ຮູ້ຈັກ \"know\".", "status": "unverified", "src": ["Preply"]},
+    {"id": "khueuekan", "lo": "ຄືກັນ", "rom": "khʉ́ʉ-kǎn", "en": "same", "alt": ["likewise", "me too", "too", "also"], "pos": "adv", "pic": "heavy-equals-sign", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "laeaeo", "lo": "ແລ້ວ", "rom": "lɛ̂ɛo", "en": "already", "alt": ["done", "now"], "pos": "part", "pic": "check-mark", "picHint": true, "note": "Shows something has happened or changed.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "soeoen", "lo": "ເຊີນ", "rom": "sə́ən", "en": "please (go ahead)", "alt": ["please", "invite", "go ahead"], "pos": "verb", "pic": "palm-up-hand", "picHint": true, "note": "Used when inviting someone to do something.", "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "dooi", "lo": "ໂດຍ", "rom": "dǒoi", "en": "yes (very polite)", "alt": ["yes sir", "yes ma'am"], "pos": "part", "pic": "person-bowing", "picHint": true, "note": "A respectful \"yes\" to elders, monks and customers.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]}
+  ],
+  "sentences": [
+    {"id": "s01-01", "lo": "ເຈົ້າ ສະບາຍດີ ບໍ ?", "en": "How are you?", "alt": ["Are you well?", "Are you fine?", "Are you okay?"]},
+    {"id": "s01-02", "lo": "ຂ້ອຍ ສະບາຍດີ", "en": "I'm fine.", "alt": ["I am fine", "I'm well", "I am well", "I'm good", "I am good", "I'm okay"]},
+    {"id": "s01-03", "lo": "ຂ້ອຍ ສະບາຍດີ / ຂອບໃຈ", "en": "I'm fine, thank you.", "alt": ["I am fine thank you", "I'm fine thanks", "I am fine thanks", "I'm well thank you", "I am well thank you"]},
+    {"id": "s01-04", "lo": "ດີ ບໍ ?", "en": "Is it good?", "alt": ["Is that good?", "Good?", "Is this good?"]},
+    {"id": "s01-05", "lo": "ດີ ຫຼາຍ", "en": "Very good!", "alt": ["It's very good", "It is very good", "Really good"]},
+    {"id": "s01-06", "lo": "ບໍ່ ດີ", "en": "It's not good.", "alt": ["Not good", "It is not good", "It isn't good"]},
+    {"id": "s01-07", "lo": "ແມ່ນ ບໍ ?", "en": "Is that right?", "alt": ["Is it", "Right?", "Is that so?", "Is it right?"]},
+    {"id": "s01-08", "lo": "ຂໍໂທດ ເດີ", "en": "Sorry about that!", "alt": ["Sorry", "I'm sorry", "I am sorry", "Excuse me"]},
+    {"id": "s01-09", "lo": "ຂອບໃຈ ເດີ", "en": "Thanks!", "alt": ["Thank you"]},
+    {"id": "s01-10", "lo": "ບໍ່ເປັນຫຍັງ ເດີ", "en": "No problem!", "alt": ["You're welcome", "It's okay", "Never mind"]},
+    {"id": "s01-11", "lo": "ຂ້ອຍ ໄປ ກ່ອນ ເດີ", "en": "I'm heading off now!", "alt": ["I'm going now", "I am going now", "I'm off now", "I am heading off now", "I'm going first"]},
+    {"id": "s01-12", "lo": "ເຈົ້າ ໄປ ບໍ ?", "en": "Are you going?", "alt": ["Will you go?", "Do you go?"]},
+    {"id": "s01-13", "lo": "ຂ້ອຍ ບໍ່ ໄປ", "en": "I'm not going.", "alt": ["I am not going", "I don't go", "I won't go", "I do not go"]},
+    {"id": "s01-14", "lo": "ໂຊກດີ ເດີ", "en": "Good luck!", "alt": ["Good luck to you"]},
+    {"id": "s01-15", "lo": "ແມ່ນ ແລ້ວ", "en": "That's right.", "alt": ["Yes that's right", "That is right", "Yes", "Right"]},
+    {"id": "s01-16", "lo": "ເຊີນ ກ່ອນ", "en": "Please, go ahead.", "alt": ["Go ahead please", "Go ahead", "After you", "Please go first"]},
+    {"id": "s01-17", "lo": "ຂ້ອຍ ຮູ້ຈັກ ເຈົ້າ", "en": "I know you."},
+    {"id": "s01-18", "lo": "ຍິນດີ ຄືກັນ", "en": "Glad to meet you too.", "alt": ["Likewise", "Pleased too", "Nice to meet you too", "Glad too", "Me too"]}
+  ],
+  "talks": [
+    {"id": "t01-01", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ສະບາຍດີ ບໍ ?", "en": "How are you?"},
+      {"who": "B", "lo": "ຂ້ອຍ ສະບາຍດີ", "en": "I'm fine.", "ask": true, "wrong": [{"lo": "ຂອບໃຈ ເຈົ້າ", "en": "Thank you."}, {"lo": "ຂ້ອຍ", "en": "Me."}]}
+    ]},
+    {"id": "t01-02", "lines": [
+      {"who": "A", "lo": "ດີ ບໍ ?", "en": "Is it good?"},
+      {"who": "B", "lo": "ດີ ຫຼາຍ", "en": "Very good!", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ສະບາຍດີ", "en": "I'm fine."}, {"lo": "ເຈົ້າ ສະບາຍດີ ບໍ ?", "en": "How are you?"}]}
+    ]},
+    {"id": "t01-03", "lines": [
+      {"who": "A", "lo": "ຂໍໂທດ ເດີ", "en": "Sorry about that!"},
+      {"who": "B", "lo": "ບໍ່ເປັນຫຍັງ", "en": "No problem.", "ask": true, "wrong": [{"lo": "ຂອບໃຈຫຼາຍໆ", "en": "Thank you very much."}, {"lo": "ສະບາຍດີ ບໍ ?", "en": "Are you well?"}]}
+    ]},
+    {"id": "t01-04", "lines": [
+      {"who": "A", "lo": "ຂອບໃຈຫຼາຍໆ", "en": "Thank you very much."},
+      {"who": "B", "lo": "ບໍ່ເປັນຫຍັງ ເດີ", "en": "You're welcome!", "ask": true, "wrong": [{"lo": "ຂໍໂທດ", "en": "Sorry."}, {"lo": "ບໍ່ ດີ", "en": "It's not good."}]}
+    ]},
+    {"id": "t01-05", "lines": [
+      {"who": "A", "lo": "ຂ້ອຍ ໄປ ກ່ອນ ເດີ", "en": "I'm heading off now!"},
+      {"who": "B", "lo": "ໂຊກດີ / ພົບກັນໃໝ່", "en": "Good luck, see you again.", "ask": true, "wrong": [{"lo": "ບໍ່ ດີ", "en": "It's not good."}, {"lo": "ແມ່ນ ບໍ ?", "en": "Is that right?"}]}
+    ]},
+    {"id": "t01-06", "lines": [
+      {"who": "A", "lo": "ຍິນດີທີ່ໄດ້ຮູ້ຈັກ", "en": "Nice to meet you."},
+      {"who": "B", "lo": "ຍິນດີ ຄືກັນ", "en": "Glad to meet you too.", "ask": true, "wrong": [{"lo": "ຂໍໂທດ ເດີ", "en": "Sorry about that!"}, {"lo": "ບໍ່ ໄປ", "en": "Not going."}]}
+    ]}
+  ]
+}

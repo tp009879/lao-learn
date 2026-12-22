@@ -5,6 +5,9 @@
 - Lesson engine and its tests
 - Pronunciation tool, evidence files
 
+## Units (played start to finish in the real app, with and without sound)
+- [x] 1. Greetings
+
 ## Next
 - App screens, game, drive mode, offline support
 - Test each unit in the real app and commit it
