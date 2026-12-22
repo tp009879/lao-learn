@@ -16,6 +16,7 @@
 - [x] 8. Time and Days
 - [x] 9. Home and Daily Life
 - [x] 10. Getting Around
+- [x] 11. Feelings and Small Talk
 
 ## Next
 - App screens, game, drive mode, offline support

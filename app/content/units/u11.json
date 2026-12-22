@@ -1,0 +1,92 @@
+{
+  "id": 11,
+  "title": "Feelings and Small Talk",
+  "icon": "smiling-face-with-smiling-eyes",
+  "color": "coral",
+  "blurb": "Moods, weather, what you like, and giving compliments",
+  "tips": [
+    {"title": "Feelings live in the heart", "body": "ໃຈ is \"heart\", and it shows up in many feelings: ດີໃຈ (good-heart) is happy, ເສຍໃຈ (lost-heart) is sad, ໃຈຮ້າຍ (fierce-heart) is angry. Flip ດີໃຈ to ໃຈດີ and it means \"kind\"."},
+    {"title": "ແທ້ makes it sincere", "body": "Add ແທ້ at the end of a compliment: ງາມແທ້, \"really beautiful\"."},
+    {"title": "Weather needs no \"it\"", "body": "Just describe it: ຮ້ອນຫຼາຍ, \"It's very hot\". ຝົນຕົກ, \"rain falls\", is \"It's raining\"."}
+  ],
+  "lessons": [
+    {"id": "11-1", "title": "How do you feel?", "words": ["diijai", "siajai", "mueai", "jaihaai", "yaan", "yaa"], "sentences": ["s11-01", "s11-02", "s11-03", "s11-04"], "talks": ["t11-01"]},
+    {"id": "11-2", "title": "Not feeling well", "words": ["jep", "hua", "bawawsabaai", "yaa2", "khithawawt"], "sentences": ["s11-05", "s11-06", "s11-07", "s11-08"], "talks": ["t11-02"]},
+    {"id": "11-3", "title": "Weather", "words": ["aakaat", "fontok", "daeaet", "naao", "lom"], "sentences": ["s11-09", "s11-10", "s11-11", "s11-12"], "talks": ["t11-03"]},
+    {"id": "11-4", "title": "Having fun", "words": ["muan", "pheeng", "hawawngpheeng", "fawawn", "nyim", "maa2"], "sentences": ["s11-13", "s11-14", "s11-15", "s11-16"], "talks": ["t11-04"]},
+    {"id": "11-5", "title": "Say something nice", "words": ["keng", "jaidii", "naahak", "ngaam", "thaeae"], "sentences": ["s11-17", "s11-18", "s11-19", "s11-20"], "talks": ["t11-05"]}
+  ],
+  "words": [
+    {"id": "diijai", "lo": "ດີໃຈ", "rom": "dǐi-jǎi", "en": "happy", "alt": ["glad"], "pos": "adj", "pic": "grinning-face-with-big-eyes", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "siajai", "lo": "ເສຍໃຈ", "rom": "sǐa-jǎi", "en": "sad", "alt": ["sorry"], "pos": "adj", "pic": "crying-face", "note": "Also \"sorry\" about bad news.", "status": "unverified", "src": ["Preply"]},
+    {"id": "mueai", "lo": "ເມື່ອຍ", "rom": "mʉai", "en": "tired", "pos": "adj", "pic": "tired-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "jaihaai", "lo": "ໃຈຮ້າຍ", "rom": "jǎi-hâai", "en": "angry", "alt": ["mad"], "pos": "adj", "pic": "angry-face", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "yaan", "lo": "ຢ້ານ", "rom": "yâan", "en": "afraid", "alt": ["scared", "fear"], "pos": "verb", "pic": "fearful-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "yaa", "lo": "ຢ່າ", "rom": "yaa", "en": "don't", "alt": ["do not"], "pos": "part", "pic": "prohibited", "picHint": true, "note": "Goes before the verb: ຢ່າໄປ, \"Don't go\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "jep", "lo": "ເຈັບ", "rom": "jép", "en": "hurt", "alt": ["sore", "pain"], "pos": "verb", "pic": "face-with-head-bandage", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "hua", "lo": "ຫົວ", "rom": "hǔa", "en": "head", "alt": ["laugh"], "pos": "noun", "pic": "bust-in-silhouette", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
+    {"id": "bawawsabaai", "lo": "ບໍ່ສະບາຍ", "rom": "bɔɔ-sa-bǎai", "en": "sick", "alt": ["not well", "unwell"], "pos": "adj", "pic": "face-with-thermometer", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "yaa2", "lo": "ຢາ", "rom": "yǎa", "en": "medicine", "pos": "noun", "pic": "pill", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "khithawawt", "lo": "ຄິດຮອດ", "rom": "khit-hɔ̂ɔt", "en": "miss (someone)", "alt": ["miss"], "pos": "verb", "pic": "broken-heart", "picHint": true, "note": "Missing a person or place, not a bus.", "status": "unverified", "src": ["Ling"]},
+    {"id": "aakaat", "lo": "ອາກາດ", "rom": "ǎa-kàat", "en": "weather", "alt": ["air"], "pos": "noun", "pic": "sun-behind-cloud", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "fontok", "lo": "ຝົນຕົກ", "rom": "fǒn-tók", "en": "rain", "alt": ["it's raining", "raining"], "pos": "verb", "pic": "cloud-with-rain", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "daeaet", "lo": "ແດດ", "rom": "dɛ̀ɛt", "en": "sunshine", "alt": ["sun", "sunlight"], "pos": "noun", "pic": "sun", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "naao", "lo": "ໜາວ", "rom": "nǎao", "en": "cold", "pos": "adj", "pic": "cold-face", "note": "You feel cold, or the weather is cold.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "lom", "lo": "ລົມ", "rom": "lóm", "en": "wind", "pos": "noun", "pic": "wind-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "muan", "lo": "ມ່ວນ", "rom": "muan", "en": "fun", "alt": ["enjoyable"], "pos": "adj", "pic": "party-popper", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI", "NIU Spoken Lao"]},
+    {"id": "pheeng", "lo": "ເພງ", "rom": "phéeng", "en": "song", "alt": ["music"], "pos": "noun", "pic": "musical-notes", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "hawawngpheeng", "lo": "ຮ້ອງເພງ", "rom": "hɔ̂ɔng-phéeng", "en": "sing", "pos": "verb", "pic": "microphone", "status": "confirmed", "src": ["MOPT dictionary", "NIU Spoken Lao"]},
+    {"id": "fawawn", "lo": "ຟ້ອນ", "rom": "fɔ̂ɔn", "en": "dance", "pos": "verb", "pic": "woman-dancing", "note": "Traditional Lao dancing, with graceful hands.", "status": "confirmed", "src": ["MOPT dictionary", "NIU Spoken Lao"]},
+    {"id": "nyim", "lo": "ຍິ້ມ", "rom": "nyîm", "en": "smile", "pos": "verb", "pic": "slightly-smiling-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "maa2", "lo": "ໝາ", "rom": "mǎa", "en": "dog", "alt": ["dogs"], "pos": "noun", "pic": "dog-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "keng", "lo": "ເກັ່ງ", "rom": "keng", "en": "good at it", "alt": ["skilled", "clever", "talented"], "pos": "adj", "pic": "trophy", "picHint": true, "status": "confirmed", "src": ["NIU Spoken Lao", "Preply"]},
+    {"id": "jaidii", "lo": "ໃຈດີ", "rom": "jǎi-dǐi", "en": "kind", "alt": ["good-hearted", "nice"], "pos": "adj", "pic": "yellow-heart", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Ling"]},
+    {"id": "naahak", "lo": "ໜ້າຮັກ", "rom": "nàa-hak", "en": "cute", "alt": ["lovely", "adorable"], "pos": "adj", "pic": "smiling-face-with-heart-eyes", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "ngaam", "lo": "ງາມ", "rom": "ngáam", "en": "beautiful", "alt": ["pretty"], "pos": "adj", "pic": "cherry-blossom", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "thaeae", "lo": "ແທ້", "rom": "thɛ̂ɛ", "en": "really", "alt": ["truly", "so"], "pos": "adv", "pic": "sparkles", "picHint": true, "status": "unverified", "src": ["MOPT dictionary"]}
+  ],
+  "sentences": [
+    {"id": "s11-01", "lo": "ຂ້ອຍ ດີໃຈ ຫຼາຍ", "en": "I'm very happy.", "alt": ["I am very happy", "I'm so happy", "I'm really happy"]},
+    {"id": "s11-02", "lo": "ເຈົ້າ ເມື່ອຍ ບໍ ?", "en": "Are you tired?"},
+    {"id": "s11-03", "lo": "ຢ່າ ໃຈຮ້າຍ ເດີ", "en": "Don't be angry!", "alt": ["Don't be mad", "Do not be angry"]},
+    {"id": "s11-04", "lo": "ມື້ນີ້ ຂ້ອຍ ເຮັດ ວຽກ ຫຼາຍ / ເມື່ອຍ ແລ້ວ", "en": "I worked a lot today. I'm tired.", "alt": ["Today I worked a lot I'm tired", "I worked a lot today I'm tired now"]},
+    {"id": "s11-05", "lo": "ຂ້ອຍ ເຈັບ ຫົວ", "en": "I have a headache.", "alt": ["My head hurts", "I've got a headache"]},
+    {"id": "s11-06", "lo": "ມື້ນີ້ ຂ້ອຍ ບໍ່ສະບາຍ", "en": "I'm not feeling well today.", "alt": ["I'm sick today", "Today I'm sick", "I am sick today", "Today I'm not feeling well", "I'm not well today", "Today I'm not well"], "orders": ["ຂ້ອຍ ບໍ່ສະບາຍ ມື້ນີ້"]},
+    {"id": "s11-07", "lo": "ກິນ ຢາ ແລ້ວ ບໍ ?", "en": "Have you taken medicine?", "alt": ["Did you take medicine?", "Have you taken your medicine?", "Did you take your medicine?", "Have you taken medicine yet?"]},
+    {"id": "s11-08", "lo": "ຂ້ອຍ ຄິດຮອດ ຄອບຄົວ", "en": "I miss my family.", "alt": ["I miss family"]},
+    {"id": "s11-09", "lo": "ມື້ນີ້ ອາກາດ ດີ ຫຼາຍ", "en": "The weather is very nice today.", "alt": ["The weather is very good today", "Today the weather is very good", "Today the weather is very nice", "The weather is great today"], "orders": ["ອາກາດ ດີ ຫຼາຍ ມື້ນີ້"]},
+    {"id": "s11-10", "lo": "ຝົນຕົກ ບໍ ?", "en": "Is it raining?", "alt": ["Is it going to rain?", "Does it rain?"]},
+    {"id": "s11-11", "lo": "ຂ້ອຍ ບໍ່ ມັກ ອາກາດ ໜາວ", "en": "I don't like cold weather.", "alt": ["I do not like cold weather"]},
+    {"id": "s11-12", "lo": "ມື້ອື່ນ ຝົນຕົກ ບໍ ?", "en": "Will it rain tomorrow?", "alt": ["Is it going to rain tomorrow?", "Tomorrow will it rain?"], "orders": ["ຝົນຕົກ ມື້ອື່ນ ບໍ"]},
+    {"id": "s11-13", "lo": "ມ່ວນ ບໍ ?", "en": "Is it fun?", "alt": ["Was it fun?", "Are you having fun?", "Did you have fun?"]},
+    {"id": "s11-14", "lo": "ຂ້ອຍ ມັກ ຟັງ ເພງ ລາວ", "en": "I like listening to Lao music.", "alt": ["I like to listen to Lao music", "I like listening to Lao songs", "I like to listen to Lao songs"]},
+    {"id": "s11-15", "lo": "ເຈົ້າ ມັກ ຮ້ອງເພງ ບໍ ?", "en": "Do you like to sing?", "alt": ["Do you like singing?"]},
+    {"id": "s11-16", "lo": "ໄປ ຟ້ອນ ມ່ວນ ຫຼາຍ", "en": "Going dancing is a lot of fun.", "alt": ["Going dancing is very fun", "Going dancing is really fun"]},
+    {"id": "s11-17", "lo": "ເຈົ້າ ເວົ້າ ພາສາ ລາວ ເກັ່ງ ຫຼາຍ", "en": "You speak Lao very well.", "alt": ["You're very good at speaking Lao", "You speak Lao really well", "You speak very good Lao"]},
+    {"id": "s11-18", "lo": "ລູກສາວ ຂອງ ເຈົ້າ ໜ້າຮັກ ແທ້", "en": "Your daughter is really cute.", "alt": ["Your daughter is so cute", "Your daughter is really lovely"]},
+    {"id": "s11-19", "lo": "ເຈົ້າ ໃຈດີ ຫຼາຍ", "en": "You're very kind.", "alt": ["You are very kind", "You're so kind"]},
+    {"id": "s11-20", "lo": "ປະເທດ ລາວ ງາມ ແທ້", "en": "Laos is really beautiful.", "alt": ["Laos is so beautiful", "Laos is truly beautiful", "Laos is really pretty"]}
+  ],
+  "talks": [
+    {"id": "t11-01", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ເມື່ອຍ ບໍ ?", "en": "Are you tired?"},
+      {"who": "B", "lo": "ເມື່ອຍ / ຂ້ອຍ ຢາກ ນອນ", "en": "Yes. I want to sleep.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ຢາກ ຊື້ ປີ້", "en": "I want to buy a ticket."}, {"lo": "ຢູ່ ຂ້າງ ວັດ", "en": "Next to the temple."}]}
+    ]},
+    {"id": "t11-02", "lines": [
+      {"who": "A", "lo": "ຂ້ອຍ ເຈັບ ຫົວ", "en": "I have a headache."},
+      {"who": "B", "lo": "ກິນ ຢາ ແລ້ວ ບໍ ?", "en": "Have you taken medicine?", "ask": true, "wrong": [{"lo": "ດີ ຫຼາຍ", "en": "Very good!"}, {"lo": "ລ້ຽວ ຂວາ ເດີ", "en": "Turn right."}]}
+    ]},
+    {"id": "t11-03", "lines": [
+      {"who": "A", "lo": "ມື້ນີ້ ອາກາດ ເປັນ ແນວໃດ ?", "en": "How is the weather today?"},
+      {"who": "B", "lo": "ຮ້ອນ ຫຼາຍ / ບໍ່ ມີ ລົມ", "en": "Very hot. There's no wind.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ເຈັບ ຫົວ", "en": "I have a headache."}, {"lo": "ມື້ນີ້ ແມ່ນ ວັນຈັນ", "en": "Today is Monday."}]}
+    ]},
+    {"id": "t11-04", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ມັກ ເຮັດ ຫຍັງ ?", "en": "What do you like to do?"},
+      {"who": "B", "lo": "ຂ້ອຍ ມັກ ຮ້ອງເພງ ແລະ ຟ້ອນ", "en": "I like to sing and dance.", "ask": true, "wrong": [{"lo": "ຝົນຕົກ ຫຼາຍ", "en": "It's raining a lot."}, {"lo": "ຂ້ອຍ ຢ້ານ ໝາ", "en": "I'm afraid of dogs."}]}
+    ]},
+    {"id": "t11-05", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ເວົ້າ ພາສາ ລາວ ເກັ່ງ ແທ້", "en": "You speak Lao really well."},
+      {"who": "B", "lo": "ຂອບໃຈຫຼາຍໆ / ເຈົ້າ ໃຈດີ", "en": "Thank you very much. You're kind.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ບໍ່ ມັກ ເຈົ້າ", "en": "I don't like you."}, {"lo": "ຝົນຕົກ ແລ້ວ", "en": "It's raining now."}]}
+    ]}
+  ]
+}
