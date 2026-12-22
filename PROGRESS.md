@@ -17,6 +17,7 @@
 - [x] 9. Home and Daily Life
 - [x] 10. Getting Around
 - [x] 11. Feelings and Small Talk
+- [x] 12. Real Conversations
 
 ## Next
 - App screens, game, drive mode, offline support

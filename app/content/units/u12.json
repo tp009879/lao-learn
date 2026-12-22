@@ -1,0 +1,112 @@
+{
+  "id": 12,
+  "title": "Real Conversations",
+  "icon": "speech-balloon",
+  "color": "gold",
+  "blurb": "Full conversations that use everything you've learned",
+  "tips": [
+    {"title": "Join your ideas", "body": "ແຕ່ is \"but\", ເພາະວ່າ is \"because\", ແລະ is \"and\". They go where they do in English."},
+    {"title": "Ever, never", "body": "ເຄີຍ before a verb is \"have ever\": ເຈົ້າເຄີຍໄປລາວບໍ? is \"Have you ever been to Laos?\" ບໍ່ເຄີຍ is \"never\"."},
+    {"title": "Keep the conversation going", "body": "If you get lost, say ເວົ້າຊ້າໆແດ່, \"Speak slowly, please\", or ເວົ້າອີກແດ່, \"Say it again, please\"."}
+  ],
+  "lessons": [
+    {"id": "12-1", "title": "At the market", "words": ["suai", "nawawi", "nyai", "nam2", "iik"], "sentences": ["s12-01", "s12-02", "s12-03", "s12-04"], "talks": ["t12-01"]},
+    {"id": "12-2", "title": "At the restaurant", "words": ["naenam", "taeae", "naeaenawawn", "phiseet"], "sentences": ["s12-05", "s12-06", "s12-07"], "talks": ["t12-02"]},
+    {"id": "12-3", "title": "Meeting the family", "words": ["pennyang", "phawwaa", "khoeoei", "don", "nyang2", "namkan"], "sentences": ["s12-08", "s12-09", "s12-10"], "talks": ["t12-03"]},
+    {"id": "12-4", "title": "Lost in town", "words": ["saasaa", "tawawng", "khaam", "toklong"], "sentences": ["s12-11", "s12-12", "s12-13"], "talks": ["t12-04"]},
+    {"id": "12-5", "title": "Making plans", "words": ["waang", "thiao", "phawawm"], "sentences": ["s12-14", "s12-15", "s12-16"], "talks": ["t12-05"]}
+  ],
+  "words": [
+    {"id": "suai", "lo": "ຊ່ວຍ", "rom": "suai", "en": "help", "pos": "verb", "pic": "ring-buoy", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "nawawi", "lo": "ນ້ອຍ", "rom": "nɔ̂ɔi", "en": "small", "alt": ["little"], "pos": "adj", "pic": "mouse-face", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "nyai", "lo": "ໃຫຍ່", "rom": "nyai", "en": "big", "alt": ["large"], "pos": "adj", "pic": "elephant", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "nam2", "lo": "ນຳ", "rom": "nám", "en": "with", "alt": ["along", "too"], "pos": "prep", "pic": "busts-in-silhouette", "picHint": true, "note": "Comes after: ໄປນຳ is \"go along too\".", "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "iik", "lo": "ອີກ", "rom": "ìik", "en": "again", "alt": ["more", "another"], "pos": "adv", "pic": "repeat-button", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
+    {"id": "naenam", "lo": "ແນະນຳ", "rom": "nɛ-nám", "en": "recommend", "alt": ["suggest", "introduce"], "pos": "verb", "pic": "megaphone", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "taeae", "lo": "ແຕ່", "rom": "tɛɛ", "en": "but", "pos": "conj", "pic": "left-right-arrow", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "naeaenawawn", "lo": "ແນ່ນອນ", "rom": "nɛɛ-nɔ́ɔn", "en": "of course", "alt": ["certainly", "sure"], "pos": "adv", "pic": "check-mark-button", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "phiseet", "lo": "ພິເສດ", "rom": "phi-sèet", "en": "special", "pos": "adj", "pic": "star", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "pennyang", "lo": "ເປັນຫຍັງ", "rom": "pěn-nyǎng", "en": "why", "alt": ["what's wrong"], "pos": "q", "pic": "thinking-face", "picHint": true, "note": "On its own, ເປັນຫຍັງ? also asks \"What's the matter?\"", "status": "confirmed", "src": ["Wiktionary", "Ling"]},
+    {"id": "phawwaa", "lo": "ເພາະວ່າ", "rom": "phɔ-waa", "en": "because", "pos": "conj", "pic": "light-bulb", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "khoeoei", "lo": "ເຄີຍ", "rom": "khə́əi", "en": "ever", "alt": ["have ever", "used to"], "pos": "adv", "pic": "world-map", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "don", "lo": "ດົນ", "rom": "dǒn", "en": "long (time)", "alt": ["for a long time"], "pos": "adv", "pic": "hourglass-done", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "nyang2", "lo": "ຍັງ", "rom": "nyáng", "en": "still", "alt": ["not yet", "yet"], "pos": "adv", "pic": "hourglass-not-done", "picHint": true, "note": "ຍັງບໍ່ is \"not yet\".", "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "namkan", "lo": "ນຳກັນ", "rom": "nám-kǎn", "en": "together", "pos": "adv", "pic": "people-hugging", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "saasaa", "lo": "ຊ້າໆ", "rom": "sâa-sâa", "en": "slowly", "alt": ["slow"], "pos": "adv", "pic": "snail", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "tawawng", "lo": "ຕ້ອງ", "rom": "tɔ̂ɔng", "en": "must", "alt": ["have to", "need to"], "pos": "verb", "pic": "red-exclamation-mark", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "khaam", "lo": "ຂ້າມ", "rom": "khàam", "en": "cross", "alt": ["go across"], "pos": "verb", "pic": "children-crossing", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "toklong", "lo": "ຕົກລົງ", "rom": "tók-lóng", "en": "okay", "alt": ["agree", "agreed", "deal"], "pos": "verb", "pic": "ok-button", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "waang", "lo": "ວ່າງ", "rom": "waang", "en": "free", "alt": ["available", "not busy"], "pos": "adj", "pic": "open-hands", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "thiao", "lo": "ທ່ຽວ", "rom": "thiao", "en": "travel", "alt": ["go out", "visit"], "pos": "verb", "pic": "luggage", "picHint": true, "note": "ໄປທ່ຽວ is \"go on a trip\" or \"go out for fun\".", "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "phawawm", "lo": "ພ້ອມ", "rom": "phɔ̂ɔm", "en": "ready", "pos": "adj", "pic": "racing-car", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]}
+  ],
+  "sentences": [
+    {"id": "s12-01", "lo": "ຊ່ວຍ ຂ້ອຍ ແດ່", "en": "Please help me.", "alt": ["Help me please", "Can you help me"]},
+    {"id": "s12-02", "lo": "ອັນ ນີ້ ນ້ອຍ / ມີ ອັນ ໃຫຍ່ ບໍ ?", "en": "This one is small. Do you have a big one?", "alt": ["This is small do you have a big one", "This one is small is there a big one"]},
+    {"id": "s12-03", "lo": "ເວົ້າ ອີກ ແດ່", "en": "Say it again, please.", "alt": ["Please say it again", "Say that again please", "Please say that again"]},
+    {"id": "s12-04", "lo": "ຂ້ອຍ ໄປ ນຳ ໄດ້ ບໍ ?", "en": "Can I go with you?", "alt": ["Can I go too?", "Can I come along?", "Can I go along?", "Can I come with you?", "Can I come too?"]},
+    {"id": "s12-05", "lo": "ເຈົ້າ ແນະນຳ ຫຍັງ ?", "en": "What do you recommend?", "alt": ["What would you recommend?"]},
+    {"id": "s12-06", "lo": "ແຊບ ແຕ່ ເຜັດ ຫຼາຍ", "en": "Delicious but very spicy.", "alt": ["It's delicious but very spicy", "Tasty but very spicy", "It's tasty but very spicy"]},
+    {"id": "s12-07", "lo": "ມື້ນີ້ ມີ ຫຍັງ ພິເສດ ບໍ ?", "en": "Is there anything special today?", "alt": ["Do you have anything special today?", "Anything special today?", "Today is there anything special?"], "orders": ["ມີ ຫຍັງ ພິເສດ ມື້ນີ້ ບໍ"]},
+    {"id": "s12-08", "lo": "ເຈົ້າ ເຄີຍ ໄປ ວຽງຈັນ ບໍ ?", "en": "Have you ever been to Vientiane?", "alt": ["Have you been to Vientiane?", "Have you ever gone to Vientiane?"]},
+    {"id": "s12-09", "lo": "ເປັນຫຍັງ ເຈົ້າ ຮຽນ ພາສາ ລາວ ?", "en": "Why are you learning Lao?", "alt": ["Why do you study Lao?", "Why are you studying Lao?", "Why do you learn Lao?"]},
+    {"id": "s12-10", "lo": "ເພາະວ່າ ຂ້ອຍ ຮັກ ປະເທດ ລາວ", "en": "Because I love Laos."},
+    {"id": "s12-11", "lo": "ເວົ້າ ຊ້າໆ ແດ່", "en": "Please speak slowly.", "alt": ["Speak slowly please", "Speak slowly"]},
+    {"id": "s12-12", "lo": "ຂ້ອຍ ຕ້ອງ ໄປ ໂຮງໝໍ", "en": "I have to go to the hospital.", "alt": ["I must go to the hospital", "I need to go to the hospital"]},
+    {"id": "s12-13", "lo": "ຂ້າມ ຖະໜົນ ລະວັງ ເດີ", "en": "Be careful crossing the street!", "alt": ["Cross the street carefully", "Careful crossing the street", "Cross the road carefully", "Be careful crossing the road"]},
+    {"id": "s12-14", "lo": "ວັນເສົາ ເຈົ້າ ວ່າງ ບໍ ?", "en": "Are you free on Saturday?", "alt": ["On Saturday are you free?", "Are you free Saturday?"], "orders": ["ເຈົ້າ ວ່າງ ວັນເສົາ ບໍ"]},
+    {"id": "s12-15", "lo": "ໄປ ກິນ ເຂົ້າ ນຳກັນ ບໍ ?", "en": "Shall we go eat together?", "alt": ["Do you want to go eat together?", "Want to go eat together?", "Shall we go and eat together?", "Shall we eat together?"]},
+    {"id": "s12-16", "lo": "ຂ້ອຍ ພ້ອມ ແລ້ວ", "en": "I'm ready.", "alt": ["I am ready", "I'm ready now", "I am ready now"]}
+  ],
+  "talks": [
+    {"id": "t12-01", "title": "Buying fruit", "lines": [
+      {"who": "A", "lo": "ສະບາຍດີ / ຢາກ ໄດ້ ຫຍັງ ?", "en": "Hello! What do you want?"},
+      {"who": "B", "lo": "ຂ້ອຍ ຢາກ ຊື້ ໝາກໄມ້", "en": "I want to buy fruit.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ຢາກ ນອນ", "en": "I want to sleep."}, {"lo": "ຂ້ອຍ ມີ ລູກ ສອງ ຄົນ", "en": "I have two children."}]},
+      {"who": "A", "lo": "ອັນ ນີ້ ຫວານ ຫຼາຍ", "en": "This one is very sweet."},
+      {"who": "B", "lo": "ລາຄາ ເທົ່າໃດ ?", "en": "How much is it?", "ask": true, "wrong": [{"lo": "ດຽວນີ້ ຈັກ ໂມງ ?", "en": "What time is it now?"}, {"lo": "ເຈົ້າ ຊື່ ຫຍັງ ?", "en": "What's your name?"}]},
+      {"who": "A", "lo": "ສາມ ສິບ ພັນ ກີບ", "en": "Thirty thousand kip."},
+      {"who": "B", "lo": "ແພງ ຫຼາຍ / ຫຼຸດ ໄດ້ ບໍ ?", "en": "That's expensive. Can you lower the price?", "ask": true, "wrong": [{"lo": "ແຊບ ຫຼາຍ / ຂ້ອຍ ອີ່ມ ແລ້ວ", "en": "Delicious. I'm full."}, {"lo": "ໄກ ຫຼາຍ / ຂີ່ ລົດເມ ໄດ້ ບໍ ?", "en": "Very far. Can I take the bus?"}]},
+      {"who": "A", "lo": "ໄດ້ / ຊາວ ຫ້າ ພັນ", "en": "Okay. Twenty-five thousand."},
+      {"who": "B", "lo": "ຂອບໃຈ ເດີ / ຂ້ອຍ ເອົາ ອັນ ນີ້", "en": "Thanks! I'll take this one."}
+    ]},
+    {"id": "t12-02", "title": "Taking an order", "lines": [
+      {"who": "A", "lo": "ສະບາຍດີ / ເຊີນ ນັ່ງ / ຮັບ ຫຍັງ ດີ ?", "en": "Hello, have a seat. What would you like?"},
+      {"who": "B", "lo": "ເຈົ້າ ແນະນຳ ຫຍັງ ?", "en": "What do you recommend?"},
+      {"who": "A", "lo": "ຕຳໝາກຫຸ່ງ ແລະ ປີ້ງ ໄກ່ ແຊບ ຫຼາຍ", "en": "The papaya salad and grilled chicken are delicious.", "ask": true, "wrong": [{"lo": "ໂຮງແຮມ ຢູ່ ຂ້າງ ວັດ", "en": "The hotel is next to the temple."}, {"lo": "ຂ້ອຍ ຢ້ານ ໝາ", "en": "I'm afraid of dogs."}]},
+      {"who": "B", "lo": "ຂ້ອຍ ມັກ ຕຳໝາກຫຸ່ງ ແຕ່ ບໍ່ ມັກ ເຜັດ", "en": "I like papaya salad, but I don't like it spicy."},
+      {"who": "A", "lo": "ບໍ່ເປັນຫຍັງ / ບໍ່ ໃສ່ ໝາກເຜັດ", "en": "No problem. No chili in it.", "ask": true, "wrong": [{"lo": "ໃສ່ ໝາກເຜັດ ຫຼາຍ ເດີ", "en": "I'll put in lots of chili!"}, {"lo": "ຂໍໂທດ / ຂ້ອຍ ບໍ່ ມີ ເວລາ", "en": "Sorry, I don't have time."}]},
+      {"who": "B", "lo": "ຂໍ ເຂົ້າໜຽວ ແລະ ນ້ຳ ນຳ", "en": "Sticky rice and water too, please."},
+      {"who": "A", "lo": "ແນ່ນອນ / ເອົາ ຫຍັງ ຕື່ມ ບໍ ?", "en": "Of course. Anything else?", "ask": true, "wrong": [{"lo": "ເຈົ້າ ຕື່ນ ຈັກ ໂມງ ?", "en": "What time do you wake up?"}, {"lo": "ໄລ່ເງິນ ແດ່", "en": "The bill, please."}]},
+      {"who": "B", "lo": "ພໍ ແລ້ວ / ຂອບໃຈ", "en": "That's all, thank you."}
+    ]},
+    {"id": "t12-03", "title": "Meeting your friend's mother", "lines": [
+      {"who": "A", "lo": "ສະບາຍດີ / ແມ່ / ນີ້ ແມ່ນ ແອນນາ", "en": "Hi, Mom. This is Anna."},
+      {"who": "B", "lo": "ສະບາຍດີ ປ້າ / ຍິນດີທີ່ໄດ້ຮູ້ຈັກ", "en": "Hello, Auntie. Nice to meet you.", "ask": true, "wrong": [{"lo": "ລາກ່ອນ ປ້າ / ໂຊກດີ", "en": "Goodbye, Auntie. Good luck."}, {"lo": "ປ້າ ອາຍຸ ຈັກ ປີ ?", "en": "How old are you, Auntie?"}]},
+      {"who": "C", "lo": "ລູກ ມາ ຈາກ ໃສ ?", "en": "Where are you from, dear?"},
+      {"who": "B", "lo": "ຂ້ອຍ ມາ ຈາກ ອາເມລິກາ", "en": "I'm from America.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ໄປ ຕະຫຼາດ", "en": "I'm going to the market."}, {"lo": "ຂ້ອຍ ຢູ່ ຫຼັງ ເຮືອນ", "en": "I'm behind the house."}]},
+      {"who": "C", "lo": "ຢູ່ ລາວ ດົນ ແລ້ວ ບໍ ?", "en": "Have you been in Laos long?"},
+      {"who": "B", "lo": "ສອງ ເດືອນ ແລ້ວ", "en": "Two months now.", "ask": true, "wrong": [{"lo": "ສອງ ໂມງ ເຄິ່ງ", "en": "Half past two."}, {"lo": "ສອງ ພັນ ກີບ", "en": "Two thousand kip."}]},
+      {"who": "C", "lo": "ເຈົ້າ ເວົ້າ ລາວ ເກັ່ງ ແທ້ / ກິນ ເຂົ້າ ແລ້ວ ບໍ ?", "en": "You speak Lao so well! Have you eaten?"},
+      {"who": "B", "lo": "ຂອບໃຈ ປ້າ / ຍັງ ບໍ່ ໄດ້ ກິນ", "en": "Thank you, Auntie. Not yet.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ໃຈຮ້າຍ ຫຼາຍ", "en": "I'm very angry."}, {"lo": "ມື້ອື່ນ ແມ່ນ ວັນພຸດ", "en": "Tomorrow is Wednesday."}]},
+      {"who": "C", "lo": "ເຊີນ ກິນ ນຳກັນ ເດີ", "en": "Please eat with us!"}
+    ]},
+    {"id": "t12-04", "title": "Asking the way", "lines": [
+      {"who": "B", "lo": "ຂໍໂທດ / ໄປ ຕະຫຼາດ ແນວໃດ ?", "en": "Excuse me, how do I get to the market?", "ask": true, "wrong": [{"lo": "ຂໍໂທດ / ຕະຫຼາດ ແຊບ ບໍ ?", "en": "Excuse me, is the market delicious?"}, {"lo": "ຂອບໃຈ / ຂ້ອຍ ອີ່ມ ແລ້ວ", "en": "Thanks, I'm full."}]},
+      {"who": "A", "lo": "ໄປ ຊື່ໆ / ຂ້າມ ຖະໜົນ ແລ້ວ ລ້ຽວ ຂວາ", "en": "Go straight, cross the street, then turn right."},
+      {"who": "B", "lo": "ຂ້ອຍ ບໍ່ ເຂົ້າໃຈ / ເວົ້າ ຊ້າໆ ແດ່", "en": "I don't understand. Please speak slowly.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ມັກ ຟັງ ເພງ", "en": "I like listening to music."}, {"lo": "ເອົາ ສອງ ໃບ", "en": "Two tickets."}]},
+      {"who": "A", "lo": "ໄປ ຊື່ໆ / ລ້ຽວ ຂວາ / ຕະຫຼາດ ຢູ່ ຂ້າງ ວັດ", "en": "Go straight. Turn right. The market is next to the temple."},
+      {"who": "B", "lo": "ເຂົ້າໃຈ ແລ້ວ / ຍ່າງ ໄປ ໄກ ບໍ ?", "en": "I understand now. Is it far to walk?", "ask": true, "wrong": [{"lo": "ບໍ່ ເປັນ ຄູ / ເປັນ ນັກຮຽນ", "en": "Not a teacher, a student."}, {"lo": "ຂ້ອຍ ບໍ່ ມັກ ວັດ", "en": "I don't like temples."}]},
+      {"who": "A", "lo": "ບໍ່ ໄກ / ສິບ ນາທີ", "en": "Not far. Ten minutes."},
+      {"who": "B", "lo": "ຂອບໃຈຫຼາຍໆ", "en": "Thank you very much."}
+    ]},
+    {"id": "t12-05", "title": "A trip together", "lines": [
+      {"who": "A", "lo": "ວັນເສົາ ເຈົ້າ ວ່າງ ບໍ ?", "en": "Are you free on Saturday?"},
+      {"who": "B", "lo": "ວ່າງ / ເປັນຫຍັງ ?", "en": "Yes, I'm free. Why?", "ask": true, "wrong": [{"lo": "ແພງ / ບໍ່ ຊື້", "en": "Expensive. I won't buy it."}, {"lo": "ວັນເສົາ ຮ້ອນ ບໍ ?", "en": "Is Saturday hot?"}]},
+      {"who": "A", "lo": "ໄປ ທ່ຽວ ວັດ ນຳກັນ ບໍ ?", "en": "Shall we go see the temples together?"},
+      {"who": "B", "lo": "ດີ ຫຼາຍ / ໄປ ຈັກ ໂມງ ?", "en": "Great! What time shall we go?", "ask": true, "wrong": [{"lo": "ດີ ຫຼາຍ / ເອົາ ຈັກ ຖ້ວຍ ?", "en": "Great! How many bowls?"}, {"lo": "ຂ້ອຍ ເຈັບ ຫົວ ມື້ວານນີ້", "en": "I had a headache yesterday."}]},
+      {"who": "A", "lo": "ແປດ ໂມງ ຕອນເຊົ້າ / ຂີ່ ຕຸກຕຸກ ໄປ", "en": "Eight in the morning. We'll take a tuk-tuk."},
+      {"who": "B", "lo": "ຕົກລົງ / ຂ້ອຍ ຊິ ລໍຖ້າ ຢູ່ ໂຮງແຮມ", "en": "Okay. I'll wait at the hotel.", "ask": true, "wrong": [{"lo": "ຕົກລົງ / ຂ້ອຍ ຊິ ນອນ ແປດ ໂມງ ຕອນເຊົ້າ", "en": "Okay. I'll go to bed at eight in the morning."}, {"lo": "ຂໍ ນ້ຳກ້ອນ ແດ່", "en": "Ice, please."}]},
+      {"who": "A", "lo": "ພົບກັນໃໝ່ ວັນເສົາ ເດີ", "en": "See you again on Saturday!"}
+    ]}
+  ]
+}
