@@ -1,0 +1,67 @@
+# Decisions
+
+Choices made while building Lao Learn overnight, and why. Newest sections are at the bottom of each topic.
+
+## Missing files (please read)
+
+- **No repository was attached to the session.** The working folder was empty and GitHub was not connected, so there was no icons folder, no `icon.svg` and no Freelang word list. I looked for them in the connected Google Drive as well and found nothing.
+- **Nothing could be pushed.** Every step is committed to a local git repository instead, delivered as a zip and a git bundle.
+- **Icons are stand-ins.** I drew an elephant icon in blue, gold, coral and cream so the app is complete. Put your own five files in an `icons` folder at the top of the project and run `python tools/build.py`: they replace the stand-ins everywhere.
+- **Xang is my drawing**, based on your description (elephant, blue, gold, coral, cream), not a copy of your `icon.svg`. The four moods are in `app/js/xang.js`.
+
+## Freelang word list
+
+- The file was not available, so I could not read its copyright notice, and I did not use any of its data.
+- A web search shows Freelang's usual terms: free for personal use, may be passed on only unmodified, and may not be put at the disposal of the public in a changed form. The project site itself was blocked, so I could not read the exact wording. **Read the notice in your copy.**
+- To be safe: `.gitignore` leaves out any file with "freelang" in its name, and only the `app/` folder gets published. If you add the list to your repo folder, it stays on your computer.
+
+## Where the Lao comes from
+
+- A word is marked **confirmed** when at least two independent sources agree on it: English Wiktionary, the Lao government (MOPT) Lao-English dictionary, Unicode CLDR, Android's Lao translation, or published Lao lessons found by web search (Omniglot, Northern Illinois University, Preply, Ling, Culture Trip).
+- Everything else is **unverified**. It is tagged in the app, in the review sheets, and listed in `UNVERIFIED.md`.
+- `data/evidence.csv` and `data/evidence-alphabet-tones.csv` show what each source says about every word.
+- **Example sentences and conversations are mine.** I built them from checked words and common patterns. No Lao speaker has checked them. That is what the review sheets are for.
+- One GitHub source (rober42539/lao-dictionary) now holds only a link to an unknown site in place of its data. I did not use it or follow the link.
+
+### Blocked websites
+
+www.freelang.net, en.wiktionary.org, kaikki.org, www.sealang.net, en.wikipedia.org, downloads.tatoeba.org, huggingface.co, www.omniglot.com, learn.microsoft.com, ling-app.com, preply.com, seasite.niu.edu, guides.travel.sygic.com. Wiktionary's data was used through a copy on GitHub. The others were only seen as search results.
+
+## Course
+
+- 12 units, 5 lessons and a quiz each, 310 words, about 25 per unit (unit 12 has 22 because it mostly reuses earlier words).
+- Everyday spoken Vientiane Lao: ບໍ່ and ບໍ, ຊິ, ເດີ, ແດ່, ຍາມໃດ, ເຮັດ, rather than formal written forms.
+- No word is used in a sentence before it has been taught. An automated test checks this.
+- Words that could both be right (two words for "drink", say) are never offered against each other.
+
+## Pronunciation system
+
+One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.py`), so it cannot drift:
+
+- Letters follow the style of common Lao and Thai textbooks: ɛ ɔ ə ʉ, and long vowels are doubled (aa).
+- Tones of Vientiane: mid **a** (no mark), high rising **á**, low rising **ǎ**, high falling **â**, low falling **à**.
+- Weak first syllables (sa-, pa-, ta-) have no mark, because the tone almost disappears in speech.
+- ຣ is written l, the way most people say it.
+- Checked against Wiktionary's Vientiane pronunciations: 98% agree. The known difference that affects a taught word is ສະໜາມບິນ (airport), where Wiktionary gives a different tone. It is flagged on the unit 10 review sheet.
+
+## Exercises and scoring
+
+- 10 to 15 scored exercises per lesson. New words get a card first, which is not scored.
+- Each wrong answer costs a heart and comes back at the end of the lesson until it is right.
+- In matching pairs, a slip costs nothing. A heart is lost only from single-answer exercises.
+- Speaking exercises are rated by you. The app never judges your pronunciation.
+- Without audio, listening exercises are swapped for silent ones, and tone exercises ask which spelling matches a meaning.
+
+## Game rules
+
+- 5 hearts. One comes back every 30 minutes, or for finishing a practice. Practice never costs hearts.
+- Quiz: 15 questions, pass with 3 mistakes or fewer. Skip-ahead test: 20 questions, 4 mistakes or fewer.
+- Review schedule: 1, 3, 7, 16, 35 and 80 days. A miss sends the word back to the start.
+- Streak freeze: start with 1, hold up to 2, earn one for every 7 days in a row. Used automatically for a missed day.
+
+## Technology
+
+- Plain HTML, CSS and JavaScript with no build step and no outside code. There is nothing to install and nothing that goes out of date.
+- Everything in `app/` is the website. Nothing else needs to be uploaded.
+- Fonts: Noto Sans Lao Looped for Lao (letters with loops are easier for beginners; Settings has a modern style too), Baloo 2 for headings, Andika for text and pronunciation. All under the Open Font License.
+- Pictures: Microsoft Fluent Emoji (MIT license), plus a Lao flag and a stove I drew. They look the same on every phone.

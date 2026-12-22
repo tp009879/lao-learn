@@ -1,0 +1,509 @@
+{
+  "classes": {
+    "high": "High",
+    "mid": "Middle",
+    "low": "Low"
+  },
+  "classNote": "Every consonant belongs to a class: high, middle or low. The class works with the tone mark to set the tone. Two letters can sound the same and still give different tones.",
+  "consonants": [
+    {
+      "lo": "ກ",
+      "sound": "k",
+      "cls": "mid",
+      "say": "ກໍ ໄກ່",
+      "word": {"lo": "ໄກ່", "rom": "kai", "en": "chicken", "pic": "chicken", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "final": "k",
+      "note": "A soft k with no puff of air, close to the g in \"go\"."
+    },
+    {
+      "lo": "ຂ",
+      "sound": "kh",
+      "cls": "high",
+      "say": "ຂໍ ໄຂ່",
+      "word": {"lo": "ໄຂ່", "rom": "khai", "en": "egg", "pic": "egg", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Like k in \"kite\", with a puff of air."
+    },
+    {
+      "lo": "ຄ",
+      "sound": "kh",
+      "cls": "low",
+      "say": "ຄໍ ຄວາຍ",
+      "word": {"lo": "ຄວາຍ", "rom": "khúai", "en": "buffalo", "pic": "water-buffalo", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Same sound as ຂ. It gives the word a different tone."
+    },
+    {
+      "lo": "ງ",
+      "sound": "ng",
+      "cls": "low",
+      "say": "ງໍ ງູ",
+      "word": {"lo": "ງູ", "rom": "ngúu", "en": "snake", "pic": "snake", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "final": "ng",
+      "note": "Like ng in \"singer\", but it can start a word."
+    },
+    {
+      "lo": "ຈ",
+      "sound": "j",
+      "cls": "mid",
+      "say": "ຈໍ ຈອກ",
+      "word": {"lo": "ຈອກ", "rom": "jɔ̀ɔk", "en": "glass", "pic": "cup-with-straw", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Between j and ch, with no puff of air."
+    },
+    {
+      "lo": "ສ",
+      "sound": "s",
+      "cls": "high",
+      "say": "ສໍ ເສືອ",
+      "word": {"lo": "ເສືອ", "rom": "sʉ̌a", "en": "tiger", "pic": "tiger-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Like s in \"sun\"."
+    },
+    {
+      "lo": "ຊ",
+      "sound": "s",
+      "cls": "low",
+      "say": "ຊໍ ຊ້າງ",
+      "word": {"lo": "ຊ້າງ", "rom": "sâang", "en": "elephant", "pic": "elephant", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Same sound as ສ, different tone. This is Xang's letter."
+    },
+    {
+      "lo": "ຍ",
+      "sound": "ny",
+      "cls": "low",
+      "say": "ຍໍ ຍຸງ",
+      "word": {"lo": "ຍຸງ", "rom": "nyúng", "en": "mosquito", "pic": "mosquito", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "final": "i",
+      "note": "Like ny in \"canyon\". At the end of a word it sounds like i."
+    },
+    {
+      "lo": "ດ",
+      "sound": "d",
+      "cls": "mid",
+      "say": "ດໍ ເດັກ",
+      "word": {"lo": "ເດັກ", "rom": "dék", "en": "child", "pic": "baby", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+      "final": "t",
+      "note": "Like d in \"day\". At the end of a word it sounds like t."
+    },
+    {
+      "lo": "ຕ",
+      "sound": "t",
+      "cls": "mid",
+      "say": "ຕໍ ຕາ",
+      "word": {"lo": "ຕາ", "rom": "tǎa", "en": "eye", "pic": "eye", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Like the t in \"stop\", with no puff of air."
+    },
+    {
+      "lo": "ຖ",
+      "sound": "th",
+      "cls": "high",
+      "say": "ຖໍ ຖົງ",
+      "word": {"lo": "ຖົງ", "rom": "thǒng", "en": "bag", "pic": "shopping-bags", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Like t in \"top\", with a puff of air. Never like \"the\"."
+    },
+    {
+      "lo": "ທ",
+      "sound": "th",
+      "cls": "low",
+      "say": "ທໍ ທຸງ",
+      "word": {"lo": "ທຸງ", "rom": "thúng", "en": "flag", "pic": "triangular-flag", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+      "note": "Same sound as ຖ, different tone."
+    },
+    {
+      "lo": "ນ",
+      "sound": "n",
+      "cls": "low",
+      "say": "ນໍ ນົກ",
+      "word": {"lo": "ນົກ", "rom": "nok", "en": "bird", "pic": "bird", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "final": "n",
+      "note": "Like n in \"no\"."
+    },
+    {
+      "lo": "ບ",
+      "sound": "b",
+      "cls": "mid",
+      "say": "ບໍ ແບ້",
+      "word": {"lo": "ແບ້", "rom": "bɛ̂ɛ", "en": "goat", "pic": "goat", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "final": "p",
+      "note": "Like b in \"boy\". At the end of a word it sounds like p."
+    },
+    {
+      "lo": "ປ",
+      "sound": "p",
+      "cls": "mid",
+      "say": "ປໍ ປາ",
+      "word": {"lo": "ປາ", "rom": "pǎa", "en": "fish", "pic": "fish", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Like the p in \"spin\", with no puff of air."
+    },
+    {
+      "lo": "ຜ",
+      "sound": "ph",
+      "cls": "high",
+      "say": "ຜໍ ເຜິ້ງ",
+      "word": {"lo": "ເຜິ້ງ", "rom": "phə̀ng", "en": "bee", "pic": "honeybee", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Like p in \"pie\", with a puff of air. Never like f."
+    },
+    {
+      "lo": "ຝ",
+      "sound": "f",
+      "cls": "high",
+      "say": "ຝໍ ຝົນ",
+      "word": {"lo": "ຝົນ", "rom": "fǒn", "en": "rain", "pic": "cloud-with-rain", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Like f in \"fun\"."
+    },
+    {
+      "lo": "ພ",
+      "sound": "ph",
+      "cls": "low",
+      "say": "ພໍ ພູ",
+      "word": {"lo": "ພູ", "rom": "phúu", "en": "mountain", "pic": "mountain", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Same sound as ຜ, different tone."
+    },
+    {
+      "lo": "ຟ",
+      "sound": "f",
+      "cls": "low",
+      "say": "ຟໍ ໄຟ",
+      "word": {"lo": "ໄຟ", "rom": "fái", "en": "fire", "pic": "fire", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Same sound as ຝ, different tone."
+    },
+    {
+      "lo": "ມ",
+      "sound": "m",
+      "cls": "low",
+      "say": "ມໍ ແມວ",
+      "word": {"lo": "ແມວ", "rom": "mɛ́ɛo", "en": "cat", "pic": "cat-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "final": "m",
+      "note": "Like m in \"mom\"."
+    },
+    {
+      "lo": "ຢ",
+      "sound": "y",
+      "cls": "mid",
+      "say": "ຢໍ ຢາ",
+      "word": {"lo": "ຢາ", "rom": "yǎa", "en": "medicine", "pic": "pill", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Like y in \"yes\"."
+    },
+    {
+      "lo": "ຣ",
+      "sound": "l",
+      "cls": "low",
+      "say": "ຣໍ ຣະຄັງ",
+      "word": {"lo": "ຣະຄັງ", "rom": "la-kháng", "en": "bell", "pic": "bell", "status": "unverified", "src": []},
+      "note": "Only in foreign words and names. Most people say it like l. Everyday spelling uses ລ: ລະຄັງ."
+    },
+    {"lo": "ລ", "sound": "l", "cls": "low", "say": "ລໍ ລີງ", "word": {"lo": "ລີງ", "rom": "líing", "en": "monkey", "pic": "monkey", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]}, "note": "Like l in \"love\"."},
+    {
+      "lo": "ວ",
+      "sound": "w",
+      "cls": "low",
+      "say": "ວໍ ວີ",
+      "word": {"lo": "ວີ", "rom": "wíi", "en": "fan", "pic": "folding-hand-fan", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "final": "o",
+      "note": "Between w and v. At the end of a word it sounds like o. In the middle it can be the vowel ua."
+    },
+    {
+      "lo": "ຫ",
+      "sound": "h",
+      "cls": "high",
+      "say": "ຫໍ ຫ່ານ",
+      "word": {"lo": "ຫ່ານ", "rom": "haan", "en": "goose", "pic": "goose", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
+      "note": "Like h in \"hat\". In front of some letters it is silent and only changes the tone."
+    },
+    {
+      "lo": "ອ",
+      "sound": "(silent)",
+      "cls": "mid",
+      "say": "ອໍ ໂອ",
+      "word": {"lo": "ໂອ", "rom": "ǒo", "en": "bowl", "pic": "bowl-with-spoon", "status": "unverified", "src": ["Wiktionary"]},
+      "note": "Silent at the start of a word: it holds a place for the vowel. It is also the vowel ɔɔ."
+    },
+    {
+      "lo": "ຮ",
+      "sound": "h",
+      "cls": "low",
+      "say": "ຮໍ ເຮືອນ",
+      "word": {"lo": "ເຮືອນ", "rom": "hʉ́an", "en": "house", "pic": "house", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "note": "Same sound as ຫ, different tone."
+    }
+  ],
+  "clusters": [
+    {"lo": "ຫງ", "sound": "ng", "word": null},
+    {"lo": "ຫຍ", "sound": "ny", "word": {"lo": "ຫຍັງ", "rom": "nyǎng", "en": "what", "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]}},
+    {"lo": "ໜ", "sound": "n", "word": {"lo": "ໜາວ", "rom": "nǎao", "en": "cold", "pic": "cold-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}},
+    {"lo": "ໝ", "sound": "m", "word": {"lo": "ໝາ", "rom": "mǎa", "en": "dog", "pic": "dog-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}},
+    {"lo": "ຫຼ", "sound": "l", "word": {"lo": "ຫຼາຍ", "rom": "lǎai", "en": "many", "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]}},
+    {"lo": "ຫວ", "sound": "w", "word": {"lo": "ຫວານ", "rom": "wǎan", "en": "sweet", "pic": "candy", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]}}
+  ],
+  "clusterNote": "A silent ຫ in front of these letters turns them into high-class letters, which changes the tone.",
+  "vowels": [
+    {
+      "lo": "◌ະ",
+      "sound": "a",
+      "len": "short",
+      "say": "ອະ",
+      "hint": "Quick \"a\", like the u in \"cut\".",
+      "word": {"lo": "ຈະ", "rom": "já", "en": "will", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+      "closed": "◌ັ◌",
+      "closedWord": {"lo": "ຮັກ", "rom": "hak", "en": "love", "pic": "red-heart", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {"lo": "◌າ", "sound": "aa", "len": "long", "say": "ອາ", "hint": "Long \"a\" as in \"father\".", "word": {"lo": "ມາ", "rom": "máa", "en": "come", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}},
+    {
+      "lo": "◌ິ",
+      "sound": "i",
+      "len": "short",
+      "say": "ອິ",
+      "hint": "Quick \"i\" as in \"bit\", a little tighter.",
+      "word": {"lo": "ຄິດ", "rom": "khit", "en": "think", "pic": "thinking-face", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "◌ີ",
+      "sound": "ii",
+      "len": "long",
+      "say": "ອີ",
+      "hint": "\"ee\" as in \"see\".",
+      "word": {"lo": "ປີ", "rom": "pǐi", "en": "year", "pic": "calendar", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "◌ຶ",
+      "sound": "ʉ",
+      "len": "short",
+      "say": "ອຶ",
+      "hint": "Say \"ee\", keep your tongue there, and pull your lips to a flat \"oo\". Quick.",
+      "word": {"lo": "ດຶງ", "rom": "dʉ̌ng", "en": "pull", "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]}
+    },
+    {
+      "lo": "◌ື",
+      "sound": "ʉʉ",
+      "len": "long",
+      "say": "ອື",
+      "hint": "The same sound, held longer.",
+      "word": {"lo": "ມື", "rom": "mʉ́ʉ", "en": "hand", "pic": "raised-hand", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "◌ຸ",
+      "sound": "u",
+      "len": "short",
+      "say": "ອຸ",
+      "hint": "Quick \"oo\" as in \"book\".",
+      "word": {"lo": "ຍຸງ", "rom": "nyúng", "en": "mosquito", "pic": "mosquito", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "◌ູ",
+      "sound": "uu",
+      "len": "long",
+      "say": "ອູ",
+      "hint": "\"oo\" as in \"food\".",
+      "word": {"lo": "ງູ", "rom": "ngúu", "en": "snake", "pic": "snake", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "ເ◌ະ",
+      "sound": "e",
+      "len": "short",
+      "say": "ເອະ",
+      "hint": "Quick \"e\", like the start of \"ate\".",
+      "word": {"lo": "ເຕະ", "rom": "té", "en": "kick", "pic": "foot", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "closed": "ເ◌ັ◌",
+      "closedWord": {"lo": "ເປັນ", "rom": "pěn", "en": "be", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]}
+    },
+    {
+      "lo": "ເ◌",
+      "sound": "ee",
+      "len": "long",
+      "say": "ເອ",
+      "hint": "\"ay\" as in \"say\", without the glide at the end.",
+      "word": {"lo": "ເລກ", "rom": "lêek", "en": "number", "pic": "input-numbers", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]}
+    },
+    {"lo": "ແ◌ະ", "sound": "ɛ", "len": "short", "say": "ແອະ", "hint": "Quick \"a\" as in \"cat\".", "word": {"lo": "ແລະ", "rom": "lɛ", "en": "and", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}},
+    {
+      "lo": "ແ◌",
+      "sound": "ɛɛ",
+      "len": "long",
+      "say": "ແອ",
+      "hint": "Long \"a\" as in \"bad\".",
+      "word": {"lo": "ແມ່", "rom": "mɛɛ", "en": "mother", "pic": "woman", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]}
+    },
+    {
+      "lo": "ໂ◌ະ",
+      "sound": "o",
+      "len": "short",
+      "say": "ໂອະ",
+      "hint": "Quick \"o\", like the start of \"oat\".",
+      "word": {"lo": "ໂຕະ", "rom": "tó", "en": "table", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+      "closed": "◌ົ◌",
+      "closedWord": {"lo": "ຝົນ", "rom": "fǒn", "en": "rain", "pic": "cloud-with-rain", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "ໂ◌",
+      "sound": "oo",
+      "len": "long",
+      "say": "ໂອ",
+      "hint": "\"o\" as in \"go\", without the glide at the end.",
+      "word": {"lo": "ໂມງ", "rom": "móong", "en": "o'clock", "pic": "three-oclock", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]}
+    },
+    {"lo": "ເ◌າະ", "sound": "ɔ", "len": "short", "say": "ເອາະ", "hint": "Quick \"aw\".", "word": {"lo": "ເກາະ", "rom": "kɔ́", "en": "island", "pic": "desert-island", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]}},
+    {
+      "lo": "◌ໍ",
+      "sound": "ɔɔ",
+      "len": "long",
+      "say": "ອໍ",
+      "hint": "\"aw\" as in \"saw\".",
+      "word": {"lo": "ພໍ", "rom": "phɔ́ɔ", "en": "enough", "status": "confirmed", "src": ["MOPT dictionary", "NIU Spoken Lao"]},
+      "closed": "◌ອ◌",
+      "closedWord": {"lo": "ສອງ", "rom": "sɔ̌ɔng", "en": "two", "pic": "keycap-2", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]}
+    },
+    {
+      "lo": "ເ◌ິ",
+      "sound": "ə",
+      "len": "short",
+      "say": "ເອິ",
+      "hint": "Quick \"u\" as in \"fur\", with no r.",
+      "word": {"lo": "ເງິນ", "rom": "ngə́n", "en": "money", "pic": "money-bag", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]}
+    },
+    {
+      "lo": "ເ◌ີ",
+      "sound": "əə",
+      "len": "long",
+      "say": "ເອີ",
+      "hint": "Long \"u\" as in \"fur\", with no r.",
+      "word": {"lo": "ເປີດ", "rom": "pə̀ət", "en": "open", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "ເ◌ຍ",
+      "sound": "ia",
+      "len": "long",
+      "say": "ເອຍ",
+      "hint": "\"ee\" sliding into \"a\", as in \"Mia\".",
+      "word": {"lo": "ເມຍ", "rom": "mía", "en": "wife", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+      "closed": "◌ຽ◌",
+      "closedWord": {"lo": "ວຽກ", "rom": "wîak", "en": "work", "pic": "briefcase", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]}
+    },
+    {
+      "lo": "ເ◌ືອ",
+      "sound": "ʉa",
+      "len": "long",
+      "say": "ເອືອ",
+      "hint": "The ʉ sound sliding into \"a\".",
+      "word": {"lo": "ເຮືອ", "rom": "hʉ́a", "en": "boat", "pic": "canoe", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "◌ົວ",
+      "sound": "ua",
+      "len": "long",
+      "say": "ອົວ",
+      "hint": "\"oo\" sliding into \"a\", as in \"Kahlua\".",
+      "word": {"lo": "ຫົວ", "rom": "hǔa", "en": "head", "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
+      "closed": "◌ວ◌",
+      "closedWord": {"lo": "ສວນ", "rom": "sǔan", "en": "garden", "pic": "potted-plant", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {"lo": "ໄ◌", "sound": "ai", "len": "short", "say": "ໄອ", "hint": "\"i\" as in \"Thai\".", "word": {"lo": "ໄປ", "rom": "pǎi", "en": "go", "pic": "person-walking", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]}},
+    {
+      "lo": "ໃ◌",
+      "sound": "ai",
+      "len": "short",
+      "say": "ໃອ",
+      "hint": "Same sound as ໄ. Only a small set of words use it.",
+      "word": {"lo": "ໃຈ", "rom": "jǎi", "en": "heart", "pic": "red-heart", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "ເ◌ົາ",
+      "sound": "ao",
+      "len": "short",
+      "say": "ເອົາ",
+      "hint": "\"ow\" as in \"now\".",
+      "word": {"lo": "ເບົາ", "rom": "bǎo", "en": "light (not heavy)", "pic": "feather", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "◌ຳ",
+      "sound": "am",
+      "len": "short",
+      "say": "ອຳ",
+      "hint": "\"um\" as in \"umbrella\".",
+      "word": {"lo": "ນ້ຳ", "rom": "nâm", "en": "water", "pic": "droplet", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    }
+  ],
+  "vowelNote": "The circle ◌ shows where the consonant goes. Lao vowels can sit after, before, above, below or all around it. Length matters: hold double-letter vowels about twice as long.",
+  "marks": [
+    {
+      "lo": "◌່",
+      "name": "ໄມ້ເອກ",
+      "rom": "mâi-èek",
+      "about": "Always gives the mid tone. The easiest one.",
+      "example": {"lo": "ໄກ່", "rom": "kai", "en": "chicken", "pic": "chicken", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {
+      "lo": "◌້",
+      "name": "ໄມ້ໂທ",
+      "rom": "mâi-thóo",
+      "about": "Gives a falling tone: low falling with high-class letters, high falling with the rest.",
+      "example": {"lo": "ມ້າ", "rom": "mâa", "en": "horse", "pic": "horse-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+    },
+    {"lo": "◌໊", "name": "ໄມ້ຕີ", "rom": "mâi-tǐi", "about": "Rare. Used in a few loanwords and playful sounds."},
+    {"lo": "◌໋", "name": "ໄມ້ຈັດຕະວາ", "rom": "mâi-ját-ta-wáa", "about": "Rare. Used in a few loanwords and playful sounds."}
+  ],
+  "toneTable": {
+    "columns": ["No mark, long or humming ending", "No mark, short stop", "No mark, long stop", "With ◌່", "With ◌້"],
+    "rows": [
+      {"cls": "high", "tones": ["rise", "high", "low", "mid", "low"], "examples": ["ໝາ", "ຫົກ", "ຂອບ", "ໄຂ່", "ຫ້າ"]},
+      {"cls": "mid", "tones": ["rise", "high", "low", "mid", "fall"], "examples": ["ປາ", "ເຈັດ", "ແປດ", "ໄກ່", "ປ້າ"]},
+      {"cls": "low", "tones": ["high", "mid", "fall", "mid", "fall"], "examples": ["ມາ", "ຮັກ", "ລູກ", "ແມ່", "ມ້າ"]}
+    ],
+    "note": "\"Stop\" means the word ends in ກ, ດ or ບ, or in a short vowel."
+  },
+  "levels": [
+    {"level": 1, "title": "One letter, one vowel"},
+    {"level": 2, "title": "Add a final letter"},
+    {"level": 3, "title": "Add a tone mark"},
+    {"level": 4, "title": "Longer words"},
+    {"level": 5, "title": "Signs around town"}
+  ],
+  "reading": [
+    {"lo": "ມາ", "rom": "máa", "en": "come", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 1},
+    {"lo": "ປາ", "rom": "pǎa", "en": "fish", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 1},
+    {"lo": "ຊາ", "rom": "sáa", "en": "tea", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "level": 1},
+    {"lo": "ຕາ", "rom": "tǎa", "en": "eye", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 1},
+    {"lo": "ງູ", "rom": "ngúu", "en": "snake", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 1},
+    {"lo": "ປີ", "rom": "pǐi", "en": "year", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 1},
+    {"lo": "ມີ", "rom": "míi", "en": "have", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "level": 1},
+    {"lo": "ໄປ", "rom": "pǎi", "en": "go", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "level": 1},
+    {"lo": "ໝາ", "rom": "mǎa", "en": "dog", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 1},
+    {"lo": "ຢາ", "rom": "yǎa", "en": "medicine", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 1},
+    {"lo": "ກິນ", "rom": "kǐn", "en": "eat", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "level": 2},
+    {"lo": "ບິນ", "rom": "bǐn", "en": "fly", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 2},
+    {"lo": "ຄົນ", "rom": "khón", "en": "person", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"], "level": 2},
+    {"lo": "ຫົກ", "rom": "hók", "en": "six", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"], "level": 2},
+    {"lo": "ຜັກ", "rom": "phák", "en": "vegetables", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 2},
+    {"lo": "ລົດ", "rom": "lot", "en": "car", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "level": 2},
+    {"lo": "ວັດ", "rom": "wat", "en": "temple", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 2},
+    {"lo": "ຮັກ", "rom": "hak", "en": "love", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 2},
+    {"lo": "ສາມ", "rom": "sǎam", "en": "three", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 2},
+    {"lo": "ຝົນ", "rom": "fǒn", "en": "rain", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 2},
+    {"lo": "ແມ່", "rom": "mɛɛ", "en": "mother", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "level": 3},
+    {"lo": "ພໍ່", "rom": "phɔɔ", "en": "father", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "level": 3},
+    {"lo": "ຊື່", "rom": "sʉʉ", "en": "name", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 3},
+    {"lo": "ຫ້າ", "rom": "hàa", "en": "five", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"], "level": 3},
+    {"lo": "ສີ່", "rom": "sii", "en": "four", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"], "level": 3},
+    {"lo": "ໄກ່", "rom": "kai", "en": "chicken", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 3},
+    {"lo": "ໄຂ່", "rom": "khai", "en": "egg", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 3},
+    {"lo": "ນ້ຳ", "rom": "nâm", "en": "water", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 3},
+    {"lo": "ໝໍ້", "rom": "mɔ̀ɔ", "en": "pot", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "level": 3},
+    {"lo": "ຊື້", "rom": "sʉ̂ʉ", "en": "buy", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "level": 3},
+    {"lo": "ສະບາຍດີ", "rom": "sa-bǎai-dǐi", "en": "hello", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 4},
+    {"lo": "ຂອບໃຈ", "rom": "khɔ̀ɔp-jǎi", "en": "thank you", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "level": 4},
+    {"lo": "ອາຫານ", "rom": "ǎa-hǎan", "en": "food", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "level": 4},
+    {"lo": "ຕະຫຼາດ", "rom": "ta-làat", "en": "market", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "level": 4},
+    {"lo": "ໂຮງຮຽນ", "rom": "hóong-hían", "en": "school", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 4},
+    {"lo": "ໝາກໄມ້", "rom": "màak-mâi", "en": "fruit", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "level": 4},
+    {"lo": "ກາເຟ", "rom": "kǎa-fée", "en": "coffee", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 4},
+    {"lo": "ປະເທດ", "rom": "pa-thêet", "en": "country", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"], "level": 4},
+    {"lo": "ໂຮງແຮມ", "rom": "hóong-hɛ́ɛm", "en": "hotel", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "level": 4},
+    {"lo": "ຄອບຄົວ", "rom": "khɔ̂ɔp-khúa", "en": "family", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "level": 4},
+    {"lo": "ເປີດ", "rom": "pə̀ət", "en": "open", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 5},
+    {"lo": "ປິດ", "rom": "pít", "en": "closed", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 5},
+    {"lo": "ຢຸດ", "rom": "yút", "en": "stop", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "level": 5},
+    {"lo": "ຫ້ອງນ້ຳ", "rom": "hɔ̀ɔng-nâm", "en": "bathroom", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "level": 5},
+    {"lo": "ໂຮງໝໍ", "rom": "hóong-mɔ̌ɔ", "en": "hospital", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 5},
+    {"lo": "ທະນາຄານ", "rom": "tha-náa-kháan", "en": "bank", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 5},
+    {"lo": "ຮ້ານອາຫານ", "rom": "hâan-ǎa-hǎan", "en": "restaurant", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 5},
+    {"lo": "ລາຄາ", "rom": "láa-kháa", "en": "price", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "level": 5},
+    {"lo": "ຖະໜົນ", "rom": "tha-nǒn", "en": "street", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "level": 5},
+    {"lo": "ສະໜາມບິນ", "rom": "sa-nǎam-bǐn", "en": "airport", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "level": 5}
+  ]
+}

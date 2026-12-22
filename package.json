@@ -1,0 +1,11 @@
+{
+  "name": "lao-learn",
+  "private": true,
+  "type": "module",
+  "description": "Lao Learn: a mobile-first app for learning everyday Lao (Vientiane)",
+  "scripts": {
+    "test": "node tests/content.test.mjs && sh tests/engine-all.sh",
+    "test:ui": "node tests/ui.test.mjs",
+    "serve": "python3 tools/serve.py"
+  }
+}

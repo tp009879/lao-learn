@@ -1,0 +1,15 @@
+# Progress
+
+## Done
+- Course data for 12 units, alphabet and tones (written and passing data checks)
+- Lesson engine and its tests
+- Pronunciation tool, evidence files
+
+## Next
+- App screens, game, drive mode, offline support
+- Test each unit in the real app and commit it
+- Audio script, review sheets, corrections tool
+- MORNING.md
+
+## Pick up here
+Run `npm test`. Units are added to git one at a time once they pass in the app.

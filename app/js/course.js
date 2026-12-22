@@ -1,0 +1,216 @@
+// Loads the course data files and answers questions about them.
+// Pure data access: no DOM, so the same code runs in the automated tests.
+
+export const PUNCT = new Set(['/', '?', '!', ',']);
+export const tokensOf = (lo) => lo.trim().split(/\s+/);
+export const wordsOf = (lo) => tokensOf(lo).filter((t) => !PUNCT.has(t));
+
+/** Lao text as people write it: no spaces between words, a gap between clauses. */
+export function displayLao(lo) {
+  return tokensOf(lo).map((t) => (t === '/' ? ' ' : t)).join('');
+}
+
+export const stripMarks = (s) =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/ɛ/g, 'e').replace(/ɔ/g, 'o').replace(/ə/g, 'e').replace(/ʉ/g, 'u');
+
+export class Course {
+  constructor(meta, units, alphabet, tones) {
+    this.meta = meta;
+    this.units = units;
+    this.alphabet = alphabet;
+    this.tones = tones;
+    this.names = meta.names || {};
+    this.index();
+  }
+
+  index() {
+    this.glossCache = new WeakMap();
+    this.sentCache = new WeakMap();
+    this.words = new Map(); // id -> word
+    this.byLao = new Map(); // Lao spelling -> word
+    this.sentences = new Map();
+    this.talks = new Map();
+    this.lessons = new Map();
+    this.order = []; // lesson ids in path order, quizzes included
+    let n = 0;
+    for (const u of this.units) {
+      u.lessonIds = [];
+      for (const w of u.words) {
+        w.unit = u.id;
+        w.n = n++;
+        this.words.set(w.id, w);
+        this.byLao.set(w.lo, w);
+      }
+      for (const s of u.sentences) { s.unit = u.id; this.sentences.set(s.id, s); }
+      for (const t of u.talks) { t.unit = u.id; this.talks.set(t.id, t); }
+      for (const l of u.lessons) {
+        l.unit = u.id;
+        for (const id of l.words) this.words.get(id).lesson = l.id;
+        this.lessons.set(l.id, l);
+        u.lessonIds.push(l.id);
+      }
+      const quiz = { id: `${u.id}-q`, unit: u.id, quiz: true, title: `${u.title} quiz` };
+      this.lessons.set(quiz.id, quiz);
+      u.lessonIds.push(quiz.id);
+      this.order.push(...u.lessonIds);
+    }
+    // groups of words that could both be right; never offered against each other
+    this.similar = new Map();
+    for (const group of this.meta.similar || []) {
+      for (const a of group) {
+        if (!this.similar.has(a)) this.similar.set(a, new Set());
+        for (const b of group) if (a !== b) this.similar.get(a).add(b);
+      }
+    }
+  }
+
+  unit(id) { return this.units.find((u) => u.id === id); }
+
+  /** Put the learner's own corrections on top of the bundled data. */
+  applyCorrections(list) {
+    for (const c of list || []) {
+      const w = this.words.get(c.id) || this.sentences.get(c.id);
+      if (!w) continue;
+      if (c.lo && c.lo !== w.lo) {
+        if (this.words.has(c.id)) this.renameToken(w.lo, c.lo);
+        w.lo = c.lo;
+      }
+      if (c.rom) w.rom = c.rom;
+      if (c.en && c.en !== w.en) { w.en = c.en; }
+      w.corrected = true;
+    }
+    this.index();
+  }
+
+  renameToken(from, to) {
+    const swap = (lo) => tokensOf(lo).map((t) => (t === from ? to : t)).join(' ');
+    for (const u of this.units) {
+      for (const s of u.sentences) {
+        s.lo = swap(s.lo);
+        if (s.orders) s.orders = s.orders.map(swap);
+      }
+      for (const t of u.talks) for (const l of t.lines) {
+        l.lo = swap(l.lo);
+        for (const w of l.wrong || []) w.lo = swap(w.lo);
+      }
+    }
+    for (const g of this.meta.similar || []) {
+      const i = g.indexOf(from);
+      if (i >= 0) g[i] = to;
+    }
+  }
+
+  lookup(token) {
+    const w = this.byLao.get(token);
+    if (w) return w;
+    const n = this.names[token];
+    return n ? { lo: token, rom: n.rom, en: n.en, name: true, status: 'confirmed' } : null;
+  }
+
+  romOf(lo) {
+    return tokensOf(lo).map((t) => {
+      if (t === '/') return ',';
+      if (PUNCT.has(t)) return t;
+      const w = this.lookup(t);
+      return w ? w.rom : '';
+    }).join(' ').replace(/ ([,?!])/g, '$1');
+  }
+
+  /** Every way a word may be translated, tidied for comparison. */
+  glosses(w) {
+    let g = this.glossCache.get(w);
+    if (!g) {
+      g = new Set([w.en, ...(w.alt || [])].map((x) => normEn(x.replace(/\(.*?\)/g, ''))).filter(Boolean));
+      g.add(normEn(w.en));
+      this.glossCache.set(w, g);
+    }
+    return g;
+  }
+
+  /** True if two words could both be a correct answer to the same question. */
+  tooSimilar(a, b) {
+    if (a.lo === b.lo) return true;
+    if (this.similar.get(a.lo)?.has(b.lo)) return true;
+    const ga = this.glosses(a);
+    for (const g of this.glosses(b)) if (ga.has(g)) return true;
+    return false;
+  }
+
+  /** Every accepted English version of a sentence, tidied for comparison. */
+  sentEn(s) {
+    let g = this.sentCache.get(s);
+    if (!g) { g = new Set([s.en, ...(s.alt || [])].map(normEn)); this.sentCache.set(s, g); }
+    return g;
+  }
+
+  /** Words taught up to and including a lesson. */
+  taughtBy(lessonId) {
+    const l = this.lessons.get(lessonId);
+    const out = [];
+    for (const u of this.units) {
+      if (u.id > l.unit) break;
+      for (const w of u.words) {
+        if (u.id < l.unit || l.quiz || lessonNo(w.lesson) <= lessonNo(lessonId)) out.push(w);
+      }
+    }
+    return out;
+  }
+
+  sentencesBy(lessonId) {
+    const l = this.lessons.get(lessonId);
+    const out = [];
+    for (const u of this.units) {
+      if (u.id > l.unit) break;
+      for (const les of u.lessons) {
+        if (u.id < l.unit || l.quiz || lessonNo(les.id) <= lessonNo(lessonId)) {
+          for (const id of les.sentences) out.push(this.sentences.get(id));
+        }
+      }
+    }
+    return out;
+  }
+
+  /** Every Lao clip the app can play, with who needs it. */
+  audioTexts() {
+    const lo = new Set();
+    const en = new Set();
+    for (const w of this.words.values()) { lo.add(w.lo); en.add(w.en); }
+    for (const [k] of Object.entries(this.names)) lo.add(k);
+    for (const s of this.sentences.values()) { lo.add(s.lo); en.add(s.en); }
+    for (const t of this.talks.values()) for (const l of t.lines) {
+      lo.add(l.lo);
+      for (const w of l.wrong || []) lo.add(w.lo);
+    }
+    if (this.alphabet) {
+      for (const g of ['consonants', 'vowels']) for (const x of this.alphabet[g]) lo.add(x.say);
+      for (const x of this.alphabet.reading) lo.add(x.lo);
+    }
+    if (this.tones) for (const s of this.tones.sets) for (const w of s.words) lo.add(w.lo);
+    return { lo: [...lo], en: [...en] };
+  }
+}
+
+export const lessonNo = (id) => Number(id.split('-')[1]);
+
+/** Loose comparison for English answers. */
+export function normEn(s) {
+  return s.toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:()"“”…/]/g, '')
+    .replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+export async function loadCourse(base = './content/', get = fetchJson) {
+  const meta = await get(`${base}course.json`);
+  const nums = Array.from({ length: meta.units }, (_, i) => String(i + 1).padStart(2, '0'));
+  const [alphabet, tones, ...units] = await Promise.all([
+    get(`${base}alphabet.json`), get(`${base}tones.json`),
+    ...nums.map((n) => get(`${base}units/u${n}.json`)),
+  ]);
+  return new Course(meta, units, alphabet, tones);
+}
+
+async function fetchJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`Could not load ${url}`);
+  return r.json();
+}

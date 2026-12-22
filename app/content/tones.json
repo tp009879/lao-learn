@@ -1,0 +1,150 @@
+{
+  "about": "Lao uses pitch to tell words apart. Say \"ma\" with a different melody and \"come\" turns into \"horse\" or \"dog\". Everyday Vientiane speech has five melodies.",
+  "tones": [
+    {"id": "mid", "name": "Mid", "mark": "a", "contour": [3, 3], "hint": "Flat and relaxed, like reading a list.", "example": "ໄກ່"},
+    {"id": "high", "name": "High rising", "mark": "á", "contour": [3.4, 5], "hint": "Starts mid and goes up, like asking \"Huh?\"", "example": "ມາ"},
+    {"id": "rise", "name": "Low rising", "mark": "ǎ", "contour": [1, 1, 2.4], "hint": "Starts at the bottom of your voice and lifts a little.", "example": "ໝາ"},
+    {"id": "fall", "name": "High falling", "mark": "â", "contour": [5, 2], "hint": "Starts high and drops, like a firm \"No!\"", "example": "ມ້າ"},
+    {"id": "low", "name": "Low falling", "mark": "à", "contour": [3, 1], "hint": "Starts mid and sinks, like a tired sigh.", "example": "ເຂົ້າ"}
+  ],
+  "sets": [
+    {
+      "id": "ma",
+      "unit": 1,
+      "words": [
+        {"lo": "ມາ", "rom": "máa", "en": "come", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "high"},
+        {"lo": "ມ້າ", "rom": "mâa", "en": "horse", "pic": "horse-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "fall"},
+        {"lo": "ໝາ", "rom": "mǎa", "en": "dog", "pic": "dog-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "rise"}
+      ]
+    },
+    {
+      "id": "kao",
+      "unit": 4,
+      "words": [
+        {"lo": "ເກົ້າ", "rom": "kâo", "en": "nine", "pic": "keycap-9", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "tone": "fall"},
+        {"lo": "ເກົ່າ", "rom": "kao", "en": "old", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"], "tone": "mid"},
+        {"lo": "ເກົາ", "rom": "kǎo", "en": "scratch", "status": "unverified", "src": ["MOPT dictionary"], "tone": "rise"}
+      ]
+    },
+    {
+      "id": "sue",
+      "unit": 4,
+      "words": [
+        {"lo": "ຊື່", "rom": "sʉʉ", "en": "name", "pic": "name-badge", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "mid"},
+        {"lo": "ຊື້", "rom": "sʉ̂ʉ", "en": "buy", "pic": "shopping-cart", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "tone": "fall"}
+      ]
+    },
+    {
+      "id": "si",
+      "unit": 4,
+      "words": [
+        {"lo": "ສີ່", "rom": "sii", "en": "four", "pic": "keycap-4", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"], "tone": "mid"},
+        {"lo": "ສີ", "rom": "sǐi", "en": "color", "pic": "artist-palette", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "tone": "rise"},
+        {"lo": "ຊີ້", "rom": "sîi", "en": "point at", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "tone": "fall"}
+      ]
+    },
+    {
+      "id": "khao",
+      "unit": 5,
+      "words": [
+        {"lo": "ເຂົ້າ", "rom": "khào", "en": "rice", "pic": "cooked-rice", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "low"},
+        {"lo": "ເຂົາ", "rom": "khǎo", "en": "mountain", "pic": "mountain", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "tone": "rise"},
+        {"lo": "ເຄົ້າ", "rom": "khâo", "en": "origin", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "tone": "fall"}
+      ]
+    },
+    {
+      "id": "pa",
+      "unit": 5,
+      "words": [
+        {"lo": "ປາ", "rom": "pǎa", "en": "fish", "pic": "fish", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "rise"},
+        {"lo": "ປ້າ", "rom": "pâa", "en": "aunt", "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"], "tone": "fall"},
+        {"lo": "ປ່າ", "rom": "paa", "en": "forest", "pic": "deciduous-tree", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "mid"}
+      ]
+    },
+    {
+      "id": "mai",
+      "unit": 6,
+      "words": [
+        {"lo": "ໃໝ່", "rom": "mai", "en": "new", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"], "tone": "mid"},
+        {"lo": "ໄມ້", "rom": "mâi", "en": "wood", "pic": "wood", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "fall"},
+        {"lo": "ໄໝ", "rom": "mǎi", "en": "silk", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "tone": "rise"},
+        {"lo": "ໄໝ້", "rom": "mài", "en": "burn", "status": "unverified", "src": ["Unicode CLDR"], "tone": "low"}
+      ]
+    },
+    {
+      "id": "kha",
+      "unit": 6,
+      "words": [
+        {"lo": "ຂາ", "rom": "khǎa", "en": "leg", "pic": "leg", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "rise"},
+        {"lo": "ຂ່າ", "rom": "khaa", "en": "galangal", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "tone": "mid"},
+        {"lo": "ຂ້າ", "rom": "khàa", "en": "kill", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "tone": "low"}
+      ]
+    },
+    {
+      "id": "mor",
+      "unit": 6,
+      "words": [
+        {"lo": "ໝໍ", "rom": "mɔ̌ɔ", "en": "doctor", "pic": "health-worker", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "tone": "rise"},
+        {"lo": "ໝໍ້", "rom": "mɔ̀ɔ", "en": "pot", "pic": "pot-of-food", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "tone": "low"}
+      ]
+    },
+    {
+      "id": "phor",
+      "unit": 7,
+      "words": [
+        {"lo": "ພໍ່", "rom": "phɔɔ", "en": "father", "pic": "man", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "tone": "mid"},
+        {"lo": "ພໍ", "rom": "phɔ́ɔ", "en": "enough", "status": "confirmed", "src": ["MOPT dictionary", "NIU Spoken Lao"], "tone": "high"}
+      ]
+    },
+    {
+      "id": "khaao",
+      "unit": 8,
+      "words": [
+        {"lo": "ຂາວ", "rom": "khǎao", "en": "white", "pic": "white-circle", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "tone": "rise"},
+        {"lo": "ຂ່າວ", "rom": "khaao", "en": "news", "pic": "newspaper", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "tone": "mid"}
+      ]
+    },
+    {
+      "id": "baan",
+      "unit": 9,
+      "words": [
+        {"lo": "ບ້ານ", "rom": "bâan", "en": "village", "pic": "houses", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "tone": "fall"},
+        {"lo": "ບານ", "rom": "bǎan", "en": "ball", "pic": "soccer-ball", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "tone": "rise"}
+      ]
+    },
+    {
+      "id": "suea",
+      "unit": 9,
+      "words": [
+        {"lo": "ເສືອ", "rom": "sʉ̌a", "en": "tiger", "pic": "tiger-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "rise"},
+        {"lo": "ເສື້ອ", "rom": "sʉ̀a", "en": "shirt", "pic": "t-shirt", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"], "tone": "low"},
+        {"lo": "ເຊື່ອ", "rom": "sʉa", "en": "believe", "status": "unverified", "src": ["MOPT dictionary"], "tone": "mid"}
+      ]
+    },
+    {
+      "id": "kai",
+      "unit": 10,
+      "words": [
+        {"lo": "ໄກ", "rom": "kǎi", "en": "far", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "tone": "rise"},
+        {"lo": "ໃກ້", "rom": "kâi", "en": "near", "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"], "tone": "fall"},
+        {"lo": "ໄກ່", "rom": "kai", "en": "chicken", "pic": "chicken", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "mid"}
+      ]
+    },
+    {
+      "id": "fa",
+      "unit": 11,
+      "words": [
+        {"lo": "ຟ້າ", "rom": "fâa", "en": "sky", "pic": "cloud", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"], "tone": "fall"},
+        {"lo": "ຝາ", "rom": "fǎa", "en": "wall", "pic": "brick", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "tone": "rise"}
+      ]
+    },
+    {
+      "id": "nam",
+      "unit": 12,
+      "words": [
+        {"lo": "ນ້ຳ", "rom": "nâm", "en": "water", "pic": "droplet", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "fall"},
+        {"lo": "ນຳ", "rom": "nám", "en": "with", "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"], "tone": "high"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+// Builds every lesson and quiz many times, with all sound, some sound and no sound,
+// (SOUND=none|some|all runs just one of those; RUNS sets how many times)
+// and checks that each exercise can be answered, and that wrong answers are refused.
+import { load, Report } from './load.mjs';
+import { wordsOf, normEn } from '../app/js/course.js';
+import { Generator, check, solution, reshuffle, rng, AUDIO_TYPES, enTiles } from '../app/js/engine.js';
+
+const RUNS = Number(process.env.RUNS || 30);
+const c = await load();
+const seenTypes = new Map();
+
+function verify(t, ex, where, audio) {
+  seenTypes.set(ex.type, (seenTypes.get(ex.type) || 0) + 1);
+  if (AUDIO_TYPES.has(ex.type)) {
+    t.ok(audio !== 'none', `${where}: ${ex.type} needs sound but there is none`);
+  }
+  const right = solution(c, ex);
+  t.ok(check(c, ex, right).ok, `${where}: the right answer is accepted (${ex.type} ${ex.sentence || ex.word || ''})`);
+
+  if (ex.options) {
+    t.ok(ex.options.length >= 2 && ex.options.length <= 4, `${where}: ${ex.type} has 2-4 options`);
+    ex.options.forEach((o, i) => {
+      if (i !== ex.answer) t.ok(!check(c, ex, i).ok, `${where}: wrong option refused`);
+    });
+    t.ok(new Set(ex.options.map((o) => o.lo)).size === ex.options.length, `${where}: ${ex.type} options are all different`);
+    if (ex.options[0].en) {
+      t.ok(new Set(ex.options.map((o) => normEn(o.en))).size === ex.options.length, `${where}: ${ex.type} meanings are all different (${ex.options.map((o) => o.en)})`);
+    }
+  }
+  switch (ex.type) {
+    case 'pic': case 'pick': case 'listen': case 'blank': {
+      const w = ex.options[ex.answer];
+      t.ok(w.id === ex.word, `${where}: answer points at the word`);
+      for (const o of ex.options) if (o !== w) t.ok(!c.tooSimilar(w, o), `${where}: ${o.lo} could also be right for ${w.lo}`);
+      if (ex.type === 'pic') t.ok(new Set(ex.options.map((o) => o.pic)).size === ex.options.length, `${where}: pictures differ`);
+      if (ex.type === 'listen') t.ok(new Set(ex.options.map((o) => o.rom)).size === ex.options.length, `${where}: listen options sound different (${ex.options.map((o) => o.rom)})`);
+      break;
+    }
+    case 'build': {
+      const left = ex.tiles.slice();
+      for (const w of right) { const i = left.indexOf(w); t.ok(i >= 0, `${where}: tile ${w} is there`); left.splice(i, 1); }
+      t.ok(left.length >= 1, `${where}: build has extra tiles`);
+      t.ok(!check(c, ex, right.slice(0, -1)).ok, `${where}: unfinished sentence refused`);
+      t.ok(!check(c, ex, [...right, left[0]]).ok, `${where}: extra word refused`);
+      t.ok(!check(c, ex, [...right.slice(0, -1), left[0]]).ok, `${where}: wrong word refused`);
+      const s = c.sentences.get(ex.sentence);
+      const okOrders = new Set([s.lo, ...(s.orders || [])].map((x) => wordsOf(x).join(' ')));
+      const rev = right.slice().reverse();
+      if (!okOrders.has(rev.join(' '))) t.ok(!check(c, ex, rev).ok, `${where}: reversed sentence refused`);
+      for (const w of left) {
+        for (const have of right) {
+          const a = c.lookup(w); const b = c.lookup(have);
+          if (a && b && !a.name && !b.name) t.ok(!c.tooSimilar(a, b), `${where}: spare tile ${w} could replace ${have} in ${s.id}`);
+        }
+      }
+      break;
+    }
+    case 'toEnglish': {
+      const left = ex.tiles.slice();
+      for (const w of right) { const i = left.indexOf(w); t.ok(i >= 0, `${where}: English tile ${w} is there`); left.splice(i, 1); }
+      t.ok(!check(c, ex, right.slice(0, -1)).ok || c.sentences.get(ex.sentence).alt?.some((a) => normEn(a) === normEn(right.slice(0, -1).join(' '))), `${where}: unfinished translation refused`);
+      if (left.length) t.ok(!check(c, ex, [...right, left[0]]).ok, `${where}: extra English word refused`);
+      break;
+    }
+    case 'pairs':
+      t.ok(ex.words.length >= 3 && ex.words.length <= 5, `${where}: 3-5 pairs`);
+      t.ok(!check(c, ex, 1).ok, `${where}: pairs with a mistake is not perfect`);
+      for (const a of ex.words) for (const b of ex.words) if (a !== b) t.ok(!c.tooSimilar(c.words.get(a), c.words.get(b)), `${where}: pairs ${a}/${b} could be swapped`);
+      break;
+    case 'convo':
+      t.ok(ex.options[ex.answer].lo === c.talks.get(ex.talk).lines[ex.at].lo, `${where}: right reply`);
+      t.ok(ex.options.length === 3, `${where}: conversation has 3 replies`);
+      break;
+    default:
+  }
+  const again = reshuffle(ex, Math.random);
+  t.ok(check(c, again, solution(c, again)).ok, `${where}: still right when it comes back`);
+}
+
+const SOUND = { none: () => false, all: () => true, some: (lo) => lo.length % 3 !== 0 };
+for (const [name, audio] of Object.entries(SOUND)) {
+  if (process.env.SOUND && process.env.SOUND !== name) continue;
+  const t = new Report(`lessons and quizzes, sound: ${name}`);
+  for (let run = 0; run < RUNS; run++) {
+    for (const id of c.order) {
+      const g = new Generator(c, { audio, rand: rng(run * 1000 + c.order.indexOf(id)) });
+      const L = c.lessons.get(id);
+      const list = g.lesson(id, { reviewIds: run % 2 ? [...c.words.keys()].slice(0, 5) : [] });
+      const scored = list.filter((e) => e.type !== 'card');
+      if (L.quiz) {
+        t.ok(scored.length === 15, `${id} has 15 questions (${scored.length})`);
+      } else {
+        t.ok(scored.length >= 10 && scored.length <= 15, `${id} has 10-15 exercises (${scored.length})`);
+        const covered = new Set(scored.flatMap((e) => e.focus));
+        for (const w of L.words) {
+          t.ok(list.some((e) => e.type === 'card' && e.word === w), `${id} introduces ${w}`);
+          t.ok(covered.has(w), `${id} practises ${w}`);
+        }
+        const types = new Set(scored.map((e) => e.type));
+        t.ok(types.size >= 5, `${id} mixes at least 5 kinds of exercise (${[...types]})`);
+        t.ok(types.has('convo'), `${id} has a conversation`);
+        // nothing asked about a word before its card
+        const met = new Set();
+        for (const e of list) {
+          if (e.type === 'card') met.add(e.word);
+          else for (const f of e.focus) if (L.words.includes(f)) t.ok(met.has(f), `${id} asks about ${f} before teaching it`);
+        }
+      }
+      for (const e of list) verify(t, e, id, name);
+    }
+    // skip-ahead tests, practice, tones, alphabet
+    const g = new Generator(c, { audio, rand: rng(run + 7) });
+    for (let u = 2; u <= 12; u++) {
+      const list = g.quiz(Array.from({ length: u - 1 }, (_, i) => i + 1), 20);
+      t.ok(list.length === 20, `skip test to unit ${u} has 20 questions`);
+      list.forEach((e) => verify(t, e, `skip-${u}`, name));
+    }
+    for (const id of ['1-1', '3-2', '12-5']) {
+      const ids = c.taughtBy(id).slice(-6).map((w) => w.id);
+      const list = g.practice(ids, id, 12);
+      t.ok(list.length === 12, `practice has 12 questions (${list.length})`);
+      list.forEach((e) => verify(t, e, `practice after ${id}`, name));
+      t.ok(g.practice(ids.slice(0, 1), id, 5).length === 5, 'practice works with one word');
+    }
+    g.tonePractice(10).forEach((e) => verify(t, e, 'tones', name));
+    for (const [kind, items] of [['consonants', c.alphabet.consonants], ['vowels', c.alphabet.vowels], ['reading', c.alphabet.reading]]) {
+      const list = g.alphabetPractice(kind, items.slice(0, 8), items, 10);
+      t.ok(list.length === 10, `${kind} practice has 10 questions`);
+      list.forEach((e) => {
+        verify(t, e, kind, name);
+        if (e.mode === 'hear') t.ok(name !== 'none', `${kind}: hear needs sound`);
+        const key = e.key;
+        t.ok(new Set(e.options.map((o) => o[key])).size === e.options.length, `${kind}: options sound different`);
+      });
+    }
+  }
+  t.end();
+}
+console.log('Exercise kinds seen:', Object.fromEntries(seenTypes));

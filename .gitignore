@@ -1,0 +1,15 @@
+# Secrets: never commit the Azure key
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.pyc
+tests/out/
+tests/fixtures/audio/
+.DS_Store
+Thumbs.db
+# Third-party word lists that must not be republished (see DECISIONS.md)
+*freelang*
+*Freelang*
+*FREELANG*
