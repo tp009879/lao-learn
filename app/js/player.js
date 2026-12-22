@@ -287,7 +287,7 @@ function bigSound(lo) {
 
 /** Tiles that move between a bank and an answer line. */
 function tileBoard(session, tiles, render, { lao = false } = {}) {
-  const line = h('div.answer', { 'aria-label': 'Your answer', role: 'group' });
+  const line = h('div.answer', { class: lao ? 'lao' : '', 'aria-label': 'Your answer', role: 'group' });
   const bank = h('div.bank', { role: 'group', 'aria-label': 'Word tiles' });
   const picked = [];
   const sync = () => session.ready(picked.length ? picked.map((i) => tiles[i]) : undefined);

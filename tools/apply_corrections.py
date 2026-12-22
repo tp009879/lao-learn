@@ -17,7 +17,25 @@ import lao_rom
 from content import ROOT, PUNCT, Course
 
 DEFAULT = os.path.join(ROOT, 'review', 'corrections.csv')
-SPEAKER = 'Lao speaker'
+SPEAKER = 'Your review'  # shown as the source of a word you ticked or changed
+
+
+def read_table(path):
+    """Read the table however Excel saved it."""
+    raw = open(path, 'rb').read()
+    try:
+        text = raw.decode('utf-16') if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else raw.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        text = ''
+    first = text.split('\n', 1)[0]
+    rows = list(csv.DictReader(text.splitlines(), delimiter=max(',;\t', key=first.count)))
+    if not text or any('??' in (r.get('lao') or '') + (r.get('new_lao') or '') for r in rows):
+        sys.exit('The Lao letters were lost when this file was saved. In Excel, use Save As and pick\n'
+                 '"CSV UTF-8 (Comma delimited)". Nothing was changed. To get a clean table back,\n'
+                 'delete review\\corrections.csv and run:  python tools\\make_sheets.py')
+    if rows and 'id' not in rows[0]:
+        sys.exit('That file does not look like a corrections table: it has no id column.')
+    return rows
 
 
 def split_words(c, text):
@@ -136,10 +154,7 @@ def main():
     path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT
     if not os.path.isfile(path):
         sys.exit(f'Cannot find {path}')
-    with open(path, encoding='utf-8-sig', newline='') as f:
-        rows = list(csv.DictReader(f))
-    if rows and 'id' not in rows[0]:
-        sys.exit('That file does not look like a corrections table: it has no id column.')
+    rows = read_table(path)
     c = Course()
     done, bad, used = [], [], []
     for n, r in enumerate(rows, 2):

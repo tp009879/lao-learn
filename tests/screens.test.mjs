@@ -336,6 +336,10 @@ const tests = {
     t.ok(s.settings.goal === 50 && s.settings.theme === 'dark' && s.settings.font === 'modern' && !s.settings.rom, 'settings are kept');
     await go(page, 'learn');
     t.ok((await page.textContent('.statbar')).includes('/ 50 XP'), 'the daily goal changes');
+    await go(page, 'settings');
+    await press(page, 'Sources and licenses'); await press(page, 'Read the full license texts');
+    await page.waitForSelector('.licenses');
+    t.ok(/SIL OPEN FONT LICENSE[\s\S]*UNICODE LICENSE/i.test(await page.textContent('.licenses')), 'the license texts come with the app');
     // search
     await go(page, 'words');
     for (const [q, want] of [['sabai', 'ສະບາຍດີ'], ['ຂອບໃຈ', 'ຂອບໃຈ'], ['Water', 'ນ້ຳ'], ['kin', 'ກິນ'], ['khop jai', 'ຂອບໃຈ']]) { await page.fill('.search', q); t.ok((await page.locator('.word-list').textContent()).includes(want), `search finds ${want} for "${q}"`); }
@@ -388,8 +392,9 @@ const tests = {
       }
       // the button at the bottom is always reachable
       await page.evaluate(() => window.__lao.startLesson('12-5')); await page.waitForSelector('.foot .btn');
+      await page.evaluate(() => { for (const a of document.querySelector('.player').getAnimations({ subtree: true })) { try { a.finish(); } catch { a.cancel(); } } });
       const foot = await page.locator('.foot .btn.go').boundingBox();
-      t.ok(foot.y + foot.height <= height + 1, `the main button is on screen at ${width}x${height}`);
+      t.ok(foot.y + foot.height <= height + 1, `the main button is on screen at ${width}x${height} (ends at ${Math.round(foot.y + foot.height)})`);
       await ctx.close();
     }));
   },

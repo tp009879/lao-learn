@@ -313,10 +313,12 @@ function fixesSheet() {
     h('button.btn', { onclick: () => giveFile('corrections.csv', fixesCsv(), 'text/csv') }, 'Export corrections.csv')), { label: 'Your fixes' });
 }
 function creditsSheet() {
+  const full = h('button.linkish', { onclick: async () => { full.replaceWith(h('pre.licenses', { tabindex: '0' }, await (await fetch('./licenses.txt')).text())); } }, 'Read the full license texts');
   sheet(h('div.ask.left', h('h2', 'Sources and licenses'),
     h('p', 'Words were checked against English Wiktionary (CC BY-SA 4.0), the Lao-English dictionary published by the Lao government (through LaoNLP, MIT), Unicode CLDR (Unicode License) and the Lao translation of Android (Apache 2.0).'),
     h('p', 'Pictures: Fluent Emoji by Microsoft (MIT).'),
     h('p', 'Letters: Noto Sans Lao Looped and Noto Sans Lao (Google), Baloo 2 (Ek Type), Andika (SIL). All under the SIL Open Font License.'),
-    h('p', 'Xang the elephant, the river and the woven borders were drawn for this app.')), { label: 'Sources and licenses' });
+    h('p', 'Xang the elephant, the river and the woven borders were drawn for this app.'),
+    full), { label: 'Sources and licenses' });
 }
 

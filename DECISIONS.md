@@ -42,6 +42,7 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 - Tones of Vientiane: mid **a** (no mark), high rising **á**, low rising **ǎ**, high falling **â**, low falling **à**.
 - Weak first syllables (sa-, pa-, ta-) have no mark, because the tone almost disappears in speech.
 - ຣ is written l, the way most people say it.
+- Search ignores tone marks and doubled letters, so "sabai" finds sa-bǎai-dǐi.
 - Checked against Wiktionary's Vientiane pronunciations: 98% agree. The known difference that affects a taught word is ສະໜາມບິນ (airport), where Wiktionary gives a different tone. It is flagged on the unit 10 review sheet.
 
 ## Exercises and scoring
@@ -57,6 +58,8 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 - 5 hearts. One comes back every 30 minutes, or for finishing a practice. Practice never costs hearts.
 - Quiz: 15 questions, pass with 3 mistakes or fewer. Skip-ahead test: 20 questions, 4 mistakes or fewer.
 - Review schedule: 1, 3, 7, 16, 35 and 80 days. A miss sends the word back to the start.
+- Quizzes and skip tests have their own mistake limit and never cost hearts, so a bad quiz does not lock you out of lessons.
+- "Erase all progress" keeps your settings and your fixes to the Lao.
 - Streak freeze: start with 1, hold up to 2, earn one for every 7 days in a row. Used automatically for a missed day.
 
 ## Technology
@@ -65,3 +68,17 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 - Everything in `app/` is the website. Nothing else needs to be uploaded.
 - Fonts: Noto Sans Lao Looped for Lao (letters with loops are easier for beginners; Settings has a modern style too), Baloo 2 for headings, Andika for text and pronunciation. All under the Open Font License.
 - Pictures: Microsoft Fluent Emoji (MIT license), plus a Lao flag and a stove I drew. They look the same on every phone.
+- Progress is kept in the browser on the phone. Safari and the Home Screen app keep separate copies, so start from the icon. Backups can move progress between them.
+- Drive mode joins its clips into one long track, because an iPhone stops timers when the screen locks.
+
+## Audio
+
+- Voices: Keomany (woman) and Chanthavong (man) for Lao, Jenny (US English) for Drive mode. Lao is made 8% slower than normal, and the slow button plays it at 65%.
+- Each clip is named after its text and voice, so only changed text gets a new clip. Old clips are removed once all new ones are ready.
+- The script starts at full speed and drops to 20 clips a minute if Azure asks it to.
+- `app/audio/manifest.json` lists the clips that exist. The app turns on an audio exercise only when its clip is listed.
+
+## Corrections
+
+- In the app, a fix to a sentence is used right away only if all its words are in the course. Otherwise it is kept as a note for the PC tool.
+- A word you change or tick loses its Unverified tag. Tick a row only when a Lao speaker has agreed with it.

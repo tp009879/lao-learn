@@ -134,6 +134,19 @@ try:
     ok(next(w for w in u3['words'] if w['lo'] == 'ນ້ອງບ່າວ')['rom'] == 'nɔ̂ɔng-baao', 'pronunciation is worked out again')
     ok(u1['sentences'][2]['lo'] == 'ຂ້ອຍ ສະບາຍດີ ຂອບໃຈ', 'a sentence typed without spaces is split into words')
     ok(u2['sentences'][0].get('checked') and u2['sentences'][1]['en'] == "I'm called Anna.", 'ticks and English fixes')
+    # the ways Excel can save the table
+    keep = open(table, 'rb').read()
+    odd = os.path.join(tmp, 'odd.csv')
+    line = 'id;lao;new_english\r\ns01-04;ດີ ບໍ ?;Good, no?\r\n'
+    for name, data in (('semicolons', line.encode('utf-8-sig')), ('tabs', line.replace(';', '\t').replace('Good, no', 'Is it any good').encode('utf-16'))):
+        open(odd, 'wb').write(data)
+        code, out = run(os.path.join(P, 'tools', 'apply_corrections.py'), odd)
+        ok(code == 0 and '1 corrections are in' in out, f'a table with {name}: {out}')
+    for name, data in (('question marks', 'id,lao,new_lao\r\ns01-04,?? ?? ?,?? ???\r\n'.encode()), ('an old Windows encoding', 'id,lao,note\r\ns01-04,x,caf\u00e9\r\n'.encode('cp1252'))):
+        open(odd, 'wb').write(data)
+        code, out = run(os.path.join(P, 'tools', 'apply_corrections.py'), odd)
+        ok(code == 1 and 'CSV UTF-8' in out, f'a table with {name} is refused: {out}')
+    ok(open(table, 'rb').read().count(b'\n') == keep.count(b'\n'), 'the main table is left alone')
     code, out = run(os.path.join(P, 'tools', 'apply_corrections.py'))
     ok(code == 1 and out.count('was skipped') == 2, 'mistakes stay in the table: ' + out)
 
@@ -141,7 +154,7 @@ try:
     Fake.seen.clear()
     code, out = audio()
     changed = {re.sub('<[^>]*>', '', s[1]) for s in Fake.seen}
-    ok(code == 0 and 0 < len(Fake.seen) < 20 and all('ນ້ອງບ່າວ' in t or t in ('ຂ້ອຍສະບາຍດີຂອບໃຈ', "I'm called Anna.") for t in changed), f'only changed clips: {changed}')
+    ok(code == 0 and 0 < len(Fake.seen) < 20 and all('ນ້ອງບ່າວ' in t or t in ('ຂ້ອຍສະບາຍດີຂອບໃຈ', "I'm called Anna.", 'Is it any good?') for t in changed), f'only changed clips: {changed}')
     ok('Removed' in out and len(clips()) == len({f for v in manifest()['lo'].values() for f in v} | set(manifest()['en'].values())), 'old clips are cleared out')
     print(f'PASS Windows tools: {checks} checks')
 finally:

@@ -1,11 +1,9 @@
 # Progress
 
-## Done
-- Course data for 12 units, alphabet and tones (written and passing data checks)
-- Lesson engine and its tests
-- Pronunciation tool, evidence files
+Everything in the request is built. See `MORNING.md` for how to use it.
 
 ## Units (played start to finish in the real app, with and without sound)
+
 - [x] 1. Greetings
 - [x] 2. About Me
 - [x] 3. Family
@@ -19,11 +17,22 @@
 - [x] 11. Feelings and Small Talk
 - [x] 12. Real Conversations
 
+## Also done
+
+- [x] Alphabet, Tones, Review, Words, Profile, Settings, Drive mode
+- [x] Offline support, backup, Home Screen icon and name
+- [x] Audio script, tested against a stand-in server only
+- [x] Review sheets, corrections from paper and from the phone, unverified list
+- [x] Automated tests and screenshots at iPhone size
+
 ## Next
-- App screens, game, drive mode, offline support
-- Test each unit in the real app and commit it
-- Audio script, review sheets, corrections tool
-- MORNING.md
+
+- [ ] Add the real icons, and redraw Xang from `icon.svg`
+- [ ] Run the audio script on the Windows PC
+- [ ] Try it on a real iPhone
+- [ ] Have a Lao speaker check the review sheets
+- [ ] Read the Freelang notice and decide whether to use the list as a third source
 
 ## Pick up here
-Run `npm test`. Units are added to git one at a time once they pass in the app.
+
+Run `npm test` and `npm run test:ui`. Both should pass before and after any change. Edit course files in `app/content/`, then run `python tools/build.py`.

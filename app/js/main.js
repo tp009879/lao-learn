@@ -43,7 +43,9 @@ function toCurrent() {
   const el = $('.is-here', root);
   if (!el) { scrollTo(0, 0); return; }
   const top = el.getBoundingClientRect().top + scrollY;
-  scrollTo(0, top < innerHeight * 0.75 ? 0 : top - innerHeight * 0.45);
+  // show the whole unit title when it fits on screen together with the current stop
+  const title = el.closest('.unit-block').getBoundingClientRect().top + scrollY - $('.statbar', root).offsetHeight - 10;
+  scrollTo(0, top - title < innerHeight * 0.7 ? Math.max(0, title) : top - innerHeight * 0.45);
 }
 app.go = (to) => { closeSheet(); const next = `#/${to}`; if (location.hash === next) render(); else location.hash = next; };
 app.refresh = () => {
@@ -89,7 +91,7 @@ function welcome() {
   };
   box.append(art('cheer', 'huge'), h('h1', { html: '<span lang="lo" class="lo">ສະບາຍດີ!</span>' }), h('p.rom.always', 'sa-bǎai-dǐi'),
     h('p', "That's hello in Lao. I'm Xang, and I'll help you speak everyday Lao, a few minutes at a time."),
-    install && h('div.install', h('b', 'Put me on your Home Screen first'), h('ol', h('li', 'Tap the Share button ', icon('share'), ' in Safari.'), h('li', 'Choose "Add to Home Screen".'), h('li', 'Open Lao Learn from the new icon.')),
+    install && h('div.install', h('b', 'Put me on your Home Screen first'), h('ol', h('li', 'In Safari, tap Share ', icon('share'), '. If you can\'t see it, tap the three dots first.'), h('li', 'Choose "Add to Home Screen".'), h('li', 'Open Lao Learn from the new icon.')),
       h('p.hint', 'Progress made here in Safari does not move over by itself.')),
     h('div.welcome-foot', h('button.btn', { class: install ? 'quiet' : '', onclick: goalStep }, install ? 'Carry on in Safari' : "Let's go")));
   document.body.append(box);

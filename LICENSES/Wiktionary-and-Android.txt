@@ -1,0 +1,11 @@
+English Wiktionary
+Word meanings and pronunciations were compared with English Wiktionary (https://en.wiktionary.org),
+written by its contributors and shared under the Creative Commons Attribution-ShareAlike 4.0 license:
+https://creativecommons.org/licenses/by-sa/4.0/
+The short quotations in data/evidence.csv and data/evidence-alphabet-tones.csv come from there and stay
+under that license. Each row links to its entry.
+
+Android Open Source Project
+A few words were compared with the Lao translation of Android,
+Copyright The Android Open Source Project, Apache License 2.0:
+https://www.apache.org/licenses/LICENSE-2.0

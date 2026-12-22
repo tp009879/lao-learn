@@ -1,7 +1,8 @@
 {
- "version": "49549c519e16",
+ "version": "99bb96f6da8e",
  "files": [
   "./index.html",
+  "./licenses.txt",
   "./manifest.webmanifest",
   "./audio/manifest.json",
   "./content/alphabet.json",

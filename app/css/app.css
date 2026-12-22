@@ -306,13 +306,13 @@ input:focus, textarea:focus, select:focus { outline: 3px solid var(--blue); outl
 .big-snd.slow { width: 74px; height: 66px; border-radius: 24px; --card: var(--blue); } .big-snd.slow .ico { width: 36px; height: 36px; }
 .big-snd.on { background: var(--blue); }
 .board { display: grid; gap: 26px; }
-.answer { min-height: 136px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; padding: 8px 0; background: repeating-linear-gradient(transparent 0 62px, var(--line) 62px 64px) 0 4px; }
-.no-rom .answer { min-height: 116px; }
+.answer { --row: 64px; min-height: calc(var(--row) * 2); display: flex; flex-wrap: wrap; align-content: flex-start; gap: 12px 8px; background: repeating-linear-gradient(transparent 0 calc(var(--row) - 2px), var(--line) calc(var(--row) - 2px) var(--row)); }
+.answer.lao { --row: 78px; } .no-rom .answer.lao { --row: 66px; }
 .bank { display: flex; flex-wrap: wrap; gap: 11px 9px; justify-content: center; }
 .slot { display: inline-block; border-radius: 16px; } .slot.empty { background: var(--line); }
 .tile { padding: 7px 14px; min-height: 48px; border-radius: 16px; font-size: 19px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; -webkit-touch-callout: none; }
 .tile .lo { font-size: 23px; line-height: 1.4; } .tile .rom { font-size: 13px; line-height: 1.15; }
-.answer .tile { min-height: 52px; }
+.answer .tile { min-height: calc(var(--row) - 12px); }
 .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
 .pair { min-height: 66px; padding: 6px 10px; font-size: 17px; line-height: 1.25; display: grid; place-items: center; text-align: center; -webkit-touch-callout: none; }
 .pair .big-opt { align-items: center; text-align: center; } .pair .rom { font-size: 14px; white-space: normal; }
@@ -414,3 +414,4 @@ select { min-height: 48px; border: 2px solid var(--line); border-radius: 18px; b
 @media (max-width: 359px) { .stop-label { width: 108px; } .bank-pic { display: none; } }
 @media (max-height: 640px) { .xang.huge { width: 120px; height: 120px; } .newword-card .pic.huge { width: 92px; height: 92px; } .prompt { margin-bottom: 14px; gap: 9px; } .opts.pics .opt { min-height: 118px; } .opt-pic { width: 64px; height: 64px; } .big-snds { margin-bottom: 14px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .stop.here::before { opacity: .5; transform: none; animation: none; } .x-zzz path { opacity: 1 !important; animation: none; } .x-tear { animation: none; } }
+.licenses { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.45 var(--body); max-height: 50vh; overflow: auto; background: var(--bg); border-radius: 14px; padding: 12px; }

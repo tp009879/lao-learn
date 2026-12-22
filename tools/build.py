@@ -27,6 +27,19 @@ def copy_icons():
     return done
 
 
+def join_licenses():
+    """The license texts have to travel with the app."""
+    folder = os.path.join(ROOT, 'LICENSES')
+    if not os.path.isdir(folder):
+        return
+    parts = []
+    for name in sorted(os.listdir(folder)):
+        with open(os.path.join(folder, name), encoding='utf-8-sig') as f:
+            parts.append(f'{name[:-4]}\n{"=" * len(name[:-4])}\n\n{f.read().strip()}\n')
+    with open(os.path.join(APP, 'licenses.txt'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n\n'.join(parts))
+
+
 def app_files():
     out = []
     for folder, dirs, files in os.walk(APP):
@@ -44,6 +57,7 @@ def app_files():
 
 def build():
     icons = copy_icons()
+    join_licenses()
     files = app_files()
     h = hashlib.sha256()
     for f in files:
