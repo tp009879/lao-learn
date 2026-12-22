@@ -1,0 +1,88 @@
+{
+  "id": 8,
+  "title": "Time and Days",
+  "icon": "calendar",
+  "color": "coral",
+  "blurb": "Today, tomorrow, days of the week, telling time",
+  "tips": [
+    {"title": "Time words do the work", "body": "Verbs don't change for past or future. Say when: ມື້ວານນີ້ຂ້ອຍໄປ is \"I went yesterday\". ມື້ອື່ນຂ້ອຍໄປ is \"I go tomorrow\"."},
+    {"title": "ຊິ points to the future", "body": "Put ຊິ before the verb for \"will\" or \"going to\": ຂ້ອຍຊິໄປ, \"I'm going to go\". You may also see ຈະ, which is a bit more formal."},
+    {"title": "Asking the time", "body": "ຈັກໂມງ is \"how many o'clock?\" Half past adds ເຄິ່ງ: ສາມໂມງເຄິ່ງ, 3:30."}
+  ],
+  "lessons": [
+    {"id": "8-1", "title": "Today and tomorrow", "words": ["mueuenii", "mueueueuen", "mueuewaannii", "mueue", "si"], "sentences": ["s08-01", "s08-02", "s08-03", "s08-04"], "talks": ["t08-01"]},
+    {"id": "8-2", "title": "Monday to Thursday", "words": ["wan", "wanjan", "wanangkhaan", "wanphut", "wanphahat"], "sentences": ["s08-05", "s08-06", "s08-07"], "talks": ["t08-02"]},
+    {"id": "8-3", "title": "Weekend and weeks", "words": ["wansuk", "wansao", "wanaathit", "aathit", "duean"], "sentences": ["s08-08", "s08-09", "s08-10"], "talks": ["t08-03"]},
+    {"id": "8-4", "title": "What time is it?", "words": ["moong", "khoeng", "naathii", "suamoong", "diaonii"], "sentences": ["s08-11", "s08-12", "s08-13", "s08-14"], "talks": ["t08-04"]},
+    {"id": "8-5", "title": "Morning to night", "words": ["tawawnsao", "tawawnbaai", "tawawnlaeaeng", "kaangkhueuen", "nyaamdai", "weelaa"], "sentences": ["s08-15", "s08-16", "s08-17"], "talks": ["t08-05"]}
+  ],
+  "words": [
+    {"id": "mueuenii", "lo": "ມື້ນີ້", "rom": "mʉ̂ʉ-nîi", "en": "today", "pos": "adv", "pic": "calendar", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "mueueueuen", "lo": "ມື້ອື່ນ", "rom": "mʉ̂ʉ-ʉʉn", "en": "tomorrow", "pos": "adv", "pic": "next-track-button", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "mueuewaannii", "lo": "ມື້ວານນີ້", "rom": "mʉ̂ʉ-wáan-nîi", "en": "yesterday", "pos": "adv", "pic": "last-track-button", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "mueue", "lo": "ມື້", "rom": "mʉ̂ʉ", "en": "day", "alt": ["days"], "pos": "noun", "pic": "sun", "picHint": true, "note": "For counting days: ສາມມື້, \"three days\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "si", "lo": "ຊິ", "rom": "si", "en": "will", "alt": ["going to"], "pos": "part", "pic": "crystal-ball", "picHint": true, "note": "The everyday spoken word for \"will\".", "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "wan", "lo": "ວັນ", "rom": "wán", "en": "day (in day names)", "alt": ["day"], "pos": "noun", "pic": "spiral-calendar", "picHint": true, "note": "Starts the name of every day of the week.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "wanjan", "lo": "ວັນຈັນ", "rom": "wán-jǎn", "en": "Monday", "pos": "noun", "pic": "new-moon", "picHint": true, "note": "Named after the moon.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "wanangkhaan", "lo": "ວັນອັງຄານ", "rom": "wán-ǎng-kháan", "en": "Tuesday", "pos": "noun", "pic": "ringed-planet", "picHint": true, "note": "Named after Mars.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "wanphut", "lo": "ວັນພຸດ", "rom": "wán-phut", "en": "Wednesday", "pos": "noun", "pic": "comet", "picHint": true, "note": "Named after Mercury.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "wanphahat", "lo": "ວັນພະຫັດ", "rom": "wán-pha-hát", "en": "Thursday", "pos": "noun", "pic": "high-voltage", "picHint": true, "note": "Named after Jupiter.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "wansuk", "lo": "ວັນສຸກ", "rom": "wán-súk", "en": "Friday", "pos": "noun", "pic": "party-popper", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "wansao", "lo": "ວັນເສົາ", "rom": "wán-sǎo", "en": "Saturday", "pos": "noun", "pic": "beach-with-umbrella", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "wanaathit", "lo": "ວັນອາທິດ", "rom": "wán-ǎa-thit", "en": "Sunday", "pos": "noun", "pic": "sun-with-face", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "aathit", "lo": "ອາທິດ", "rom": "ǎa-thit", "en": "week", "alt": ["weeks"], "pos": "noun", "pic": "calendar", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "duean", "lo": "ເດືອນ", "rom": "dʉ̌an", "en": "month", "alt": ["months", "moon"], "pos": "noun", "pic": "full-moon", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "moong", "lo": "ໂມງ", "rom": "móong", "en": "o'clock", "alt": ["hour", "time"], "pos": "noun", "pic": "three-oclock", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "khoeng", "lo": "ເຄິ່ງ", "rom": "khəng", "en": "half", "alt": ["half past"], "pos": "noun", "pic": "last-quarter-moon", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "naathii", "lo": "ນາທີ", "rom": "náa-thíi", "en": "minute", "alt": ["minutes"], "pos": "noun", "pic": "stopwatch", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "suamoong", "lo": "ຊົ່ວໂມງ", "rom": "sua-móong", "en": "hour", "alt": ["hours"], "pos": "noun", "pic": "hourglass-done", "picHint": true, "note": "A length of time, not a clock time.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "diaonii", "lo": "ດຽວນີ້", "rom": "dǐao-nîi", "en": "now", "alt": ["right now"], "pos": "adv", "pic": "alarm-clock", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "tawawnsao", "lo": "ຕອນເຊົ້າ", "rom": "tɔ̌ɔn-sâo", "en": "morning", "alt": ["in the morning"], "pos": "noun", "pic": "sunrise", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "tawawnbaai", "lo": "ຕອນບ່າຍ", "rom": "tɔ̌ɔn-baai", "en": "afternoon", "alt": ["in the afternoon"], "pos": "noun", "pic": "sun-behind-small-cloud", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "tawawnlaeaeng", "lo": "ຕອນແລງ", "rom": "tɔ̌ɔn-lɛ́ɛng", "en": "evening", "alt": ["in the evening"], "pos": "noun", "pic": "sunset", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "kaangkhueuen", "lo": "ກາງຄືນ", "rom": "kǎang-khʉ́ʉn", "en": "night", "alt": ["at night", "nighttime"], "pos": "noun", "pic": "night-with-stars", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "nyaamdai", "lo": "ຍາມໃດ", "rom": "nyáam-dǎi", "en": "when", "pos": "q", "pic": "mantelpiece-clock", "picHint": true, "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "weelaa", "lo": "ເວລາ", "rom": "wée-láa", "en": "time", "pos": "noun", "pic": "watch", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]}
+  ],
+  "sentences": [
+    {"id": "s08-01", "lo": "ມື້ນີ້ ຂ້ອຍ ເຮັດ ວຽກ", "en": "I'm working today.", "alt": ["Today I'm working", "I work today", "Today I work", "I am working today", "Today I am working"], "orders": ["ຂ້ອຍ ເຮັດ ວຽກ ມື້ນີ້"]},
+    {"id": "s08-02", "lo": "ມື້ອື່ນ ຂ້ອຍ ຊິ ໄປ ວຽງຈັນ", "en": "Tomorrow I'll go to Vientiane.", "alt": ["I will go to Vientiane tomorrow", "Tomorrow I will go to Vientiane", "I'll go to Vientiane tomorrow", "I'm going to Vientiane tomorrow", "Tomorrow I'm going to Vientiane"], "orders": ["ຂ້ອຍ ຊິ ໄປ ວຽງຈັນ ມື້ອື່ນ"]},
+    {"id": "s08-03", "lo": "ມື້ວານນີ້ ເຈົ້າ ໄປ ໃສ ?", "en": "Where did you go yesterday?", "alt": ["Yesterday where did you go?"], "orders": ["ເຈົ້າ ໄປ ໃສ ມື້ວານນີ້"]},
+    {"id": "s08-04", "lo": "ຂ້ອຍ ຊິ ຢູ່ ລາວ ສິບ ມື້", "en": "I'll be in Laos for ten days.", "alt": ["I will be in Laos for ten days", "I'll stay in Laos for ten days", "I will stay in Laos for ten days", "I'll be in Laos ten days", "I'll be in Laos for 10 days"]},
+    {"id": "s08-05", "lo": "ມື້ນີ້ ແມ່ນ ວັນ ຫຍັງ ?", "en": "What day is it today?", "alt": ["What day is today?"]},
+    {"id": "s08-06", "lo": "ມື້ນີ້ ແມ່ນ ວັນພຸດ", "en": "Today is Wednesday.", "alt": ["It's Wednesday today", "It is Wednesday today"]},
+    {"id": "s08-07", "lo": "ວັນຈັນ ຂ້ອຍ ຮຽນ ພາສາ ລາວ", "en": "On Monday I study Lao.", "alt": ["I study Lao on Monday", "Monday I study Lao", "I study Lao on Mondays", "On Mondays I study Lao", "On Monday I learn Lao", "I learn Lao on Monday"], "orders": ["ຂ້ອຍ ຮຽນ ພາສາ ລາວ ວັນຈັນ"]},
+    {"id": "s08-08", "lo": "ວັນເສົາ ເຈົ້າ ຊິ ໄປ ໃສ ?", "en": "Where will you go on Saturday?", "alt": ["Where are you going on Saturday?", "On Saturday where will you go?"], "orders": ["ເຈົ້າ ຊິ ໄປ ໃສ ວັນເສົາ"]},
+    {"id": "s08-09", "lo": "ວັນອາທິດ ຂ້ອຍ ບໍ່ ເຮັດ ວຽກ", "en": "I don't work on Sunday.", "alt": ["On Sunday I don't work", "I don't work on Sundays", "On Sundays I don't work", "I'm not working on Sunday", "I do not work on Sunday"], "orders": ["ຂ້ອຍ ບໍ່ ເຮັດ ວຽກ ວັນອາທິດ"]},
+    {"id": "s08-10", "lo": "ຂ້ອຍ ຢູ່ ລາວ ສອງ ອາທິດ ແລ້ວ", "en": "I've been in Laos for two weeks.", "alt": ["I have been in Laos for two weeks", "I've been in Laos two weeks", "I've been in Laos for two weeks already"]},
+    {"id": "s08-11", "lo": "ດຽວນີ້ ຈັກ ໂມງ ?", "en": "What time is it now?", "alt": ["What time is it?", "What's the time now?", "What is the time now?"]},
+    {"id": "s08-12", "lo": "ສາມ ໂມງ ເຄິ່ງ", "en": "half past three", "alt": ["3:30", "three thirty", "three-thirty"]},
+    {"id": "s08-13", "lo": "ລໍຖ້າ ສິບ ນາທີ ແດ່", "en": "Please wait ten minutes.", "alt": ["Wait ten minutes please", "Please wait 10 minutes", "Please wait for ten minutes"]},
+    {"id": "s08-14", "lo": "ຂ້ອຍ ເຮັດ ວຽກ ແປດ ຊົ່ວໂມງ", "en": "I work eight hours.", "alt": ["I work for eight hours", "I worked eight hours", "I work 8 hours"]},
+    {"id": "s08-15", "lo": "ຕອນເຊົ້າ ຂ້ອຍ ດື່ມ ກາເຟ", "en": "In the morning I drink coffee.", "alt": ["I drink coffee in the morning", "Mornings I drink coffee"], "orders": ["ຂ້ອຍ ດື່ມ ກາເຟ ຕອນເຊົ້າ"]},
+    {"id": "s08-16", "lo": "ເຈົ້າ ຊິ ມາ ຍາມໃດ ?", "en": "When will you come?", "alt": ["When are you coming?", "When are you going to come?"], "orders": ["ຍາມໃດ ເຈົ້າ ຊິ ມາ"]},
+    {"id": "s08-17", "lo": "ມື້ນີ້ ຂ້ອຍ ບໍ່ ມີ ເວລາ", "en": "I don't have time today.", "alt": ["Today I don't have time", "I have no time today", "Today I have no time"], "orders": ["ຂ້ອຍ ບໍ່ ມີ ເວລາ ມື້ນີ້"]}
+  ],
+  "talks": [
+    {"id": "t08-01", "lines": [
+      {"who": "A", "lo": "ມື້ອື່ນ ເຈົ້າ ຊິ ເຮັດ ຫຍັງ ?", "en": "What will you do tomorrow?"},
+      {"who": "B", "lo": "ຂ້ອຍ ຊິ ເຮັດ ວຽກ", "en": "I'm going to work.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ໄປ ໂຮງຮຽນ ມື້ວານນີ້", "en": "I went to school yesterday."}, {"lo": "ສາມ ມື້", "en": "Three days."}]}
+    ]},
+    {"id": "t08-02", "lines": [
+      {"who": "A", "lo": "ມື້ນີ້ ແມ່ນ ວັນ ຫຍັງ ?", "en": "What day is it today?"},
+      {"who": "B", "lo": "ມື້ນີ້ ແມ່ນ ວັນອັງຄານ", "en": "Today is Tuesday.", "ask": true, "wrong": [{"lo": "ມື້ນີ້ ຂ້ອຍ ເຮັດ ວຽກ", "en": "I'm working today."}, {"lo": "ມື້ອື່ນ ຂ້ອຍ ຊິ ໄປ", "en": "I'll go tomorrow."}]}
+    ]},
+    {"id": "t08-03", "lines": [
+      {"who": "A", "lo": "ວັນອາທິດ ເຈົ້າ ເຮັດ ວຽກ ບໍ ?", "en": "Do you work on Sunday?"},
+      {"who": "B", "lo": "ບໍ່ / ຂ້ອຍ ເຮັດ ວຽກ ວັນຈັນ ແລະ ວັນສຸກ", "en": "No. I work Monday and Friday.", "ask": true, "wrong": [{"lo": "ສອງ ເດືອນ ແລ້ວ", "en": "Two months now."}, {"lo": "ມື້ນີ້ ແມ່ນ ວັນເສົາ", "en": "Today is Saturday."}]}
+    ]},
+    {"id": "t08-04", "lines": [
+      {"who": "A", "lo": "ດຽວນີ້ ຈັກ ໂມງ ?", "en": "What time is it now?"},
+      {"who": "B", "lo": "ຫ້າ ໂມງ ເຄິ່ງ", "en": "Half past five.", "ask": true, "wrong": [{"lo": "ຫ້າ ຊົ່ວໂມງ", "en": "Five hours."}, {"lo": "ຫ້າ ຄົນ", "en": "Five people."}]}
+    ]},
+    {"id": "t08-05", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ຊິ ມາ ຍາມໃດ ?", "en": "When will you come?"},
+      {"who": "B", "lo": "ມື້ອື່ນ ຕອນແລງ / ຫົກ ໂມງ", "en": "Tomorrow evening, at six.", "ask": true, "wrong": [{"lo": "ຢູ່ ວຽງຈັນ", "en": "In Vientiane."}, {"lo": "ມື້ວານນີ້ ຂ້ອຍ ໄປ ໂຮງຮຽນ", "en": "Yesterday I went to school."}]}
+    ]}
+  ]
+}

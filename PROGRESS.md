@@ -13,6 +13,7 @@
 - [x] 5. Food and Drink
 - [x] 6. Kitchen
 - [x] 7. Taking Orders
+- [x] 8. Time and Days
 
 ## Next
 - App screens, game, drive mode, offline support
