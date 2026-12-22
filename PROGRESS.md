@@ -15,6 +15,7 @@
 - [x] 7. Taking Orders
 - [x] 8. Time and Days
 - [x] 9. Home and Daily Life
+- [x] 10. Getting Around
 
 ## Next
 - App screens, game, drive mode, offline support

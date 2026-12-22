@@ -1,0 +1,92 @@
+{
+  "id": 10,
+  "title": "Getting Around",
+  "icon": "auto-rickshaw",
+  "color": "blue",
+  "blurb": "Left, right, near, far, and how to get there",
+  "tips": [
+    {"title": "Going somewhere", "body": "You don't need \"to\": ໄປຕະຫຼາດ is \"go market\". To say how, add ຂີ່ (ride): ຂີ່ລົດຖີບໄປຕະຫຼາດ, \"ride a bike to the market\"."},
+    {"title": "Where things are", "body": "Start with ຢູ່, then the position, then the landmark: ຢູ່ຫຼັງວັດ, \"behind the temple\"."},
+    {"title": "Near and far sound close", "body": "ໃກ້ is \"near\" with a high falling tone. ໄກ is \"far\" with a low rising tone. Practice them in the Tones section."}
+  ],
+  "lessons": [
+    {"id": "10-1", "title": "Left, right, straight", "words": ["saai", "khua", "liao", "sueuesueue", "yut"], "sentences": ["s10-01", "s10-02", "s10-03", "s10-04", "s10-05"], "talks": ["t10-01"]},
+    {"id": "10-2", "title": "Near or far?", "words": ["kai2", "kai3", "khaang", "lang", "nyaang"], "sentences": ["s10-06", "s10-07", "s10-08", "s10-09"], "talks": ["t10-02"]},
+    {"id": "10-3", "title": "Around town", "words": ["talaat", "wat", "hoonghaeaem", "hoongmawaw", "thanaakhaan", "sanaambin"], "sentences": ["s10-10", "s10-11", "s10-12", "s10-13"], "talks": ["t10-03"]},
+    {"id": "10-4", "title": "How will you go?", "words": ["lot", "lotthiip", "lotjak", "lotmee", "tuktuk", "khii", "naeaeodai"], "sentences": ["s10-14", "s10-15", "s10-16"], "talks": ["t10-04"]},
+    {"id": "10-5", "title": "Tickets and streets", "words": ["pii2", "thanon", "khap", "bai"], "sentences": ["s10-17", "s10-18", "s10-19", "s10-20"], "talks": ["t10-05"]}
+  ],
+  "words": [
+    {"id": "saai", "lo": "ຊ້າຍ", "rom": "sâai", "en": "left", "pos": "noun", "pic": "left-arrow", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "khua", "lo": "ຂວາ", "rom": "khǔa", "en": "right", "alt": ["right side"], "pos": "noun", "pic": "right-arrow", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "liao", "lo": "ລ້ຽວ", "rom": "lîao", "en": "turn", "pos": "verb", "pic": "right-arrow-curving-left", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "sueuesueue", "lo": "ຊື່ໆ", "rom": "sʉʉ-sʉʉ", "en": "straight ahead", "alt": ["straight"], "pos": "adv", "pic": "up-arrow", "picHint": true, "status": "unverified", "src": ["Ling"]},
+    {"id": "yut", "lo": "ຢຸດ", "rom": "yút", "en": "stop", "pos": "verb", "pic": "stop-sign", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "kai2", "lo": "ໃກ້", "rom": "kâi", "en": "near", "alt": ["close"], "pos": "adj", "pic": "pinching-hand", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "kai3", "lo": "ໄກ", "rom": "kǎi", "en": "far", "pos": "adj", "pic": "telescope", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "khaang", "lo": "ຂ້າງ", "rom": "khàang", "en": "beside", "alt": ["next to", "side"], "pos": "prep", "pic": "left-right-arrow", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "lang", "lo": "ຫຼັງ", "rom": "lǎng", "en": "behind", "alt": ["back"], "pos": "prep", "pic": "back-arrow", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
+    {"id": "nyaang", "lo": "ຍ່າງ", "rom": "nyaang", "en": "walk", "pos": "verb", "pic": "person-walking", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "talaat", "lo": "ຕະຫຼາດ", "rom": "ta-làat", "en": "market", "pos": "noun", "pic": "department-store", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "wat", "lo": "ວັດ", "rom": "wat", "en": "temple", "pos": "noun", "pic": "hindu-temple", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "hoonghaeaem", "lo": "ໂຮງແຮມ", "rom": "hóong-hɛ́ɛm", "en": "hotel", "pos": "noun", "pic": "hotel", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
+    {"id": "hoongmawaw", "lo": "ໂຮງໝໍ", "rom": "hóong-mɔ̌ɔ", "en": "hospital", "pos": "noun", "pic": "hospital", "note": "ໝໍ means \"doctor\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "thanaakhaan", "lo": "ທະນາຄານ", "rom": "tha-náa-kháan", "en": "bank", "pos": "noun", "pic": "bank", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "sanaambin", "lo": "ສະໜາມບິນ", "rom": "sa-nǎam-bǐn", "en": "airport", "pos": "noun", "pic": "airplane-departure", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "lot", "lo": "ລົດ", "rom": "lot", "en": "car", "alt": ["vehicle"], "pos": "noun", "pic": "automobile", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "lotthiip", "lo": "ລົດຖີບ", "rom": "lot-thìip", "en": "bicycle", "alt": ["bike"], "pos": "noun", "pic": "bicycle", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "lotjak", "lo": "ລົດຈັກ", "rom": "lot-ják", "en": "motorbike", "alt": ["motorcycle"], "pos": "noun", "pic": "motor-scooter", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "lotmee", "lo": "ລົດເມ", "rom": "lot-mée", "en": "bus", "pos": "noun", "pic": "bus", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "tuktuk", "lo": "ຕຸກຕຸກ", "rom": "túk-túk", "en": "tuk-tuk", "pos": "noun", "pic": "auto-rickshaw", "status": "unverified", "src": ["Unicode CLDR"]},
+    {"id": "khii", "lo": "ຂີ່", "rom": "khii", "en": "ride", "alt": ["take (transport)"], "pos": "verb", "pic": "horse-racing", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "naeaeodai", "lo": "ແນວໃດ", "rom": "nɛ́ɛo-dǎi", "en": "how", "pos": "q", "pic": "person-shrugging", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "pii2", "lo": "ປີ້", "rom": "pîi", "en": "ticket", "pos": "noun", "pic": "ticket", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "thanon", "lo": "ຖະໜົນ", "rom": "tha-nǒn", "en": "street", "alt": ["road"], "pos": "noun", "pic": "motorway", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "khap", "lo": "ຂັບ", "rom": "kháp", "en": "drive", "pos": "verb", "pic": "oncoming-automobile", "picHint": true, "note": "For a car. For a bike or motorbike, use ຂີ່.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "bai", "lo": "ໃບ", "rom": "bǎi", "en": "(counter for flat things)", "alt": ["sheet", "piece"], "pos": "class", "pic": "page-facing-up", "picHint": true, "note": "Use it to count tickets, cards and leaves.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]}
+  ],
+  "sentences": [
+    {"id": "s10-01", "lo": "ລ້ຽວ ຊ້າຍ", "en": "Turn left."},
+    {"id": "s10-02", "lo": "ລ້ຽວ ຂວາ", "en": "Turn right."},
+    {"id": "s10-03", "lo": "ໄປ ຊື່ໆ", "en": "Go straight.", "alt": ["Go straight ahead"]},
+    {"id": "s10-04", "lo": "ຢຸດ ຢູ່ ນີ້ ແດ່", "en": "Stop here, please.", "alt": ["Please stop here"]},
+    {"id": "s10-05", "lo": "ໄປ ຊື່ໆ ແລ້ວ ລ້ຽວ ຊ້າຍ", "en": "Go straight, then turn left.", "alt": ["Go straight and then turn left", "Go straight ahead then turn left"]},
+    {"id": "s10-06", "lo": "ຢູ່ ໄກ ບໍ ?", "en": "Is it far?", "alt": ["Is it far away?"]},
+    {"id": "s10-07", "lo": "ບໍ່ ໄກ / ໃກ້ ຫຼາຍ", "en": "Not far. It's very near.", "alt": ["It's not far it's very near", "Not far very near", "Not far it's very close", "It's not far it's very close"]},
+    {"id": "s10-08", "lo": "ຢູ່ ຂ້າງ ໂຮງຮຽນ", "en": "It's next to the school.", "alt": ["It's beside the school", "Next to the school", "Beside the school", "It is next to the school"]},
+    {"id": "s10-09", "lo": "ຫ້ອງນ້ຳ ຢູ່ ຫຼັງ ເຮືອນ", "en": "The bathroom is behind the house.", "alt": ["The toilet is behind the house", "The restroom is behind the house"]},
+    {"id": "s10-10", "lo": "ຕະຫຼາດ ຢູ່ ໃສ ?", "en": "Where is the market?", "alt": ["Where's the market?"]},
+    {"id": "s10-11", "lo": "ໂຮງແຮມ ຢູ່ ໃກ້ ວັດ", "en": "The hotel is near the temple.", "alt": ["The hotel is close to the temple"]},
+    {"id": "s10-12", "lo": "ທະນາຄານ ຢູ່ ຂ້າງ ໂຮງໝໍ", "en": "The bank is next to the hospital.", "alt": ["The bank is beside the hospital"]},
+    {"id": "s10-13", "lo": "ຂ້ອຍ ຢາກ ໄປ ສະໜາມບິນ", "en": "I want to go to the airport.", "alt": ["I'd like to go to the airport"]},
+    {"id": "s10-14", "lo": "ຂ້ອຍ ຂີ່ ລົດຖີບ ໄປ ໂຮງຮຽນ", "en": "I ride a bicycle to school.", "alt": ["I ride a bike to school", "I ride my bike to school", "I cycle to school", "I ride my bicycle to school"]},
+    {"id": "s10-15", "lo": "ຂີ່ ຕຸກຕຸກ ໄປ ຕະຫຼາດ", "en": "Take a tuk-tuk to the market.", "alt": ["Ride a tuk-tuk to the market", "Take the tuk-tuk to the market"]},
+    {"id": "s10-16", "lo": "ລົດເມ ມາ ຈັກ ໂມງ ?", "en": "What time does the bus come?", "alt": ["When does the bus come?", "What time is the bus coming?"]},
+    {"id": "s10-17", "lo": "ຂ້ອຍ ຢາກ ຊື້ ປີ້ ສອງ ໃບ", "en": "I want to buy two tickets.", "alt": ["I'd like to buy two tickets", "I want to buy 2 tickets"]},
+    {"id": "s10-18", "lo": "ຂັບ ລົດ ລະວັງ ເດີ", "en": "Drive carefully!", "alt": ["Drive safely", "Be careful driving"]},
+    {"id": "s10-19", "lo": "ຖະໜົນ ນີ້ ຊື່ ຫຍັງ ?", "en": "What's this street called?", "alt": ["What is this street called?", "What is the name of this street?", "What's the name of this street?", "What street is this?"]},
+    {"id": "s10-20", "lo": "ຍ່າງ ໄປ ວັດ ໄດ້ ບໍ ?", "en": "Can I walk to the temple?", "alt": ["Can you walk to the temple?", "Is it possible to walk to the temple?"]}
+  ],
+  "talks": [
+    {"id": "t10-01", "lines": [
+      {"who": "A", "lo": "ລ້ຽວ ຊ້າຍ ບໍ ?", "en": "Do I turn left?"},
+      {"who": "B", "lo": "ບໍ່ / ລ້ຽວ ຂວາ", "en": "No, turn right.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ຕື່ນ ຫົກ ໂມງ", "en": "I wake up at six."}, {"lo": "ເປີດ ປະຕູ ແດ່", "en": "Open the door, please."}]}
+    ]},
+    {"id": "t10-02", "lines": [
+      {"who": "A", "lo": "ໂຮງຮຽນ ຢູ່ ໄກ ບໍ ?", "en": "Is the school far?"},
+      {"who": "B", "lo": "ບໍ່ ໄກ / ຍ່າງ ໄປ ໄດ້", "en": "Not far. You can walk.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ຮຽນ ພາສາ ລາວ", "en": "I'm learning Lao."}, {"lo": "ຢູ່ ຂ້າງ ຕຽງ", "en": "Next to the bed."}]}
+    ]},
+    {"id": "t10-03", "lines": [
+      {"who": "A", "lo": "ຂໍໂທດ / ທະນາຄານ ຢູ່ ໃສ ?", "en": "Excuse me, where is the bank?"},
+      {"who": "B", "lo": "ໄປ ຊື່ໆ / ຢູ່ ໃກ້ ຕະຫຼາດ", "en": "Go straight. It's near the market.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ບໍ່ ມີ ເງິນ", "en": "I don't have money."}, {"lo": "ມື້ນີ້ ແມ່ນ ວັນສຸກ", "en": "Today is Friday."}]}
+    ]},
+    {"id": "t10-04", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ຊິ ໄປ ສະໜາມບິນ ແນວໃດ ?", "en": "How will you get to the airport?"},
+      {"who": "B", "lo": "ຂ້ອຍ ຊິ ຂີ່ ລົດເມ ໄປ", "en": "I'll take the bus.", "ask": true, "wrong": [{"lo": "ສະໜາມບິນ ຢູ່ ໄກ", "en": "The airport is far."}, {"lo": "ຂ້ອຍ ຊື້ ລົດ ແລ້ວ", "en": "I bought a car."}]}
+    ]},
+    {"id": "t10-05", "lines": [
+      {"who": "A", "lo": "ຂ້ອຍ ຢາກ ຊື້ ປີ້ ໄປ ວຽງຈັນ", "en": "I want to buy a ticket to Vientiane."},
+      {"who": "B", "lo": "ເອົາ ຈັກ ໃບ ?", "en": "How many?", "ask": true, "wrong": [{"lo": "ວຽງຈັນ ຢູ່ ໃສ ?", "en": "Where is Vientiane?"}, {"lo": "ເອົາ ຈັກ ຖ້ວຍ ?", "en": "How many bowls?"}]}
+    ]}
+  ]
+}
