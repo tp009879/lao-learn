@@ -1,0 +1,91 @@
+{
+  "id": 6,
+  "title": "Kitchen",
+  "icon": "cooking",
+  "color": "gold",
+  "blurb": "Tools, ingredients, cooking verbs, and \"Careful, hot!\"",
+  "tips": [
+    {"title": "Commands are easy", "body": "Just say the verb. ລ້າງຜັກ is \"Wash the vegetables\". Add ແດ່ or ເດີ to make it friendlier."},
+    {"title": "Order of steps", "body": "Put ກ່ອນ at the end for \"first\": ລ້າງຜັກກ່ອນ, \"Wash the vegetables first\"."},
+    {"title": "ໃສ່ is a busy word", "body": "ໃສ່ means \"put in\": ໃສ່ເກືອ, \"put salt in\". A cook will ask ໃສ່ໝາກເຜັດບໍ, \"Chili in it?\" Answer ໃສ່ or ບໍ່ໃສ່."}
+  ],
+  "lessons": [
+    {"id": "6-1", "title": "On the counter", "words": ["hueankhua", "miit", "buang", "sawawm", "jaan", "laang"], "sentences": ["s06-01", "s06-02", "s06-03", "s06-04"], "talks": ["t06-01"]},
+    {"id": "6-2", "title": "Hot! Careful!", "words": ["mawaw", "tao", "fai", "hawawn", "lawang"], "sentences": ["s06-05", "s06-06", "s06-07", "s06-08"], "talks": ["t06-02"]},
+    {"id": "6-3", "title": "Add some flavor", "words": ["kuea", "namtaan", "nampaa", "maakphet", "maaknaao", "sai2"], "sentences": ["s06-09", "s06-10", "s06-11", "s06-12"], "talks": ["t06-03"]},
+    {"id": "6-4", "title": "Shopping list", "words": ["phakthiam", "phakbua", "maaklen", "namman"], "sentences": ["s06-13", "s06-14", "s06-15"], "talks": ["t06-04"]},
+    {"id": "6-5", "title": "Let's cook", "words": ["taeaengkin", "tom", "jueuen", "piing", "tat", "nuai"], "sentences": ["s06-16", "s06-17", "s06-18", "s06-19"], "talks": ["t06-05"]}
+  ],
+  "words": [
+    {"id": "hueankhua", "lo": "ເຮືອນຄົວ", "rom": "hʉ́an-khúa", "en": "kitchen", "pos": "noun", "pic": "cooking", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "miit", "lo": "ມີດ", "rom": "mîit", "en": "knife", "pos": "noun", "pic": "kitchen-knife", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "buang", "lo": "ບ່ວງ", "rom": "buang", "en": "spoon", "pos": "noun", "pic": "spoon", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "sawawm", "lo": "ສ້ອມ", "rom": "sɔ̀ɔm", "en": "fork", "pos": "noun", "pic": "fork-and-knife", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "jaan", "lo": "ຈານ", "rom": "jǎan", "en": "plate", "alt": ["dish"], "pos": "noun", "pic": "fork-and-knife-with-plate", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "laang", "lo": "ລ້າງ", "rom": "lâang", "en": "wash", "pos": "verb", "pic": "soap", "note": "For dishes, hands, vegetables. Not for clothes.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "mawaw", "lo": "ໝໍ້", "rom": "mɔ̀ɔ", "en": "pot", "pos": "noun", "pic": "pot-of-food", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
+    {"id": "tao", "lo": "ເຕົາ", "rom": "tǎo", "en": "stove", "alt": ["oven"], "pos": "noun", "pic": "stove", "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "fai", "lo": "ໄຟ", "rom": "fái", "en": "fire", "alt": ["electricity"], "pos": "noun", "pic": "fire", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "hawawn", "lo": "ຮ້ອນ", "rom": "hɔ̂ɔn", "en": "hot", "alt": ["warm"], "pos": "adj", "pic": "hot-springs", "note": "Hot in temperature. For spicy, use ເຜັດ.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "lawang", "lo": "ລະວັງ", "rom": "la-wáng", "en": "be careful", "alt": ["careful", "watch out"], "pos": "verb", "pic": "warning", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "kuea", "lo": "ເກືອ", "rom": "kʉ̌a", "en": "salt", "pos": "noun", "pic": "salt", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "namtaan", "lo": "ນ້ຳຕານ", "rom": "nâm-tǎan", "en": "sugar", "pos": "noun", "pic": "ice", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "nampaa", "lo": "ນ້ຳປາ", "rom": "nâm-pǎa", "en": "fish sauce", "pos": "noun", "pic": "sake", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Preply"]},
+    {"id": "maakphet", "lo": "ໝາກເຜັດ", "rom": "màak-phét", "en": "chili", "alt": ["chili pepper", "chilies"], "pos": "noun", "pic": "hot-pepper", "status": "unverified", "src": []},
+    {"id": "maaknaao", "lo": "ໝາກນາວ", "rom": "màak-náao", "en": "lime", "alt": ["lemon"], "pos": "noun", "pic": "lemon", "picHint": true, "status": "confirmed", "src": ["Unicode CLDR", "Preply"]},
+    {"id": "sai2", "lo": "ໃສ່", "rom": "sai", "en": "put in", "alt": ["add", "put", "wear"], "pos": "verb", "pic": "inbox-tray", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "phakthiam", "lo": "ຜັກທຽມ", "rom": "phák-thíam", "en": "garlic", "pos": "noun", "pic": "garlic", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "phakbua", "lo": "ຜັກບົ່ວ", "rom": "phák-bua", "en": "onion", "alt": ["onions", "green onion", "spring onion"], "pos": "noun", "pic": "onion", "note": "Often means the green kind (spring onions).", "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "maaklen", "lo": "ໝາກເລັ່ນ", "rom": "màak-len", "en": "tomato", "alt": ["tomatoes"], "pos": "noun", "pic": "tomato", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "namman", "lo": "ນ້ຳມັນ", "rom": "nâm-mán", "en": "oil", "alt": ["gasoline"], "pos": "noun", "pic": "oil-drum", "picHint": true, "note": "Cooking oil. Also gasoline.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "taeaengkin", "lo": "ແຕ່ງກິນ", "rom": "tɛɛng-kǐn", "en": "cook", "alt": ["prepare food"], "pos": "verb", "pic": "man-cook", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "tom", "lo": "ຕົ້ມ", "rom": "tôm", "en": "boil", "pos": "verb", "pic": "pot-of-food", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Preply"]},
+    {"id": "jueuen", "lo": "ຈືນ", "rom": "jʉ̌ʉn", "en": "fry", "alt": ["deep-fry"], "pos": "verb", "pic": "french-fries", "picHint": true, "status": "unverified", "src": ["Wiktionary"]},
+    {"id": "piing", "lo": "ປີ້ງ", "rom": "pîing", "en": "grill", "alt": ["roast", "barbecue"], "pos": "verb", "pic": "poultry-leg", "picHint": true, "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "tat", "lo": "ຕັດ", "rom": "tát", "en": "cut", "pos": "verb", "pic": "scissors", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "nuai", "lo": "ໜ່ວຍ", "rom": "nuai", "en": "(counter for round things)", "alt": ["piece"], "pos": "class", "pic": "white-circle", "picHint": true, "note": "Use it to count eggs, fruit, and also bowls and chairs.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]}
+  ],
+  "sentences": [
+    {"id": "s06-01", "lo": "ມີດ ຢູ່ ໃສ ?", "en": "Where is the knife?", "alt": ["Where's the knife?"]},
+    {"id": "s06-02", "lo": "ບ່ວງ ຢູ່ ເຮືອນຄົວ", "en": "The spoon is in the kitchen.", "alt": ["The spoons are in the kitchen", "Spoons are in the kitchen"]},
+    {"id": "s06-03", "lo": "ຂ້ອຍ ບໍ່ ມີ ສ້ອມ", "en": "I don't have a fork.", "alt": ["I do not have a fork", "I have no fork"]},
+    {"id": "s06-04", "lo": "ລ້າງ ຈານ ແລ້ວ ບໍ ?", "en": "Are the dishes washed?", "alt": ["Are the plates washed?", "Have you washed the dishes?", "Did you wash the dishes?", "Have you washed the plates?", "Did you wash the plates?"]},
+    {"id": "s06-05", "lo": "ລະວັງ ເດີ", "en": "Be careful!", "alt": ["Careful", "Watch out"]},
+    {"id": "s06-06", "lo": "ໝໍ້ ຮ້ອນ ຫຼາຍ", "en": "The pot is very hot.", "alt": ["The pot's very hot", "The pot is really hot"]},
+    {"id": "s06-07", "lo": "ລະວັງ ມີດ ເດີ", "en": "Watch out for the knife!", "alt": ["Careful with the knife", "Be careful with the knife", "Be careful of the knife"]},
+    {"id": "s06-08", "lo": "ເຕົາ ຮ້ອນ ບໍ ?", "en": "Is the stove hot?", "alt": ["Is the oven hot?"]},
+    {"id": "s06-09", "lo": "ໃສ່ ໝາກເຜັດ ບໍ ?", "en": "Do you want chili in it?", "alt": ["Put chili in?", "Add chili?", "Chili in it?", "Shall I add chili?"]},
+    {"id": "s06-10", "lo": "ບໍ່ ໃສ່ ນ້ຳຕານ", "en": "No sugar in it.", "alt": ["Don't add sugar", "Don't put sugar in", "No sugar", "Without sugar", "Not putting sugar in"]},
+    {"id": "s06-11", "lo": "ໃສ່ ເກືອ ແລະ ໝາກນາວ", "en": "Add salt and lime.", "alt": ["Put in salt and lime", "Put salt and lime in"], "orders": ["ໃສ່ ໝາກນາວ ແລະ ເກືອ"]},
+    {"id": "s06-12", "lo": "ນ້ຳປາ ເຄັມ ຫຼາຍ", "en": "Fish sauce is very salty.", "alt": ["The fish sauce is very salty"]},
+    {"id": "s06-13", "lo": "ຂ້ອຍ ຊື້ ໝາກເລັ່ນ ແລະ ຜັກທຽມ", "en": "I'm buying tomatoes and garlic.", "alt": ["I buy tomatoes and garlic", "I am buying tomatoes and garlic", "I bought tomatoes and garlic", "I'll buy tomatoes and garlic"], "orders": ["ຂ້ອຍ ຊື້ ຜັກທຽມ ແລະ ໝາກເລັ່ນ"]},
+    {"id": "s06-14", "lo": "ໃສ່ ນ້ຳມັນ ກ່ອນ", "en": "Put the oil in first.", "alt": ["Add oil first", "Put in oil first", "Add the oil first"]},
+    {"id": "s06-15", "lo": "ເຈົ້າ ມີ ຜັກບົ່ວ ບໍ ?", "en": "Do you have onions?", "alt": ["Do you have an onion?", "Do you have any onions?", "Do you have onion?"]},
+    {"id": "s06-16", "lo": "ຂ້ອຍ ມັກ ແຕ່ງກິນ", "en": "I like to cook.", "alt": ["I like cooking"]},
+    {"id": "s06-17", "lo": "ລ້າງ ຜັກ ກ່ອນ", "en": "Wash the vegetables first.", "alt": ["First wash the vegetables", "Wash vegetables first"]},
+    {"id": "s06-18", "lo": "ຕົ້ມ ໄຂ່ ສອງ ໜ່ວຍ", "en": "Boil two eggs.", "alt": ["Boil 2 eggs"]},
+    {"id": "s06-19", "lo": "ຂ້ອຍ ຢາກ ກິນ ປີ້ງ ປາ", "en": "I want to eat grilled fish.", "alt": ["I'd like to eat grilled fish"]}
+  ],
+  "talks": [
+    {"id": "t06-01", "lines": [
+      {"who": "A", "lo": "ຈານ ຢູ່ ໃສ ?", "en": "Where are the plates?"},
+      {"who": "B", "lo": "ຢູ່ ເຮືອນຄົວ", "en": "In the kitchen.", "ask": true, "wrong": [{"lo": "ແຊບ ຫຼາຍ", "en": "Very delicious!"}, {"lo": "ຂ້ອຍ ຫິວນ້ຳ", "en": "I'm thirsty."}]}
+    ]},
+    {"id": "t06-02", "lines": [
+      {"who": "A", "lo": "ລະວັງ ເດີ / ໝໍ້ ຮ້ອນ ຫຼາຍ", "en": "Careful! The pot is very hot."},
+      {"who": "B", "lo": "ໂດຍ / ຂອບໃຈ", "en": "Yes, thank you.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ບໍ່ ມີ ສ້ອມ", "en": "I don't have a fork."}, {"lo": "ໄດ້ / ສີ່ ສິບ ພັນ", "en": "Yes. Forty thousand."}]}
+    ]},
+    {"id": "t06-03", "lines": [
+      {"who": "A", "lo": "ໃສ່ ໝາກເຜັດ ບໍ ?", "en": "Do you want chili in it?"},
+      {"who": "B", "lo": "ບໍ່ ໃສ່ / ຂ້ອຍ ບໍ່ ມັກ ເຜັດ", "en": "No. I don't like it spicy.", "ask": true, "wrong": [{"lo": "ມີດ ຢູ່ ໃສ ?", "en": "Where is the knife?"}, {"lo": "ໝໍ້ ຮ້ອນ ຫຼາຍ", "en": "The pot is very hot."}]}
+    ]},
+    {"id": "t06-04", "lines": [
+      {"who": "A", "lo": "ໃສ່ ຫຍັງ ກ່ອນ ?", "en": "What goes in first?"},
+      {"who": "B", "lo": "ໃສ່ ນ້ຳມັນ ກ່ອນ", "en": "Put the oil in first.", "ask": true, "wrong": [{"lo": "ຜັກບົ່ວ ແພງ ຫຼາຍ", "en": "Onions are very expensive."}, {"lo": "ຂ້ອຍ ອີ່ມ ແລ້ວ", "en": "I'm full."}]}
+    ]},
+    {"id": "t06-05", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ມັກ ແຕ່ງກິນ ບໍ ?", "en": "Do you like to cook?"},
+      {"who": "B", "lo": "ມັກ / ຂ້ອຍ ມັກ ປີ້ງ ໄກ່", "en": "Yes. I like to grill chicken.", "ask": true, "wrong": [{"lo": "ຮ້ອນ ຫຼາຍ ລະວັງ ເດີ", "en": "Very hot, be careful!"}, {"lo": "ໃສ່ ເກືອ ແລະ ໝາກນາວ", "en": "Add salt and lime."}]}
+    ]}
+  ]
+}

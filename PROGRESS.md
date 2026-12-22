@@ -11,6 +11,7 @@
 - [x] 3. Family
 - [x] 4. Numbers and Money
 - [x] 5. Food and Drink
+- [x] 6. Kitchen
 
 ## Next
 - App screens, game, drive mode, offline support
