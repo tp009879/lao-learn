@@ -14,6 +14,7 @@
 - [x] 6. Kitchen
 - [x] 7. Taking Orders
 - [x] 8. Time and Days
+- [x] 9. Home and Daily Life
 
 ## Next
 - App screens, game, drive mode, offline support
