@@ -1,0 +1,90 @@
+{
+  "id": 5,
+  "title": "Food and Drink",
+  "icon": "steaming-bowl",
+  "color": "coral",
+  "blurb": "Rice, noodles, hungry, full, delicious, spicy",
+  "tips": [
+    {"title": "Have you eaten rice yet?", "body": "ກິນເຂົ້າແລ້ວບໍ is a friendly hello as well as a real question. ກິນເຂົ້າ, \"eat rice\", means \"to have a meal\"."},
+    {"title": "Want to do something", "body": "Put ຢາກ before the action: ຢາກກິນ, \"want to eat\". To want a thing, the same idea comes later with ເອົາ."},
+    {"title": "ແລ້ວ means it's done", "body": "Add ແລ້ວ after a verb for something finished: ກິນແລ້ວ, \"already ate\". ອີ່ມແລ້ວ, \"I'm full now\"."}
+  ],
+  "lessons": [
+    {"id": "5-1", "title": "Rice and water", "words": ["kin", "khao", "khaoniao", "nam", "dueuem"], "sentences": ["s05-01", "s05-02", "s05-03"], "talks": ["t05-01"]},
+    {"id": "5-2", "title": "Meat, fish, vegetables", "words": ["kai", "muu2", "paa2", "siinngua", "khai", "phak"], "sentences": ["s05-04", "s05-05", "s05-06", "s05-07"], "talks": ["t05-02"]},
+    {"id": "5-3", "title": "Hungry or full?", "words": ["hiukhao", "hiunam", "iim", "yaak"], "sentences": ["s05-08", "s05-09", "s05-10", "s05-11"], "talks": ["t05-03"]},
+    {"id": "5-4", "title": "How does it taste?", "words": ["saeaep", "phet", "waan", "som", "khem", "mak"], "sentences": ["s05-12", "s05-13", "s05-14", "s05-15"], "talks": ["t05-04"]},
+    {"id": "5-5", "title": "Favorite dishes", "words": ["foeoe", "tammaakhung", "laap", "kaafee", "maakmai"], "sentences": ["s05-16", "s05-17", "s05-18", "s05-19"], "talks": ["t05-05"]}
+  ],
+  "words": [
+    {"id": "kin", "lo": "ກິນ", "rom": "kǐn", "en": "eat", "pos": "verb", "pic": "fork-and-knife", "note": "In casual talk it can also mean \"drink\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "khao", "lo": "ເຂົ້າ", "rom": "khào", "en": "rice", "pos": "noun", "pic": "cooked-rice", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "khaoniao", "lo": "ເຂົ້າໜຽວ", "rom": "khào-nǐao", "en": "sticky rice", "pos": "noun", "pic": "rice-ball", "note": "The staple of Lao meals, eaten by hand.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "nam", "lo": "ນ້ຳ", "rom": "nâm", "en": "water", "pos": "noun", "pic": "droplet", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "dueuem", "lo": "ດື່ມ", "rom": "dʉʉm", "en": "drink", "pos": "verb", "pic": "cup-with-straw", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "kai", "lo": "ໄກ່", "rom": "kai", "en": "chicken", "pos": "noun", "pic": "chicken", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "muu2", "lo": "ໝູ", "rom": "mǔu", "en": "pork", "alt": ["pig"], "pos": "noun", "pic": "pig-face", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
+    {"id": "paa2", "lo": "ປາ", "rom": "pǎa", "en": "fish", "pos": "noun", "pic": "fish", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "siinngua", "lo": "ຊີ້ນງົວ", "rom": "sîin-ngúa", "en": "beef", "pos": "noun", "pic": "cut-of-meat", "status": "unverified", "src": ["NIU Spoken Lao"]},
+    {"id": "khai", "lo": "ໄຂ່", "rom": "khai", "en": "egg", "alt": ["eggs"], "pos": "noun", "pic": "egg", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "phak", "lo": "ຜັກ", "rom": "phák", "en": "vegetables", "alt": ["vegetable", "greens"], "pos": "noun", "pic": "leafy-green", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "hiukhao", "lo": "ຫິວເຂົ້າ", "rom": "hǐu-khào", "en": "hungry", "alt": ["be hungry"], "pos": "adj", "pic": "face-savoring-food", "picHint": true, "status": "unverified", "src": ["Culture Trip"]},
+    {"id": "hiunam", "lo": "ຫິວນ້ຳ", "rom": "hǐu-nâm", "en": "thirsty", "alt": ["be thirsty"], "pos": "adj", "pic": "hot-face", "picHint": true, "status": "unverified", "src": []},
+    {"id": "iim", "lo": "ອີ່ມ", "rom": "iim", "en": "full", "alt": ["full up", "satisfied"], "pos": "adj", "pic": "relieved-face", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "NIU Spoken Lao"]},
+    {"id": "yaak", "lo": "ຢາກ", "rom": "yàak", "en": "want to", "alt": ["want"], "pos": "verb", "pic": "star-struck", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
+    {"id": "saeaep", "lo": "ແຊບ", "rom": "sɛ̂ɛp", "en": "delicious", "alt": ["tasty", "yummy"], "pos": "adj", "pic": "drooling-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "phet", "lo": "ເຜັດ", "rom": "phét", "en": "spicy", "alt": ["hot"], "pos": "adj", "pic": "hot-pepper", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "waan", "lo": "ຫວານ", "rom": "wǎan", "en": "sweet", "pos": "adj", "pic": "candy", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
+    {"id": "som", "lo": "ສົ້ມ", "rom": "sòm", "en": "sour", "pos": "adj", "pic": "lemon", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "khem", "lo": "ເຄັມ", "rom": "khém", "en": "salty", "pos": "adj", "pic": "salt", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "mak", "lo": "ມັກ", "rom": "mak", "en": "like", "pos": "verb", "pic": "thumbs-up", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "foeoe", "lo": "ເຝີ", "rom": "fə̌ə", "en": "noodle soup", "alt": ["pho"], "pos": "noun", "pic": "steaming-bowl", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "tammaakhung", "lo": "ຕຳໝາກຫຸ່ງ", "rom": "tǎm-màak-hung", "en": "papaya salad", "pos": "noun", "pic": "green-salad", "note": "Pounded green papaya: sour, salty and spicy.", "status": "unverified", "src": ["Preply"]},
+    {"id": "laap", "lo": "ລາບ", "rom": "lâap", "en": "laap", "alt": ["larb", "minced meat salad"], "pos": "noun", "pic": "shallow-pan-of-food", "note": "Minced meat with herbs, a national favorite.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "kaafee", "lo": "ກາເຟ", "rom": "kǎa-fée", "en": "coffee", "pos": "noun", "pic": "hot-beverage", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "maakmai", "lo": "ໝາກໄມ້", "rom": "màak-mâi", "en": "fruit", "pos": "noun", "pic": "red-apple", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]}
+  ],
+  "sentences": [
+    {"id": "s05-01", "lo": "ກິນ ເຂົ້າ ແລ້ວ ບໍ ?", "en": "Have you eaten yet?", "alt": ["Have you eaten?", "Have you eaten already?", "Did you eat?", "Have you eaten rice yet?", "Did you eat already?"]},
+    {"id": "s05-02", "lo": "ຂ້ອຍ ກິນ ເຂົ້າໜຽວ", "en": "I eat sticky rice.", "alt": ["I'm eating sticky rice", "I am eating sticky rice"]},
+    {"id": "s05-03", "lo": "ຂ້ອຍ ດື່ມ ນ້ຳ", "en": "I drink water.", "alt": ["I'm drinking water", "I am drinking water"]},
+    {"id": "s05-04", "lo": "ຂ້ອຍ ບໍ່ ກິນ ໝູ", "en": "I don't eat pork.", "alt": ["I do not eat pork"]},
+    {"id": "s05-05", "lo": "ເຈົ້າ ກິນ ປາ ບໍ ?", "en": "Do you eat fish?", "alt": ["Will you eat fish?"]},
+    {"id": "s05-06", "lo": "ຂ້ອຍ ກິນ ໄຂ່ ແລະ ຜັກ", "en": "I eat eggs and vegetables.", "alt": ["I'm eating eggs and vegetables", "I eat egg and vegetables"], "orders": ["ຂ້ອຍ ກິນ ຜັກ ແລະ ໄຂ່"]},
+    {"id": "s05-07", "lo": "ຊີ້ນງົວ ແພງ ຫຼາຍ", "en": "Beef is very expensive.", "alt": ["The beef is very expensive"]},
+    {"id": "s05-08", "lo": "ເຈົ້າ ຫິວເຂົ້າ ບໍ ?", "en": "Are you hungry?"},
+    {"id": "s05-09", "lo": "ຂ້ອຍ ຫິວນ້ຳ ຫຼາຍ", "en": "I'm very thirsty.", "alt": ["I am very thirsty", "I'm really thirsty", "I'm so thirsty"]},
+    {"id": "s05-10", "lo": "ຂ້ອຍ ອີ່ມ ແລ້ວ", "en": "I'm full.", "alt": ["I am full", "I'm full now", "I am full now", "I'm already full"]},
+    {"id": "s05-11", "lo": "ຂ້ອຍ ຢາກ ກິນ ໄກ່", "en": "I want to eat chicken.", "alt": ["I'd like to eat chicken"]},
+    {"id": "s05-12", "lo": "ແຊບ ບໍ ?", "en": "Is it delicious?", "alt": ["Is it tasty?", "Does it taste good?", "Is it good?", "Tasty?"]},
+    {"id": "s05-13", "lo": "ແຊບ ຫຼາຍ", "en": "Very delicious!", "alt": ["It's very delicious", "It is very delicious", "It's delicious", "Very tasty", "It's very tasty", "So delicious"]},
+    {"id": "s05-14", "lo": "ຂ້ອຍ ບໍ່ ມັກ ເຜັດ", "en": "I don't like spicy food.", "alt": ["I don't like it spicy", "I do not like spicy food", "I don't like spicy"]},
+    {"id": "s05-15", "lo": "ເຈົ້າ ມັກ ຫວານ ບໍ ?", "en": "Do you like sweet things?", "alt": ["Do you like it sweet?", "Do you like sweet?", "Do you like sweets?"]},
+    {"id": "s05-16", "lo": "ຂ້ອຍ ມັກ ຕຳໝາກຫຸ່ງ", "en": "I like papaya salad."},
+    {"id": "s05-17", "lo": "ເຈົ້າ ຢາກ ດື່ມ ກາເຟ ບໍ ?", "en": "Do you want to drink coffee?", "alt": ["Would you like to drink coffee?", "Do you want coffee?", "Do you want some coffee?", "Would you like some coffee?"]},
+    {"id": "s05-18", "lo": "ລາບ ນີ້ ແຊບ ຫຼາຍ", "en": "This laap is very delicious.", "alt": ["This larb is very delicious", "This laap is delicious", "This laap is very tasty", "This larb is delicious"]},
+    {"id": "s05-19", "lo": "ຂ້ອຍ ຢາກ ກິນ ເຝີ", "en": "I want to eat noodle soup.", "alt": ["I want to eat pho", "I'd like to eat noodle soup", "I'd like to eat pho"]}
+  ],
+  "talks": [
+    {"id": "t05-01", "lines": [
+      {"who": "A", "lo": "ກິນ ເຂົ້າ ແລ້ວ ບໍ ?", "en": "Have you eaten yet?"},
+      {"who": "B", "lo": "ກິນ ແລ້ວ / ຂອບໃຈ", "en": "Yes, I've eaten. Thanks.", "ask": true, "wrong": [{"lo": "ແພງ ຫຼາຍ", "en": "Very expensive!"}, {"lo": "ຂ້ອຍ ຊື່ ສົມສັກ", "en": "My name is Somsak."}]}
+    ]},
+    {"id": "t05-02", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ກິນ ໝູ ບໍ ?", "en": "Do you eat pork?"},
+      {"who": "B", "lo": "ບໍ່ ກິນ / ຂ້ອຍ ກິນ ໄກ່", "en": "No. I eat chicken.", "ask": true, "wrong": [{"lo": "ກິນ ເຂົ້າ ແລ້ວ", "en": "I've already eaten."}, {"lo": "ສິບ ພັນ ກີບ", "en": "Ten thousand kip."}]}
+    ]},
+    {"id": "t05-03", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ຫິວເຂົ້າ ບໍ ?", "en": "Are you hungry?"},
+      {"who": "B", "lo": "ບໍ່ / ຂ້ອຍ ອີ່ມ ແລ້ວ", "en": "No, I'm full.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ດື່ມ ນ້ຳ", "en": "I drink water."}, {"lo": "ຂ້ອຍ ບໍ່ ມີ ເງິນ", "en": "I don't have money."}]}
+    ]},
+    {"id": "t05-04", "lines": [
+      {"who": "A", "lo": "ແຊບ ບໍ ?", "en": "Is it delicious?"},
+      {"who": "B", "lo": "ແຊບ ຫຼາຍ / ຂອບໃຈ", "en": "Very delicious, thank you.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ຫິວເຂົ້າ", "en": "I'm hungry."}, {"lo": "ຂ້ອຍ ບໍ່ ໄປ", "en": "I'm not going."}]}
+    ]},
+    {"id": "t05-05", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ຢາກ ກິນ ຫຍັງ ?", "en": "What do you want to eat?"},
+      {"who": "B", "lo": "ຂ້ອຍ ຢາກ ກິນ ຕຳໝາກຫຸ່ງ", "en": "I want to eat papaya salad.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ອີ່ມ ແລ້ວ ເຈົ້າ ເດ ?", "en": "I'm full now. And you?"}, {"lo": "ຂ້ອຍ ຢາກ ໄປ ໂຮງຮຽນ", "en": "I want to go to school."}]}
+    ]}
+  ]
+}
