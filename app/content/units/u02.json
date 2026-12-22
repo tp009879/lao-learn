@@ -1,0 +1,92 @@
+{
+  "id": 2,
+  "title": "About Me",
+  "icon": "identification-card",
+  "color": "coral",
+  "blurb": "Your name, where you're from, your work and school",
+  "tips": [
+    {"title": "Three ways to say \"is\"", "body": "ເປັນ is for what you are: ຂ້ອຍເປັນຄູ, \"I am a teacher\". ແມ່ນ points something out: \"this is…\". ຢູ່ is for where something is."},
+    {"title": "No \"am / is\" before a describing word", "body": "ຂ້ອຍສະບາຍດີ is literally \"I well\". You don't need a word for \"am\"."},
+    {"title": "Question words stay put", "body": "In Lao the question word sits where the answer would go. ເຈົ້າໄປໃສ is \"You go where?\""}
+  ],
+  "lessons": [
+    {"id": "2-1", "title": "My name is…", "words": ["sueue", "nyang", "dee"], "sentences": ["s02-01", "s02-02", "s02-03"], "talks": ["t02-01"]},
+    {"id": "2-2", "title": "Where are you from?", "words": ["maa", "jaak", "sai", "patheet", "aameelikaa", "laao"], "sentences": ["s02-04", "s02-05", "s02-06", "s02-07"], "talks": ["t02-02"]},
+    {"id": "2-3", "title": "People and places", "words": ["yuu", "khon", "pen", "wiangjan", "angkit"], "sentences": ["s02-08", "s02-09", "s02-10", "s02-11", "s02-12"], "talks": ["t02-03"]},
+    {"id": "2-4", "title": "Age and work", "words": ["aanyu", "jak", "pii", "het", "wiak"], "sentences": ["s02-13", "s02-14", "s02-15", "s02-16"], "talks": ["t02-04"]},
+    {"id": "2-5", "title": "School and language", "words": ["hian", "khuu", "nakhian", "hoonghian", "phaasaa", "wao", "khaojai"], "sentences": ["s02-17", "s02-18", "s02-19", "s02-20", "s02-21"], "talks": ["t02-05"]}
+  ],
+  "words": [
+    {"id": "sueue", "lo": "ຊື່", "rom": "sʉʉ", "en": "name", "alt": ["be named", "be called"], "pos": "noun", "pic": "name-badge", "note": "Also works as a verb: \"to be named\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "nyang", "lo": "ຫຍັງ", "rom": "nyǎng", "en": "what", "pos": "q", "pic": "red-question-mark", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
+    {"id": "dee", "lo": "ເດ", "rom": "děe", "en": "and …? / what about …?", "alt": ["what about", "and you"], "pos": "part", "pic": "speech-balloon", "picHint": true, "note": "Bounces the question back: ເຈົ້າເດ? is \"And you?\"", "status": "unverified", "src": ["NIU Spoken Lao"]},
+    {"id": "maa", "lo": "ມາ", "rom": "máa", "en": "come", "pos": "verb", "pic": "backhand-index-pointing-down", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "jaak", "lo": "ຈາກ", "rom": "jàak", "en": "from", "pos": "prep", "pic": "outbox-tray", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "sai", "lo": "ໃສ", "rom": "sǎi", "en": "where", "pos": "q", "pic": "compass", "picHint": true, "status": "unverified", "src": ["Wiktionary"]},
+    {"id": "patheet", "lo": "ປະເທດ", "rom": "pa-thêet", "en": "country", "alt": ["nation"], "pos": "noun", "pic": "globe-showing-asia-australia", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "aameelikaa", "lo": "ອາເມລິກາ", "rom": "ǎa-mée-li-kǎa", "en": "America", "alt": ["the US", "the USA", "the United States"], "pos": "noun", "pic": "statue-of-liberty", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "laao", "lo": "ລາວ", "rom": "láao", "en": "Laos", "alt": ["Lao", "he", "she"], "pos": "noun", "pic": "flag-laos", "note": "ລາວ is also the everyday word for \"he\" or \"she\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "yuu", "lo": "ຢູ່", "rom": "yuu", "en": "be at", "alt": ["live", "live in", "in", "at", "stay"], "pos": "verb", "pic": "round-pushpin", "picHint": true, "note": "Use it for where someone or something is.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "khon", "lo": "ຄົນ", "rom": "khón", "en": "person", "alt": ["people"], "pos": "noun", "pic": "bust-in-silhouette", "picHint": true, "note": "ຄົນລາວ is \"a Lao person\".", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "pen", "lo": "ເປັນ", "rom": "pěn", "en": "be (what you are)", "alt": ["am", "is", "are", "be"], "pos": "verb", "pic": "mirror", "picHint": true, "note": "For jobs, nationality and roles.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "wiangjan", "lo": "ວຽງຈັນ", "rom": "wíang-jǎn", "en": "Vientiane", "pos": "noun", "pic": "shinto-shrine", "picHint": true, "note": "The capital of Laos.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "angkit", "lo": "ອັງກິດ", "rom": "ǎng-kít", "en": "English", "alt": ["England", "British"], "pos": "adj", "pic": "guard", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "aanyu", "lo": "ອາຍຸ", "rom": "ǎa-nyu", "en": "age", "alt": ["be aged"], "pos": "noun", "pic": "birthday-cake", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "NIU Spoken Lao"]},
+    {"id": "jak", "lo": "ຈັກ", "rom": "ják", "en": "how many", "pos": "q", "pic": "input-numbers", "picHint": true, "note": "Goes before the thing you're counting.", "status": "unverified", "src": ["Wiktionary"]},
+    {"id": "pii", "lo": "ປີ", "rom": "pǐi", "en": "year", "alt": ["years"], "pos": "noun", "pic": "calendar", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "het", "lo": "ເຮັດ", "rom": "het", "en": "do", "alt": ["make"], "pos": "verb", "pic": "hammer-and-wrench", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "wiak", "lo": "ວຽກ", "rom": "wîak", "en": "work", "alt": ["job"], "pos": "noun", "pic": "briefcase", "note": "ເຮັດວຽກ, \"do work\", is how you say \"to work\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "hian", "lo": "ຮຽນ", "rom": "hían", "en": "study", "alt": ["learn"], "pos": "verb", "pic": "open-book", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "khuu", "lo": "ຄູ", "rom": "khúu", "en": "teacher", "pos": "noun", "pic": "teacher", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "nakhian", "lo": "ນັກຮຽນ", "rom": "nak-hían", "en": "student", "alt": ["pupil"], "pos": "noun", "pic": "student", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "hoonghian", "lo": "ໂຮງຮຽນ", "rom": "hóong-hían", "en": "school", "pos": "noun", "pic": "school", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "phaasaa", "lo": "ພາສາ", "rom": "pháa-sǎa", "en": "language", "pos": "noun", "pic": "speaking-head", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "wao", "lo": "ເວົ້າ", "rom": "wâo", "en": "speak", "alt": ["say", "talk"], "pos": "verb", "pic": "speech-balloon", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "khaojai", "lo": "ເຂົ້າໃຈ", "rom": "khào-jǎi", "en": "understand", "pos": "verb", "pic": "light-bulb", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]}
+  ],
+  "sentences": [
+    {"id": "s02-01", "lo": "ເຈົ້າ ຊື່ ຫຍັງ ?", "en": "What's your name?", "alt": ["What is your name?", "What are you called?"]},
+    {"id": "s02-02", "lo": "ຂ້ອຍ ຊື່ ແອນນາ", "en": "My name is Anna.", "alt": ["I'm Anna", "I am Anna", "I am called Anna", "I'm called Anna", "My name's Anna"]},
+    {"id": "s02-03", "lo": "ຂ້ອຍ ຊື່ ສົມສັກ / ເຈົ້າ ເດ ?", "en": "My name is Somsak. And you?", "alt": ["I'm Somsak and you", "I am Somsak and you", "My name is Somsak what about you"]},
+    {"id": "s02-04", "lo": "ເຈົ້າ ມາ ຈາກ ໃສ ?", "en": "Where are you from?", "alt": ["Where do you come from?", "Where did you come from?"]},
+    {"id": "s02-05", "lo": "ຂ້ອຍ ມາ ຈາກ ອາເມລິກາ", "en": "I'm from America.", "alt": ["I am from America", "I come from America", "I came from America"]},
+    {"id": "s02-06", "lo": "ຂ້ອຍ ມາ ຈາກ ປະເທດ ລາວ", "en": "I'm from Laos.", "alt": ["I am from Laos", "I come from Laos", "I came from Laos"]},
+    {"id": "s02-07", "lo": "ເຈົ້າ ໄປ ໃສ ?", "en": "Where are you going?", "alt": ["Where do you go?", "Where did you go?", "Where are you off to?"]},
+    {"id": "s02-08", "lo": "ເຈົ້າ ຢູ່ ໃສ ?", "en": "Where do you live?", "alt": ["Where are you?", "Where do you stay?", "Where are you staying?"]},
+    {"id": "s02-09", "lo": "ຂ້ອຍ ຢູ່ ວຽງຈັນ", "en": "I live in Vientiane.", "alt": ["I'm in Vientiane", "I am in Vientiane", "I stay in Vientiane"]},
+    {"id": "s02-10", "lo": "ຂ້ອຍ ເປັນ ຄົນ ອາເມລິກາ", "en": "I'm American.", "alt": ["I am American", "I am an American", "I'm an American", "I'm an American person", "I am an American person"]},
+    {"id": "s02-11", "lo": "ເຈົ້າ ເປັນ ຄົນ ລາວ ບໍ ?", "en": "Are you Lao?", "alt": ["Are you Laotian?", "Are you a Lao person?", "Are you from Laos?"]},
+    {"id": "s02-12", "lo": "ຂ້ອຍ ບໍ່ ແມ່ນ ຄົນ ລາວ", "en": "I'm not Lao.", "alt": ["I am not Lao", "I'm not Laotian", "I'm not a Lao person", "I am not a Lao person"]},
+    {"id": "s02-13", "lo": "ເຈົ້າ ອາຍຸ ຈັກ ປີ ?", "en": "How old are you?", "alt": ["What is your age?", "What's your age?"]},
+    {"id": "s02-14", "lo": "ເຈົ້າ ເຮັດ ວຽກ ຫຍັງ ?", "en": "What work do you do?", "alt": ["What do you do?", "What is your job?", "What's your job?", "What job do you do?"]},
+    {"id": "s02-15", "lo": "ຂ້ອຍ ເຮັດ ວຽກ ຢູ່ ວຽງຈັນ", "en": "I work in Vientiane.", "alt": ["I'm working in Vientiane", "I am working in Vientiane"]},
+    {"id": "s02-16", "lo": "ເຈົ້າ ເຮັດ ຫຍັງ ?", "en": "What are you doing?", "alt": ["What do you do?", "What did you do?"]},
+    {"id": "s02-17", "lo": "ຂ້ອຍ ຮຽນ ພາສາ ລາວ", "en": "I'm learning Lao.", "alt": ["I study Lao", "I am learning Lao", "I learn Lao", "I'm studying Lao", "I am studying Lao", "I study the Lao language", "I'm studying the Lao language"]},
+    {"id": "s02-18", "lo": "ເຈົ້າ ເວົ້າ ພາສາ ອັງກິດ ບໍ ?", "en": "Do you speak English?", "alt": ["Can you speak English?"]},
+    {"id": "s02-19", "lo": "ຂ້ອຍ ບໍ່ ເຂົ້າໃຈ", "en": "I don't understand.", "alt": ["I do not understand", "I didn't understand"]},
+    {"id": "s02-20", "lo": "ຂ້ອຍ ເປັນ ຄູ", "en": "I'm a teacher.", "alt": ["I am a teacher"]},
+    {"id": "s02-21", "lo": "ໂຮງຮຽນ ຢູ່ ໃສ ?", "en": "Where is the school?", "alt": ["Where's the school?", "Where is school?"]}
+  ],
+  "talks": [
+    {"id": "t02-01", "lines": [
+      {"who": "A", "lo": "ສະບາຍດີ / ເຈົ້າ ຊື່ ຫຍັງ ?", "en": "Hello. What's your name?"},
+      {"who": "B", "lo": "ຂ້ອຍ ຊື່ ແອນນາ / ເຈົ້າ ເດ ?", "en": "My name is Anna. And you?", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ບໍ່ ໄປ", "en": "I'm not going."}, {"lo": "ດີ ຫຼາຍ", "en": "Very good!"}]}
+    ]},
+    {"id": "t02-02", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ມາ ຈາກ ໃສ ?", "en": "Where are you from?"},
+      {"who": "B", "lo": "ຂ້ອຍ ມາ ຈາກ ອາເມລິກາ", "en": "I'm from America.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ຊື່ ແອນນາ", "en": "My name is Anna."}, {"lo": "ຂ້ອຍ ໄປ ກ່ອນ ເດີ", "en": "I'm heading off now!"}]}
+    ]},
+    {"id": "t02-03", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ເປັນ ຄົນ ລາວ ບໍ ?", "en": "Are you Lao?"},
+      {"who": "B", "lo": "ບໍ່ ແມ່ນ / ຂ້ອຍ ເປັນ ຄົນ ອາເມລິກາ", "en": "No, I'm American.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ຢູ່ ວຽງຈັນ", "en": "I live in Vientiane."}, {"lo": "ຂ້ອຍ ໄປ ກ່ອນ ເດີ", "en": "I'm heading off now!"}]}
+    ]},
+    {"id": "t02-04", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ເຮັດ ວຽກ ຢູ່ ໃສ ?", "en": "Where do you work?"},
+      {"who": "B", "lo": "ຂ້ອຍ ເຮັດ ວຽກ ຢູ່ ວຽງຈັນ", "en": "I work in Vientiane.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ຊື່ ສົມສັກ", "en": "My name is Somsak."}, {"lo": "ຍິນດີ ຄືກັນ", "en": "Glad to meet you too."}]}
+    ]},
+    {"id": "t02-05", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ເປັນ ນັກຮຽນ ບໍ ?", "en": "Are you a student?"},
+      {"who": "B", "lo": "ບໍ່ ແມ່ນ / ຂ້ອຍ ເປັນ ຄູ", "en": "No, I'm a teacher.", "ask": true, "wrong": [{"lo": "ໂຮງຮຽນ ຢູ່ ໃສ ?", "en": "Where is the school?"}, {"lo": "ຂ້ອຍ ມາ ຈາກ ອາເມລິກາ", "en": "I'm from America."}]}
+    ]}
+  ]
+}
