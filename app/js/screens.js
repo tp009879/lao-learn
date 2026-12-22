@@ -1,4 +1,5 @@
 // Review, Alphabet, Tones, Words, Profile and Settings.
+import { offlinePanel } from './phone.js';
 import { h, icon, pic, sheet, toast, ask } from './dom.js';
 import { app, save, resetState, backupText, restore, giveFile } from './store.js';
 import { art } from './player.js';
@@ -243,6 +244,7 @@ export function settingsScreen() {
       choice('voice', 'Voice', [['mix', 'Both'], ['f', 'Woman'], ['m', 'Man']]),
       toggle('autoplay', 'Play words automatically'),
       toggle('sfx', 'Sound effects')),
+    offlinePanel(),
     h('section.panel', h('h2', 'Look'),
       choice('theme', 'Colors', [['auto', 'Like iPhone'], ['light', 'Light'], ['dark', 'Dark']]),
       choice('font', 'Lao letters', [['looped', 'With loops'], ['modern', 'Modern']]),
@@ -288,16 +290,7 @@ function soundStatus() {
     box.append(h('p', h('b', 'No sound clips yet.'), ' Listening and speaking exercises stay off until you run the audio script on your PC (see MORNING.md). They turn on by themselves after that.'));
     return box;
   }
-  const n = Object.keys(a.map.lo).length;
-  const line = h('p', { role: 'status' }, 'Checking what is saved on this phone.');
-  const bar = h('div.bar-fill'); const m = h('div.meter', bar);
-  const show = (ok, total) => { bar.style.width = `${total ? (ok / total) * 100 : 0}%`; line.textContent = ok >= total ? `All ${n.toLocaleString('en')} Lao recordings are saved for offline use.` : `${ok.toLocaleString('en')} of ${total.toLocaleString('en')} clips saved for offline use.`; };
-  box.append(line, m);
-  const total = a.files().length;
-  a.stored().then((ok) => {
-    show(ok, total);
-    if (ok < total) box.append(h('button.btn.soft', { onclick: (e) => { e.currentTarget.disabled = true; a.storeAll(show); } }, 'Download the rest now'));
-  });
+  box.append(h('p', `${Object.keys(a.map.lo).length.toLocaleString('en')} Lao words and sentences have recordings. They are saved with the rest of the app.`));
   return box;
 }
 

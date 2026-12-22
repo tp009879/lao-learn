@@ -1,0 +1,9 @@
+# Read by Cloudflare Pages. This file itself is not published.
+/*
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), geolocation=(), payment=(), usb=()
+/sw.js
+  Cache-Control: no-cache
+/precache.json
+  Cache-Control: no-cache

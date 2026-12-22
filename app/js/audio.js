@@ -4,7 +4,6 @@ import { app } from './store.js';
 import { silence } from './mp3.js';
 
 const BASE = './audio/';
-const CACHE = 'lao-audio';
 export const SLOW = 0.65;
 
 export class AudioBox {
@@ -91,40 +90,6 @@ export class AudioBox {
     });
   }
   stop() { this.turn++; this.playing = false; this.el.pause(); }
-
-  // ---------- keeping clips for offline use ----------
-  files() {
-    return [...new Set([...Object.values(this.map.lo).flat(), ...Object.values(this.map.en)])];
-  }
-  async stored() {
-    if (!('caches' in window)) return 0;
-    const c = await caches.open(CACHE);
-    const have = new Set((await c.keys()).map((r) => r.url));
-    return this.files().filter((f) => have.has(new URL(BASE + f, document.baseURI).href)).length;
-  }
-  /** Download every clip in the background, a few at a time. */
-  async storeAll(onstep = () => {}) {
-    if (!('caches' in window) || this.storing) return;
-    this.storing = true;
-    try {
-      const c = await caches.open(CACHE);
-      const files = this.files();
-      const want = new Map(files.map((f) => [new URL(BASE + f, document.baseURI).href, f]));
-      const have = new Set((await c.keys()).map((r) => r.url));
-      for (const url of have) if (!want.has(url)) await c.delete(url); // clips that were replaced
-      const todo = [...want.keys()].filter((u) => !have.has(u));
-      let ok = files.length - todo.length;
-      onstep(ok, files.length);
-      const worker = async () => {
-        while (todo.length) {
-          const url = todo.shift();
-          try { const r = await fetch(url); if (r.ok) { await c.put(url, r); ok++; } } catch { todo.length = 0; }
-          onstep(ok, files.length);
-        }
-      };
-      await Promise.all([worker(), worker(), worker(), worker()]);
-    } finally { this.storing = false; }
-  }
 }
 
 export function audioMode(type) {

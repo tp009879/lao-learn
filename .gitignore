@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 node_modules/
+# made by tools/build.py
+dist/
 __pycache__/
 *.pyc
 tests/out/

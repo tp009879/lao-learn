@@ -3,6 +3,8 @@ import { h, $, icon, sheet, closeSheet, toast } from './dom.js';
 import { app, loadState, save } from './store.js';
 import { loadCourse } from './course.js';
 import { AudioBox } from './audio.js';
+import { Offline } from './offline.js';
+import { noticeBar, noticeInline, canInstall, installGuide, installSheet } from './phone.js';
 import { learnScreen } from './learn.js';
 import { reviewScreen, alphabetScreen, tonesScreen, wordsScreen, profileScreen, settingsScreen } from './screens.js';
 import { driveScreen } from './drive.js';
@@ -16,8 +18,6 @@ const TABS = [['learn', 'Learn', () => icon('river')], ['review', 'Review', () =
 const PARENT = { tones: 'alphabet', settings: 'profile', drive: 'review' };
 
 const query = new URLSearchParams(location.search);
-const standalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 let root; let tabs; let where = null;
 const scrolls = {};
@@ -31,6 +31,7 @@ function render(keep = false) {
   if (where && !keep) scrolls[where] = scrollY;
   const y = keep ? scrollY : 0;
   root.replaceChildren(SCREENS[r.name](r.part));
+  document.body.dataset.screen = r.name;
   const tab = PARENT[r.name] || r.name;
   for (const b of tabs.children) { const on = b.dataset.tab === tab; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   const due = G.dueWords(app.state, app.now()).filter((w) => app.course.words.has(w)).length;
@@ -78,7 +79,7 @@ app.reloadCourse = async () => {
 
 function welcome() {
   const s = app.state.settings;
-  const install = isIOS && !standalone();
+  const install = canInstall();
   const box = h('div.welcome');
   const goalStep = () => {
     const opts = h('div.goals', { role: 'radiogroup', 'aria-label': 'Daily goal' }, G.GOALS.map((g) => h('button.goal', { role: 'radio', 'aria-checked': String(g.xp === s.goal), class: g.xp === s.goal ? 'on' : '', onclick: (e) => {
@@ -91,8 +92,8 @@ function welcome() {
   };
   box.append(art('cheer', 'huge'), h('h1', { html: '<span lang="lo" class="lo">ສະບາຍດີ!</span>' }), h('p.rom.always', 'sa-bǎai-dǐi'),
     h('p', "That's hello in Lao. I'm Xang, and I'll help you speak everyday Lao, a few minutes at a time."),
-    install && h('div.install', h('b', 'Put me on your Home Screen first'), h('ol', h('li', 'In Safari, tap Share ', icon('share'), '. If you can\'t see it, tap the three dots first.'), h('li', 'Choose "Add to Home Screen".'), h('li', 'Open Lao Learn from the new icon.')),
-      h('p.hint', 'Progress made here in Safari does not move over by itself.')),
+    install && h('h2', 'Put me on your Home Screen first'), install && installGuide(), install && h('p.hint', 'Progress made here in Safari does not move over by itself.'),
+    noticeInline(),
     h('div.welcome-foot', h('button.btn', { class: install ? 'quiet' : '', onclick: goalStep }, install ? 'Carry on in Safari' : "Let's go")));
   document.body.append(box);
 }
@@ -102,6 +103,7 @@ async function boot() {
   app.applySettings();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', app.applySettings);
   app.audio = new AudioBox();
+  app.offline = new Offline();
   await Promise.all([app.reloadCourse(), app.audio.load()]);
   root = $('#screen');
   tabs = $('#tabs');
@@ -114,6 +116,8 @@ async function boot() {
   document.body.classList.add('up');
   if (!app.state.onboarded) welcome();
   else if (change) streakNews(change);
+  else if (app.offline.justUpdated()) toast('Updated. Your progress is safe.');
+  else if (canInstall()) installSheet();
 
   // coming back to the app after a while: new day, new hearts
   document.addEventListener('visibilitychange', () => {
@@ -123,12 +127,9 @@ async function boot() {
   });
   setInterval(() => { if (!app.session && route().name === 'learn' && app.state.hearts.n < G.MAX_HEARTS) { const n = app.state.hearts.n; G.settleHearts(app.state, app.now()); if (n !== app.state.hearts.n) { save(); render(true); } } }, 20000);
 
-  if ('serviceWorker' in navigator && !query.has('nosw')) {
-    navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
-      navigator.storage?.persist?.().catch(() => {});
-      if (app.audio.any) setTimeout(() => app.audio.storeAll(), 4000);
-    }).catch(() => {});
-  }
+  if (query.has('nosw')) app.offline.phase = 'off';
+  noticeBar();
+  app.offline.start();
 }
 function streakNews(c) {
   if (c.type === 'frozen') sheet(h('div.ask', art('happy', 'mid'), icon('snow', 'blue big'), h('h2', 'Your streak is safe'), h('p', `A streak freeze covered ${c.days === 1 ? 'the day' : `the ${c.days} days`} you missed. You are still on ${app.state.streak.count}.`)), { label: 'Streak freeze used' });
@@ -142,7 +143,6 @@ if (query.has('test')) {
 }
 boot().catch((e) => {
   console.error(e);
-  const s = $('#splash') || document.body;
-  s.replaceChildren(h('div.boot-fail', h('h1', "Lao Learn couldn't start"), h('p', 'Close it and open it again. If that does not help, connect to the internet once.'), h('button.btn', { onclick: () => location.reload() }, 'Try again')));
+  window.laoFail?.();
 });
 

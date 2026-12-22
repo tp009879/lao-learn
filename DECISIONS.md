@@ -4,8 +4,7 @@ Choices made while building Lao Learn overnight, and why. Newest sections are at
 
 ## Missing files (please read)
 
-- **No repository was attached to the session.** The working folder was empty and GitHub was not connected, so there was no icons folder, no `icon.svg` and no Freelang word list. I looked for them in the connected Google Drive as well and found nothing.
-- **Nothing could be pushed.** Every step is committed to a local git repository instead, delivered as a zip and a git bundle.
+- **There were no files to start from.** No repository was attached at first, and the GitHub repo that was added later held only a README. So there was no icons folder, no `icon.svg` and no Freelang word list. I looked in the connected Google Drive as well and found nothing.
 - **Icons are stand-ins.** I drew an elephant icon in blue, gold, coral and cream so the app is complete. Put your own five files in an `icons` folder at the top of the project and run `python tools/build.py`: they replace the stand-ins everywhere.
 - **Xang is my drawing**, based on your description (elephant, blue, gold, coral, cream), not a copy of your `icon.svg`. The four moods are in `app/js/xang.js`.
 
@@ -15,7 +14,7 @@ Choices made while building Lao Learn overnight, and why. Newest sections are at
 - Freelang labels the Lao list "Free of rights", but its general notice is stricter. It says word lists are not in the public domain, may not be converted to another format and distributed (article 11), and may not be passed to the public in a changed form without Freelang's consent (article 4). Using the list privately is fine.
 - **Decision: nothing from the list is in the app.** I only looked words up on Freelang's site to compare.
 - **It can't serve as a second source either.** I compared 31 words that both have, and Freelang's English was the same as the Lao government (MOPT) dictionary every time. It looks like the same list, so a match there proves nothing new.
-- To be safe: `.gitignore` leaves out any file with "freelang" in its name, and only the `app/` folder gets published. If you add the list to your repo folder, it stays on your computer.
+- To be safe: `.gitignore` leaves out any file with "freelang" in its name, and only the finished app gets published. If you add the list to your repo folder, it stays on your computer.
 
 ## Where the Lao comes from
 
@@ -71,12 +70,25 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 
 ## Technology
 
-- Plain HTML, CSS and JavaScript with no build step and no outside code. There is nothing to install and nothing that goes out of date.
-- Everything in `app/` is the website. Nothing else needs to be uploaded.
+- Plain HTML, CSS and JavaScript with no outside code. There is nothing to install and nothing that goes out of date.
+- One small build step in plain Python copies `app/` to `dist/`, lists every file with its fingerprint, and checks for keys, stray files and missing clips. Only `dist/` goes online.
+- The page has a rule (Content-Security-Policy) that makes the browser refuse anything from another website.
 - Fonts: Noto Sans Lao Looped for Lao (letters with loops are easier for beginners; Settings has a modern style too), Baloo 2 for headings, Andika for text and pronunciation. All under the Open Font License.
 - Pictures: Microsoft Fluent Emoji (MIT license), plus a Lao flag and a stove I drew. They look the same on every phone.
 - Progress is kept in the browser on the phone. Safari and the Home Screen app keep separate copies, so start from the icon. Backups can move progress between them.
 - Drive mode joins its clips into one long track, because an iPhone stops timers when the screen locks.
+
+## Offline and updates
+
+- **Every file is checked before it is kept.** The app compares each file with its fingerprint and saves it straight away. A cut-off download therefore carries on where it stopped, and an update fetches only what changed.
+- **"Ready to use offline" means every file.** It shows only after all files have been read back from the phone's storage.
+- **Only the Update button changes the version.** A new version is saved next to the old one. The old one keeps working, also after closing the app, until you tap Update. The button is hidden during lessons.
+- **The app is saved before the clips**, so lessons open offline even when only part of the sound has arrived.
+- **Progress is stored apart from the app's files.** Updating and "Download again" never touch it.
+- **If a new version can't start**, the app offers a fresh copy and keeps your progress.
+- **Sound:** iPhone asks for clips in pieces and Cloudflare Pages sends whole files, so the app cuts the pieces itself.
+- **Storage:** the app asks the phone not to clear its files. iPhone decides by itself. Settings shows the answer under "Protected from cleanup".
+- **Cloudflare Pages** instead of Netlify, as you asked. Cloudflare now suggests its Workers product for new sites, but Pages still works and needs no setup file.
 
 ## Audio
 

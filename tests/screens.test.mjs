@@ -1,6 +1,6 @@
-// Tests everything around the lessons in the real app: offline use, backups, corrections, skip tests,
+// Tests everything around the lessons in the real app: the Home Screen, backups, corrections, skip tests,
 // hearts, streaks, letter and tone practice, drive mode, settings and small screens.
-//   ONLY=offline,hearts   only some of the tests
+//   ONLY=phone,hearts   only some of the tests
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -20,13 +20,14 @@ const DAY = 86400000;
 const T0 = new Date(2026, 0, 12, 10).getTime(); // a Monday morning
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-async function open(t, { site = quiet, state = { onboarded: true }, query = '', sw = false, size = { width: 390, height: 844 }, ctx } = {}) {
+async function open(t, { site = quiet, state = { onboarded: true }, query = '', home = true, sw = false, size = { width: 390, height: 844 }, ctx } = {}) {
   const own = !ctx;
   ctx ||= await browser.newContext({ ...devices['iPhone 14'], defaultBrowserType: undefined, deviceScaleFactor: 1, viewport: size, reducedMotion: 'reduce', permissions: ['microphone'], acceptDownloads: true });
   const page = await ctx.newPage();
   page.setDefaultTimeout(5000);
   page.on('pageerror', (e) => t.ok(false, `error in the page: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error' && !page.expectErrors) t.ok(false, `console: ${m.text()}`); });
+  if (own && home) await page.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true, configurable: true }); });
   if (own) await page.addInitScript((s) => { if (!localStorage.getItem('lao-learn')) localStorage.setItem('lao-learn', JSON.stringify(s)); }, state);
   await page.goto(`${site.url}?test${sw ? '' : '&nosw'}${query}`);
   await page.waitForSelector('body.up', { timeout: 8000 });
@@ -37,26 +38,45 @@ const press = (page, name, sel = 'button') => page.locator(sel, { hasText: name 
 const clean = (t, log, what) => { for (const p of log.problems) t.ok(false, `${what}: ${p}`); };
 
 const tests = {
-  async offline(t) {
-    const site = await serve({ sound: { lo: ['ສະບາຍດີ', 'ຂອບໃຈ'], en: ['hello'] } });
-    const { page, ctx, play } = await open(t, { site, sw: true });
-    await page.evaluate(() => navigator.serviceWorker.ready.then(() => new Promise((r) => { if (navigator.serviceWorker.controller) r(); else navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }); })));
-    const stored = await page.evaluate(async () => { await window.__lao.app.audio.storeAll(); return [await window.__lao.app.audio.stored(), window.__lao.app.audio.files().length]; });
-    t.ok(stored[0] === 5 && stored[1] === 5, `all clips are saved on the phone (${stored})`);
-    page.expectErrors = true;
-    await page.close();
-    site.close(); // the server is really gone
-    await ctx.setOffline(true);
-    const p2 = await open(t, { site, sw: true, ctx }).catch((e) => { t.ok(false, `the app does not open offline: ${e.message.split('\n')[0]}`); });
-    if (!p2) return;
-    t.ok(await p2.page.evaluate(() => !navigator.onLine), 'the phone is offline');
-    for (const s of ['review', 'alphabet', 'alphabet/reading', 'tones', 'words', 'profile', 'settings', 'drive', 'learn']) { await go(p2.page, s); t.ok(await p2.page.locator('#screen .screen').count() === 1, `${s} opens offline`); }
-    t.ok(await p2.page.evaluate(async () => { const { audio } = window.__lao.app; return audio.has('ສະບາຍດີ') && await audio.play('ສະບາຍດີ'); }), 'a clip plays offline');
-    const pics = await p2.page.evaluate(async () => (await fetch('./img/pics.svg')).ok && (await fetch('./icons/icon-192.png')).ok && document.fonts.check('20px "Lao Looped"', 'ກ'));
-    t.ok(pics, 'pictures and the Lao font are there offline');
-    const log = await p2.play({ id: '1-1', missEvery: 4 });
-    clean(t, log, 'offline lesson');
-    t.ok(log.done, 'a lesson can be finished offline');
+  /** What iPhone reads when the app is added to the Home Screen, and how the app fits around the notch. */
+  async phone(t) {
+    const { page, ctx } = await open(t, { site: loud });
+    const head = await page.evaluate(async () => {
+      const icon = async (href) => { const b = await createImageBitmap(await (await fetch(href)).blob()); const c = new OffscreenCanvas(b.width, b.height).getContext('2d'); c.drawImage(b, 0, 0); const d = c.getImageData(0, 0, b.width, b.height).data; let clear = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 255) clear++; return { w: b.width, h: b.height, clear }; };
+      const meta = (n) => document.querySelector(`meta[name="${n}"]`)?.content; const m = await (await fetch(document.querySelector('link[rel=manifest]').href)).json();
+      return { m, title: document.title, appTitle: meta('apple-mobile-web-app-title'), capable: meta('apple-mobile-web-app-capable'), view: meta('viewport'), touch: await icon(document.querySelector('link[rel=apple-touch-icon]').href), icons: await Promise.all(m.icons.map(async (i) => ({ ...i, ...(await icon(i.src)) }))) };
+    });
+    t.ok(head.m.name === 'Lao Learn' && head.m.short_name === 'Lao Learn' && head.appTitle === 'Lao Learn' && head.title.endsWith('Lao Learn'), 'the name is "Lao Learn" everywhere');
+    t.ok(head.m.display === 'standalone' && head.capable === 'yes' && head.view.includes('viewport-fit=cover'), 'it opens full screen, without Safari bars, right to the edges');
+    t.ok(head.m.start_url === './' && head.m.scope === './' && !!head.m.id, 'it starts at its own address');
+    t.ok(head.touch.w === 180 && head.touch.h === 180 && !head.touch.clear, `the Home Screen icon is 180 x 180 with no see-through parts (${JSON.stringify(head.touch)})`);
+    t.ok(head.icons.length >= 2 && head.icons.every((i) => i.sizes === `${i.w}x${i.h}`) && ['192x192', '512x512'].every((x) => head.icons.some((i) => i.sizes === x)), 'the manifest icons have the sizes it says');
+    // the insets of an iPhone 14 Pro: upright, then on its side
+    const cdp = await ctx.newCDPSession(page);
+    const spot = (sel) => page.evaluate((q) => { const r = document.querySelector(q)?.getBoundingClientRect(); return r && r.width ? { l: r.left, t: r.top, r: innerWidth - r.right, b: innerHeight - r.bottom } : null; }, sel);
+    const settle = () => page.evaluate(() => { for (const a of document.getAnimations()) { try { a.finish(); } catch { a.cancel(); } } });
+    await page.evaluate(() => { const o = window.__lao.app.offline; o.set({ phase: 'paused', why: 'offline', saved: 4e6, total: 9e6 }); });
+    for (const [width, height, top, bottom, side] of [[393, 852, 59, 34, 0], [852, 393, 0, 21, 59]]) {
+      await page.setViewportSize({ width, height });
+      await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top, bottom, left: side, right: side } });
+      const how = side ? 'on its side' : 'upright';
+      const inside = (r) => r && r.t >= top - 0.5 && r.b >= bottom - 0.5 && r.l >= side - 0.5 && r.r >= side - 0.5;
+      for (const s of ['learn', 'review', 'words', 'settings']) {
+        await go(page, s); await settle(); await page.evaluate(() => scrollTo(0, 0));
+        const first = await page.evaluate(() => { const r = [...document.querySelectorAll('#screen .screen *')].filter((e) => e.children.length === 0 && e.textContent.trim() && !e.closest('svg')).map((e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); }).filter((x) => x.width && x.height); return { t: Math.min(...r.map((x) => x.top)), l: Math.min(...r.map((x) => x.left)), r: Math.min(...r.map((x) => innerWidth - x.right)) }; });
+        t.ok(first.t >= top && first.l >= side && first.r >= side, `${s}, ${how}: the text keeps clear of the notch (${JSON.stringify(first)})`);
+      }
+      await go(page, 'learn'); await settle();
+      for (const b of ['#tabs button:first-child', '#tabs button:last-child', '#notice']) { const r = await spot(b); t.ok(inside(r), `${b}, ${how}: clear of the notch and the home bar (${JSON.stringify(r)})`); }
+      const [bar, tabs] = [await spot('#notice'), await spot('#tabs')];
+      t.ok(bar && bar.b >= height - tabs.t - 0.5, `the notice sits above the tabs, ${how}`);
+      await page.evaluate(() => window.__lao.startLesson('1-1')); await page.waitForSelector('.foot .btn'); await settle();
+      for (const b of ['.player .foot .btn.go', '.player button']) { const r = await spot(b); t.ok(inside(r), `${b} in a lesson, ${how}: clear of the notch and the home bar (${JSON.stringify(r)})`); }
+      await page.evaluate(() => { window.__lao.app.session = null; document.querySelector('.player').remove(); document.documentElement.classList.remove('playing'); });
+      await page.evaluate(() => window.__lao.app.go('drive')); await page.waitForTimeout(50); await settle();
+      const d = await page.evaluate(() => [...document.querySelectorAll('.drive button, #screen button')].map((b) => b.getBoundingClientRect()).filter((r) => r.width).every((r) => r.left >= 0 && r.right <= innerWidth)); t.ok(d, `drive mode fits, ${how}`);
+      await go(page, 'learn');
+    }
     await ctx.close();
   },
 
@@ -350,7 +370,7 @@ const tests = {
   },
 
   async welcome(t) {
-    const { page, state } = await open(t, { state: {} });
+    const { page, state } = await open(t, { state: {}, home: false });
     t.ok(await page.locator('.install').isVisible(), 'Safari on iPhone is told how to add the app to the Home Screen');
     await press(page, 'Carry on in Safari');
     await page.locator('.goal').nth(2).click();
@@ -409,5 +429,5 @@ await Promise.all([1, 2, 3, 4].map(async () => {
     t.end();
   }
 }));
-for (const s of [quiet, loud]) { if (s.missing.length) { console.log('FAIL missing files:', [...new Set(s.missing)].join(', ')); process.exitCode = 1; } s.close(); }
+for (const s of [quiet, loud]) { if (s.missing.length) { console.log('FAIL missing files:', [...new Set(s.missing)].join(', ')); process.exitCode = 1; } await s.close(); }
 await browser.close();
