@@ -195,7 +195,7 @@ def main():
                 w.writerow([num, lo, rom, en] + [r.get(k) or '' for k in make_sheets.FILL_IN] + [id_])
     make_sheets.main()
     version, n, _ = build.build()
-    print(f'{len(done)} corrections are in. App version {version}.')
+    print(f'{len(done)} corrections are in. App version {version}. Commit and push to put them online.')
     if any((r.get('new_lao') or '').strip() for r in used):
         print('Some Lao changed. Run the audio script again to remake just those clips.')
 

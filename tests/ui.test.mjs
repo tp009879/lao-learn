@@ -28,7 +28,7 @@ await Promise.all(Object.entries(modes).filter(([m]) => !process.env.SOUND || pr
       const page = await ctx.newPage();
       page.on('pageerror', (e) => t.ok(false, `unit ${u}: error in the page: ${e.message}`));
       page.on('console', (m) => { if (m.type() === 'error') t.ok(false, `unit ${u}: ${m.text()}`); });
-      await page.addInitScript(() => { if (!localStorage.getItem('lao-learn')) localStorage.setItem('lao-learn', JSON.stringify({ onboarded: true })); });
+      await page.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true, configurable: true }); if (!localStorage.getItem('lao-learn')) localStorage.setItem('lao-learn', JSON.stringify({ onboarded: true })); });
       await page.goto(`${site.url}?test&nosw`);
       await page.waitForSelector('body.up', { timeout: 8000 });
       if (u > 1) await page.evaluate((n) => { const { app, G, save } = window.__lao; G.skipTo(app.state, app.course, n, Date.now()); save(); app.refresh(); }, u);
@@ -54,7 +54,7 @@ await Promise.all(Object.entries(modes).filter(([m]) => !process.env.SOUND || pr
   await Promise.all([worker(), worker(), worker(), worker()]);
   if (mode === 'on') for (const k of ['listen', 'listenS', 'speak', 'tone']) t.ok(kinds[k] > 0, `${k} exercises appear once there is sound`);
   t.ok(!site.missing.length, `missing files: ${[...new Set(site.missing)]}`);
-  site.close();
+  await site.close();
   console.log(`  ${lessons} lessons and quizzes played, ${missed} wrong answers tried. Kinds: ${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(', ')}`);
   t.end();
 }));

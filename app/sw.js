@@ -1,67 +1,63 @@
-// Keeps the whole app on the phone so it works with no connection.
-// tools/build.py updates VERSION and precache.json whenever a file changes.
-const VERSION = 'b4c82c86b116';
-const CORE = `lao-core-${VERSION}`;
-const AUDIO = 'lao-audio';
-const here = new URL('./', self.location).href;
+// Serves the copy of Lao Learn that is saved on this phone, so it works with no connection.
+//
+// js/offline.js does the downloading. It saves every file under its name and fingerprint
+// ("./js/main.js?h=1a2b") and keeps the list of files for the version in use under "__current".
+// This file only ever serves that version. A newer one can sit next to it, half or fully
+// downloaded, and nothing changes until the person taps Update and "__current" is replaced.
+const FILES = 'lao-files';
+const APP = 'lao-app';
+const SCOPE = new URL('./', self.location).href;
+const CURRENT = `${SCOPE}__current`;
 
-self.addEventListener('install', (e) => {
-  e.waitUntil((async () => {
-    const list = await (await fetch('./precache.json', { cache: 'no-cache' })).json();
-    const c = await caches.open(CORE);
-    await Promise.all(list.files.map(async (f) => {
-      const r = await fetch(f, { cache: 'no-cache' });
-      if (!r.ok) throw new Error(`${f}: ${r.status}`);
-      await c.put(f, r);
-    }));
-    await self.skipWaiting();
-  })());
-});
+self.addEventListener('install', () => self.skipWaiting()); // safe: this never changes which version is served
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('lao-core-') && k !== CORE) await caches.delete(k);
+    // left behind by the first design, which updated without asking
+    for (const k of await caches.keys()) if (k.startsWith('lao-core-') || k === 'lao-audio') await caches.delete(k);
     await self.clients.claim();
   })());
 });
+self.addEventListener('message', (e) => { if (e.data === 'reread') list = null; });
+
+let list = null; // Map of file name -> fingerprint, for the version in use
+async function current(fresh) {
+  if (list && !fresh) return list;
+  const r = await (await caches.open(APP)).match(CURRENT);
+  list = r ? new Map((await r.json()).files.map(([path, hash]) => [path, hash])) : null;
+  return list;
+}
 
 self.addEventListener('fetch', (e) => {
   const { request } = e;
-  if (request.method !== 'GET' || !request.url.startsWith(here)) return;
-  const path = request.url.slice(here.length).split(/[?#]/)[0];
-  if (path === 'audio/manifest.json') e.respondWith(freshFirst(request));
-  else if (path.startsWith('audio/')) e.respondWith(clip(request));
-  else e.respondWith(core(request, path));
+  if (request.method !== 'GET' || !request.url.startsWith(SCOPE)) return;
+  const url = new URL(request.url);
+  // the download itself must reach the internet
+  if (url.searchParams.has('h') || url.pathname.endsWith('/precache.json')) return;
+  e.respondWith(answer(request, decodeURI(url.origin + url.pathname).slice(SCOPE.length)));
 });
 
-async function core(request, path) {
-  const c = await caches.open(CORE);
-  const key = request.mode === 'navigate' || path === '' ? './index.html' : `./${path}`;
-  return (await c.match(key)) || fetch(request);
+async function answer(request, path) {
+  const opening = request.mode === 'navigate';
+  if (opening) path = 'index.html';
+  const files = await current(opening).catch(() => null);
+  const hash = files?.get(path);
+  const saved = hash && await (await caches.open(FILES)).match(`${SCOPE}${path}?h=${hash}`);
+  if (saved) return part(request, saved);
+  if (!path.endsWith('.mp3')) return fetch(request);
+  // a clip that is not saved yet: fetch all of it, because the web host does not send pieces
+  const r = await fetch(request.url);
+  return r.status === 200 ? part(request, r) : r;
 }
-/** The list of clips: newest if online, saved copy if not. */
-async function freshFirst(request) {
-  const c = await caches.open(CORE);
-  try {
-    const r = await fetch(request);
-    if (r.ok) await c.put('./audio/manifest.json', r.clone());
-    return r;
-  } catch {
-    return (await c.match('./audio/manifest.json')) || new Response('{}', { headers: { 'Content-Type': 'application/json' } });
-  }
-}
-/** Clips never change under the same name, so a saved one is always right. */
-async function clip(request) {
-  const c = await caches.open(AUDIO);
-  const url = request.url.split(/[?#]/)[0];
-  let r = await c.match(url);
-  if (!r) {
-    r = await fetch(url);
-    if (r.ok && r.status === 200) await c.put(url, r.clone());
-  }
-  const range = /bytes=(\d+)-(\d*)/.exec(request.headers.get('range') || '');
-  if (!range || r.status !== 200) return r;
-  // Safari asks for sound in pieces
-  const buf = await r.arrayBuffer();
-  const from = Number(range[1]); const to = range[2] ? Math.min(Number(range[2]), buf.byteLength - 1) : buf.byteLength - 1;
-  return new Response(buf.slice(from, to + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Content-Range': `bytes ${from}-${to}/${buf.byteLength}`, 'Content-Length': String(to - from + 1), 'Accept-Ranges': 'bytes' } });
+
+/** iPhone plays sound by asking for pieces of the file ("bytes=0-1" first), and refuses a plain answer. */
+async function part(request, response) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec((request.headers.get('range') || '').trim());
+  if (!m || (!m[1] && !m[2])) return response;
+  const all = await response.arrayBuffer();
+  const size = all.byteLength;
+  const from = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+  const to = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  const type = response.headers.get('Content-Type') || 'application/octet-stream';
+  if (from > to) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  return new Response(all.slice(from, to + 1), { status: 206, statusText: 'Partial Content', headers: { 'Content-Type': type, 'Content-Length': String(to - from + 1), 'Content-Range': `bytes ${from}-${to}/${size}`, 'Accept-Ranges': 'bytes' } });
 }

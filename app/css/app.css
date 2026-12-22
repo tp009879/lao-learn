@@ -24,7 +24,7 @@
   --head: "Baloo 2", "Lao Text", system-ui, sans-serif;
   --body: Andika, "Lao Text", system-ui, sans-serif;
   --lao: "Lao Looped", "Noto Sans Lao Looped", "Noto Sans Lao", sans-serif;
-  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
   --spring: cubic-bezier(.2, 1.3, .4, 1);
 }
 [data-font=modern] { --lao: "Lao Modern", "Noto Sans Lao", sans-serif; }
@@ -400,6 +400,23 @@ select { min-height: 48px; border: 2px solid var(--line); border-radius: 18px; b
 .choice { margin: 6px 0 12px; } .choice legend { font-size: 18px; margin-bottom: 7px; padding: 0; } .font-demo { font-size: 34px; text-align: center; }
 .sound-status { background: var(--bg); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; display: grid; gap: 10px; font-size: 16px; } .sound-status .meter { height: 12px; flex: none; }
 .fix-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid var(--line); padding: 6px 0; } .fix-list small { display: block; color: var(--sub); }
+
+/* Offline: the bar above the tabs, and the panel in Settings */
+.notice { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 12px 14px; text-align: left; }
+.notice > .ico { width: 34px; height: 34px; padding: 5px; border-radius: 50%; background: var(--gold); color: #17264d; } .notice[data-kind=ready] > .ico { background: var(--jade-btn); color: #fff; }
+.notice-text { grid-column: 2; min-width: 0; } .notice > .notice-text:first-child { grid-column: 1 / 3; } .notice-text b { font-size: 17px; display: block; } .notice-text p { color: var(--sub); font-size: 15px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.notice .btn { grid-column: 3; } .notice .meter { grid-column: 1 / 4; height: 12px; margin-top: 6px; }
+#notice { position: fixed; z-index: 9; left: calc(12px + var(--safe-l)); right: calc(12px + var(--safe-r)); bottom: calc(76px + var(--safe-b)); max-width: 536px; margin: 0 auto; box-shadow: 0 6px 0 var(--edge); animation: up .25s ease-out; }
+.has-notice .screen { padding-bottom: calc(196px + var(--safe-b)); } :is([data-screen=drive], [data-screen=settings]) #notice { display: none; } /* Settings has the same news in its own panel */
+.notice.inline { width: 100%; margin-top: 8px; }
+.offline-status { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; margin-bottom: 10px; } .offline-status b { font-size: 18px; } .offline-status span { color: var(--sub); font-variant-numeric: tabular-nums; }
+.offline .meter { height: 12px; margin-bottom: 12px; } .offline > .btn, .offline > .sub, .offline > p { margin-top: 12px; }
+.facts { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; font-size: 16px; } .facts dt { color: var(--sub); } .facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.app-icon { border-radius: 17px; }
+
+/* iPhone on its side: keep clear of the notch */
+#screen { padding-left: var(--safe-l); padding-right: var(--safe-r); }
+@media (orientation: landscape) { #tabs { padding-left: calc(6px + var(--safe-l)); padding-right: calc(6px + var(--safe-r)); } .player { padding-left: var(--safe-l); padding-right: var(--safe-r); } .welcome { padding-left: calc(24px + var(--safe-l)); padding-right: calc(24px + var(--safe-r)); } }
 
 /* Drive */
 .drive-main { display: grid; align-content: center; justify-items: center; text-align: center; gap: 26px; } .drive-en { font: 700 32px/1.2 var(--head); text-wrap: balance; } .drive-lo { min-height: 110px; transition: opacity .25s; } .drive-lo .lao-line { justify-content: center; } .drive-lo .lw .lo { font-size: 38px; } .drive-lo .lw .rom { font-size: 19px; } .drive-lo.hide { opacity: 0; pointer-events: none; }

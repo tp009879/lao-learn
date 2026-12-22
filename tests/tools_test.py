@@ -1,5 +1,5 @@
 """Tests the Windows tools on a copy of the project. The audio script talks to a stand-in server here, never to Azure."""
-import csv, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading
+import csv, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 checks = 0
@@ -156,6 +156,68 @@ try:
     changed = {re.sub('<[^>]*>', '', s[1]) for s in Fake.seen}
     ok(code == 0 and 0 < len(Fake.seen) < 20 and all('ນ້ອງບ່າວ' in t or t in ('ຂ້ອຍສະບາຍດີຂອບໃຈ', "I'm called Anna.", 'Is it any good?') for t in changed), f'only changed clips: {changed}')
     ok('Removed' in out and len(clips()) == len({f for v in manifest()['lo'].values() for f in v} | set(manifest()['en'].values())), 'old clips are cleared out')
+
+    # the finished app: whole, the same every time, and never with a key or a stray file in it
+    build = os.path.join(P, 'tools', 'build.py')
+    dist = os.path.join(P, 'dist')
+    put = lambda path, data, mode='w': open(os.path.join(P, *path.split('/')), mode, **({} if 'b' in mode else {'encoding': 'utf-8'})).write(data)
+    code, out = run(build)
+    ok(code == 0 and 'ready to publish' in out, out)
+    pre = lambda: json.load(open(os.path.join(dist, 'precache.json'), encoding='utf-8'))
+    first = pre()
+    listed = {f[0]: f[1:] for f in first['files']}
+    there = {os.path.relpath(os.path.join(d, f), dist).replace(os.sep, '/') for d, _, fs in os.walk(dist) for f in fs}
+    ok(there == set(listed) | {'precache.json', 'sw.js', '404.html', '_headers'}, f'the list has every file: {there ^ set(listed)}')
+    for f, (print_, size) in listed.items():
+        data = open(os.path.join(dist, *f.split('/')), 'rb').read()
+        ok(len(data) == size and hashlib.sha256(data).hexdigest()[:16] == print_, f'fingerprint of {f}')
+    ok(len([f for f in listed if f.endswith('.mp3')]) == len(clips()) > 2000, 'all clips are in the finished app')
+    page = open(os.path.join(dist, 'index.html'), encoding='utf-8').read()
+    ok(f'name="app-version" content="{first["version"]}"' in page, 'the page knows its version')
+    ok(not [f for f in there if re.search(r'env|test|tools|review|\.py|\.bat|\.md', f)], 'only the app is published')
+    code, out = run(build)
+    ok(code == 0 and pre()['version'] == first['version'], 'the same files give the same version')
+    js = open(os.path.join(P, 'app', 'js', 'main.js'), 'rb').read()
+    put('app/js/main.js', js.replace(b'\n', b'\r\n'), 'wb')
+    code, out = run(build)
+    ok(code == 0 and pre()['version'] == first['version'], 'Windows line endings give the same version too')
+    put('app/js/main.js', js + b'\n// new', 'wb')
+    code, out = run(build)
+    ok(code == 0 and pre()['version'] != first['version'], 'a change gives a new version')
+    good = pre()['version']
+    key = 'Zq8' + 'x7Kd' * 7
+    for what, path, data in (('a .env file', 'app/.env', 'A=1'), ('a stray file', 'app/js/notes.txt', 'hi'), ('a key', 'app/js/oops.js', f'const API_KEY = "{key}";'),
+                             ('a token', 'app/js/oops.js', 'x("ghp_' + 'a1B2' * 9 + '")'), ('a private key', 'app/content/oops.json', '-----BEGIN ' + 'PRIVATE KEY-----')):
+        put(path, data)
+        code, out = run(build)
+        ok(code == 1 and 'was NOT built' in out and key not in out, f'{what} stops the build: {out}')
+        os.remove(os.path.join(P, *path.split('/')))
+    for how in ('utf-8', 'utf-16'):
+        open(envfile, 'wb').write(f'AZURE_SPEECH_KEY="my secret {how}"\r\n'.encode(how))
+        put('app/js/oops.js', f'// my secret {how}')
+        code, out = run(build)
+        ok(code == 1 and 'Your key from .env' in out, f'the key from a {how} .env is found: {out}')
+    os.remove(os.path.join(P, 'app', 'js', 'oops.js'))
+    clip = os.path.join(P, 'app', 'audio', 'c', clips()[0])
+    os.rename(clip, clip + 'x')
+    code, out = run(build)
+    ok(code == 1 and ('missing' in out or 'does not belong' in out), 'a missing clip stops the build: ' + out)
+    os.rename(clip + 'x', clip)
+    ok(pre()['version'] == good, 'a stopped build leaves the last good one alone')
+
+    # nothing secret in the project, now or in any earlier version of it
+    git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True)
+    if git('rev-parse', 'HEAD').returncode == 0:
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        sys.dont_write_bytecode = True
+        from build import SECRETS
+        names = set(git('log', '--all', '--name-only', '--format=').stdout.decode().split('\n')) | set(git('ls-files').stdout.decode().split('\n'))
+        ok(not [n for n in names if re.search(r'(^|/)\.env($|\.(?!example$))', n)], 'no .env file was ever committed')
+        ok(git('check-ignore', '-q', '.env').returncode == 0 and git('check-ignore', '-q', 'dist/x').returncode == 0, 'git ignores .env and dist')
+        ids = [line.split()[0] for line in git('rev-list', '--all', '--objects').stdout.decode().splitlines()]
+        blobs = subprocess.run(['git', 'cat-file', '--batch'], cwd=ROOT, input='\n'.join(ids).encode(), capture_output=True).stdout
+        found = [what for pattern, what in SECRETS for hit in pattern.findall(blobs) if what != 'something shaped like an Azure key']
+        ok(not found, f'no keys in any version of the project: {found}')
     print(f'PASS Windows tools: {checks} checks')
 finally:
     server.shutdown()

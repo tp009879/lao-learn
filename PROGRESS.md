@@ -24,9 +24,14 @@ Everything in the request is built. See `MORNING.md` for how to use it.
 - [x] Audio script, tested against a stand-in server only
 - [x] Review sheets, corrections from paper and from the phone, unverified list
 - [x] Automated tests and screenshots at iPhone size
+- [x] Whole app saved on the phone, with progress, resume, "Ready to use offline", an Update button and an Offline panel in Settings
+- [x] Guide for adding it to the Home Screen, and a check of the notch and home bar
+- [x] Offline, update and cut-off download tests in Chromium and WebKit
+- [x] Build for Cloudflare Pages, with a check for keys
 
 ## Next
 
+- [ ] Get the project onto GitHub and connect Cloudflare Pages (steps in `MORNING.md`)
 - [ ] Add the real icons, and redraw Xang from `icon.svg`
 - [ ] Run the audio script on the Windows PC
 - [ ] Try it on a real iPhone
@@ -35,4 +40,4 @@ Everything in the request is built. See `MORNING.md` for how to use it.
 
 ## Pick up here
 
-Run `npm test` and `npm run test:ui`. Both should pass before and after any change. Edit course files in `app/content/`, then run `python tools/build.py`.
+Run `npm test`, `npm run test:ui` and `npm run test:offline`. All should pass before and after any change. Edit course files in `app/content/`, then commit and push: Cloudflare builds and publishes the app.

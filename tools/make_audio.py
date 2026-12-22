@@ -238,7 +238,7 @@ def finish(everything, have, bad):
     for b in bad:
         print('  Not made: ' + b)
     size = sum(os.path.getsize(os.path.join(CLIPS, f)) for f in have) / 1e6
-    print(f'{len(have)} clips ready ({size:.0f} MB). App version {version}. Now put the app folder online again.')
+    print(f'{len(have)} clips ready ({size:.0f} MB). App version {version}. Commit and push to put them online.')
 
 
 if __name__ == '__main__':

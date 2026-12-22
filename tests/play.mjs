@@ -3,7 +3,8 @@
 //   start      one of startPractice, startSkip, startTones, startLetters, startSpeaking, with args
 //   missEvery  answer every nth question wrong the first time (1 = always)
 //   real       leave the hearts alone
-export async function playThrough({ id, start = 'startLesson', args = [id], missEvery = 0, real = false, stay = false }) {
+//   calm       let each clip finish before going on
+export async function playThrough({ id, start = 'startLesson', args = [id], missEvery = 0, real = false, stay = false, calm = false }) {
   id ||= start;
   const L = window.__lao; const { app } = L;
   const log = { id, types: {}, wrongTried: 0, problems: [] };
@@ -20,6 +21,7 @@ export async function playThrough({ id, start = 'startLesson', args = [id], miss
   if ($('.tip-intro')) { log.tip = true; go().click(); }
   let n = 0; let steps = 0;
   while (!s.finished && steps++ < 80) {
+    for (let i = 0; calm && i < 300 && (i < 4 || L.app.audio.playing); i++) await wait(10);
     const ex = s.ex;
     log.types[ex.type] = (log.types[ex.type] || 0) + 1;
     if (!real) app.state.hearts = { n: 5, at: app.now() }; // hearts have their own tests

@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Only files that ship with the app may load. This keeps it working offline and stops anything from phoning home. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Lao Learn</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="app-version" content="dev">
 <meta name="description" content="Learn to speak everyday Lao, a few minutes at a time.">
 <meta name="theme-color" content="#fff7e6">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,10 +21,7 @@
 <link rel="preload" href="./fonts/baloo2-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/lao-looped-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/app.css">
-<script>
-// set the colors before anything is drawn, so dark mode does not flash
-try { var s = JSON.parse(localStorage.getItem('lao-learn') || '{}').settings || {}; var d = s.theme === 'dark' || (s.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = d ? 'dark' : 'light'; } catch (e) {}
-</script>
+<script src="./js/early.js"></script>
 <script type="module" src="./js/main.js"></script>
 </head>
 <body>
