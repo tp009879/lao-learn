@@ -186,7 +186,7 @@
       "sound": "l",
       "cls": "low",
       "say": "ຣໍ ຣະຄັງ",
-      "word": {"lo": "ຣະຄັງ", "rom": "la-kháng", "en": "bell", "pic": "bell", "status": "unverified", "src": []},
+      "word": {"lo": "ຣະຄັງ", "rom": "la-kháng", "en": "bell", "pic": "bell", "status": "unverified", "src": ["Wikipedia"]},
       "note": "Only in foreign words and names. Most people say it like l. Everyday spelling uses ລ: ລະຄັງ."
     },
     {"lo": "ລ", "sound": "l", "cls": "low", "say": "ລໍ ລີງ", "word": {"lo": "ລີງ", "rom": "líing", "en": "monkey", "pic": "monkey", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]}, "note": "Like l in \"love\"."},
@@ -212,7 +212,7 @@
       "sound": "(silent)",
       "cls": "mid",
       "say": "ອໍ ໂອ",
-      "word": {"lo": "ໂອ", "rom": "ǒo", "en": "bowl", "pic": "bowl-with-spoon", "status": "unverified", "src": ["Wiktionary"]},
+      "word": {"lo": "ໂອ", "rom": "ǒo", "en": "bowl", "pic": "bowl-with-spoon", "status": "confirmed", "src": ["Wiktionary", "Wikipedia"]},
       "note": "Silent at the start of a word: it holds a place for the vowel. It is also the vowel ɔɔ."
     },
     {

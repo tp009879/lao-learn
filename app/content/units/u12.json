@@ -37,7 +37,7 @@
     {"id": "khaam", "lo": "ຂ້າມ", "rom": "khàam", "en": "cross", "alt": ["go across"], "pos": "verb", "pic": "children-crossing", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
     {"id": "toklong", "lo": "ຕົກລົງ", "rom": "tók-lóng", "en": "okay", "alt": ["agree", "agreed", "deal"], "pos": "verb", "pic": "ok-button", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
     {"id": "waang", "lo": "ວ່າງ", "rom": "waang", "en": "free", "alt": ["available", "not busy"], "pos": "adj", "pic": "open-hands", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
-    {"id": "thiao", "lo": "ທ່ຽວ", "rom": "thiao", "en": "travel", "alt": ["go out", "visit"], "pos": "verb", "pic": "luggage", "picHint": true, "note": "ໄປທ່ຽວ is \"go on a trip\" or \"go out for fun\".", "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "thiao", "lo": "ທ່ຽວ", "rom": "thiao", "en": "travel", "alt": ["go out", "visit"], "pos": "verb", "pic": "luggage", "picHint": true, "note": "ໄປທ່ຽວ is \"go on a trip\" or \"go out for fun\".", "status": "confirmed", "src": ["MOPT dictionary", "Wiktionary"]},
     {"id": "phawawm", "lo": "ພ້ອມ", "rom": "phɔ̂ɔm", "en": "ready", "pos": "adj", "pic": "racing-car", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]}
   ],
   "sentences": [

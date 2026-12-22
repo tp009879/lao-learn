@@ -68,7 +68,7 @@
         {"lo": "ໃໝ່", "rom": "mai", "en": "new", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"], "tone": "mid"},
         {"lo": "ໄມ້", "rom": "mâi", "en": "wood", "pic": "wood", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "fall"},
         {"lo": "ໄໝ", "rom": "mǎi", "en": "silk", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"], "tone": "rise"},
-        {"lo": "ໄໝ້", "rom": "mài", "en": "burn", "status": "unverified", "src": ["Unicode CLDR"], "tone": "low"}
+        {"lo": "ໄໝ້", "rom": "mài", "en": "burn", "status": "confirmed", "src": ["Unicode CLDR", "Wiktionary"], "tone": "low"}
       ]
     },
     {
@@ -118,7 +118,7 @@
       "words": [
         {"lo": "ເສືອ", "rom": "sʉ̌a", "en": "tiger", "pic": "tiger-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "tone": "rise"},
         {"lo": "ເສື້ອ", "rom": "sʉ̀a", "en": "shirt", "pic": "t-shirt", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"], "tone": "low"},
-        {"lo": "ເຊື່ອ", "rom": "sʉa", "en": "believe", "status": "unverified", "src": ["MOPT dictionary"], "tone": "mid"}
+        {"lo": "ເຊື່ອ", "rom": "sʉa", "en": "believe", "status": "confirmed", "src": ["MOPT dictionary", "Wiktionary"], "tone": "mid"}
       ]
     },
     {

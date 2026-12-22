@@ -52,7 +52,8 @@
 ໄມ້,mâi,wood,confirmed,Unicode CLDR,"log,lumber,timber,wood",https://cldr.unicode.org/
 ໄໝ,mǎi,silk,confirmed,Wiktionary,silkworm,https://en.wiktionary.org/wiki/ໄໝ
 ໄໝ,mǎi,silk,confirmed,Unicode CLDR,"embroidery,needle,sew,sewing,stitches,sutures,tailoring,thread",https://cldr.unicode.org/
-ໄໝ້,mài,burn,unverified,Unicode CLDR,"animal,aquarium,burn,invertebrate,jelly,jellyfish,life,marine,ocean,ouch,plankton,sea,stin",https://cldr.unicode.org/
+ໄໝ້,mài,burn,confirmed,Unicode CLDR,"animal,aquarium,burn,invertebrate,jelly,jellyfish,life,marine,ocean,ouch,plankton,sea,stin",https://cldr.unicode.org/
+ໄໝ້,mài,burn,confirmed,Wiktionary,to burn,https://en.wiktionary.org/wiki/ໄໝ້
 ຂາ,khǎa,leg,confirmed,Wiktionary,"leg (of people, animals)",https://en.wiktionary.org/wiki/ຂາ
 ຂາ,khǎa,leg,confirmed,MOPT dictionary,leg,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຂາ,khǎa,leg,confirmed,Unicode CLDR,leg,https://cldr.unicode.org/
@@ -87,7 +88,8 @@
 ເສືອ,sʉ̌a,tiger,confirmed,Unicode CLDR,tiger,https://cldr.unicode.org/
 ເສື້ອ,sʉ̀a,shirt,confirmed,MOPT dictionary,blouse,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ເສື້ອ,sʉ̀a,shirt,confirmed,Unicode CLDR,"athletics,running,sash,shirt",https://cldr.unicode.org/
-ເຊື່ອ,sʉa,believe,unverified,MOPT dictionary,believe,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ເຊື່ອ,sʉa,believe,confirmed,MOPT dictionary,believe,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ເຊື່ອ,sʉa,believe,confirmed,Wiktionary,believe: to accept that someone is telling the truth,https://en.wiktionary.org/wiki/believe
 ໄກ,kǎi,far,confirmed,Wiktionary,far,https://en.wiktionary.org/wiki/ໄກ
 ໄກ,kǎi,far,confirmed,MOPT dictionary,far,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ໃກ້,kâi,near,confirmed,MOPT dictionary,near,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
@@ -161,7 +163,7 @@
 ຢາ,yǎa,medicine,confirmed,Wiktionary,medicine,https://en.wiktionary.org/wiki/ຢາ
 ຢາ,yǎa,medicine,confirmed,MOPT dictionary,medicine,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຢາ,yǎa,medicine,confirmed,Unicode CLDR,"doctor,drugs,medicated,medicine,pill,pills,sick,vitamin",https://cldr.unicode.org/
-ຣະຄັງ,la-kháng,bell,unverified,,,
+ຣະຄັງ,la-kháng,bell,unverified,Wikipedia,bell; also written ລະຄັງ,https://en.wikipedia.org/wiki/Lao_script
 ລີງ,líing,monkey,confirmed,Wiktionary,monkey,https://en.wiktionary.org/wiki/ລີງ
 ລີງ,líing,monkey,confirmed,Unicode CLDR,monkey,https://cldr.unicode.org/
 ວີ,wíi,fan,confirmed,Wiktionary,fan (to cool oneself),https://en.wiktionary.org/wiki/ວີ
@@ -169,7 +171,8 @@
 ວີ,wíi,fan,confirmed,Unicode CLDR,"clack,clap,cool,cooling,dance,fan,flirt,flutter,folding,hand,hot,shy",https://cldr.unicode.org/
 ຫ່ານ,haan,goose,confirmed,Wiktionary,goose,https://en.wiktionary.org/wiki/ຫ່ານ
 ຫ່ານ,haan,goose,confirmed,Unicode CLDR,goose,https://cldr.unicode.org/
-ໂອ,ǒo,bowl,unverified,Wiktionary,bowl.,https://en.wiktionary.org/wiki/ໂອ
+ໂອ,ǒo,bowl,confirmed,Wiktionary,bowl.,https://en.wiktionary.org/wiki/ໂອ
+ໂອ,ǒo,bowl,confirmed,Wikipedia,bowl,https://en.wikipedia.org/wiki/Lao_script
 ເຮືອນ,hʉ́an,house,confirmed,Wiktionary,"house, abode",https://en.wiktionary.org/wiki/ເຮືອນ
 ເຮືອນ,hʉ́an,house,confirmed,MOPT dictionary,house,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ເຮືອນ,hʉ́an,house,confirmed,Unicode CLDR,"decor,grow,house,nurturing,plant,pot,potted",https://cldr.unicode.org/

@@ -28,8 +28,10 @@
 ຂໍໂທດ,khɔ̌ɔ-thôot,sorry,confirmed,Unicode CLDR,"apology,ask,beg,bow,bowing,favor,forgive,gesture,meditate,meditation,person,pity,regret,so",https://cldr.unicode.org/
 ບໍ່ເປັນຫຍັງ,bɔɔ-pěn-nyǎng,no problem,confirmed,Wiktionary,no problem; you’re welcome,https://en.wiktionary.org/wiki/ບໍ່ເປັນຫຍັງ
 ບໍ່ເປັນຫຍັງ,bɔɔ-pěn-nyǎng,no problem,confirmed,MOPT dictionary,never mind,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
-ຂອບໃຈຫຼາຍໆ,khɔ̀ɔp-jǎi-lǎai-lǎai,thank you very much,unverified,Preply,thank you so much,https://preply.com/en/blog/lao-words/
-ເດີ,də̌ə,(friendly softener),unverified,NIU Spoken Lao,final particle emphasizing a statement; not used to people of higher status,https://seasite.niu.edu/lao/LaoLanguage/grammar_notes/grammar26.htm
+ຂອບໃຈຫຼາຍໆ,khɔ̀ɔp-jǎi-lǎai-lǎai,thank you very much,confirmed,Preply,thank you so much,https://preply.com/en/blog/lao-words/
+ຂອບໃຈຫຼາຍໆ,khɔ̀ɔp-jǎi-lǎai-lǎai,thank you very much,confirmed,Wikipedia,ຂອບໃຈຫຼາຍໆ ເດີ້: thank you very much,https://en.wikipedia.org/wiki/Lao_language
+ເດີ,də̌ə,(adds emphasis),confirmed,NIU Spoken Lao,final particle emphasizing a statement; not used to people of higher status,https://seasite.niu.edu/lao/LaoLanguage/grammar_notes/grammar26.htm
+ເດີ,də̌ə,(adds emphasis),confirmed,Wikipedia,sentence ending that adds urgency or emphasis; less polite than ແດ່,https://en.wikipedia.org/wiki/Lao_grammar
 ໄປ,pǎi,go,confirmed,Wiktionary,to go,https://en.wiktionary.org/wiki/ໄປ
 ໄປ,pǎi,go,confirmed,MOPT dictionary,go,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ກ່ອນ,kɔɔn,first,confirmed,Wiktionary,previously; formerly; first.,https://en.wiktionary.org/wiki/ກ່ອນ
@@ -43,7 +45,9 @@
 ຍິນດີ,nyín-dǐi,glad,confirmed,Wiktionary,"glad, happy",https://en.wiktionary.org/wiki/ຍິນດີ
 ຍິນດີ,nyín-dǐi,glad,confirmed,MOPT dictionary,be glad,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຍິນດີ,nyín-dǐi,glad,confirmed,Android Lao UI,"""welcome"" lines up in 2 of 2 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
-ຮູ້ຈັກ,hûu-ják,know (someone),unverified,MOPT dictionary,Know,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ຮູ້ຈັກ,hûu-ják,know (someone),confirmed,MOPT dictionary,Know,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ຮູ້ຈັກ,hûu-ják,know (someone),confirmed,Wiktionary,know: be acquainted or familiar with,https://en.wiktionary.org/wiki/know
+ຮູ້ຈັກ,hûu-ják,know (someone),confirmed,Wikipedia,to know someone,https://en.wikipedia.org/wiki/Lao_language
 ຍິນດີທີ່ໄດ້ຮູ້ຈັກ,nyín-dǐi-thii-dâi-hûu-ják,nice to meet you,unverified,Preply,nice to meet you,https://preply.com/en/blog/how-to-introduce-yourself-in-lao/
 ຄືກັນ,khʉ́ʉ-kǎn,same,confirmed,MOPT dictionary,similar alike same,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຄືກັນ,khʉ́ʉ-kǎn,same,confirmed,Android Lao UI,"""same"" lines up in 3 of 15 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
@@ -58,14 +62,16 @@
 ຊື່,sʉʉ,name,confirmed,Unicode CLDR,"badge,name",https://cldr.unicode.org/
 ຫຍັງ,nyǎng,what,confirmed,Wiktionary,(interrogative) what...?,https://en.wiktionary.org/wiki/ຫຍັງ
 ຫຍັງ,nyǎng,what,confirmed,Android Lao UI,"""what"" lines up in 9 of 19 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
-ເດ,děe,and …? / what about …?,unverified,NIU Spoken Lao,question word: what about? and ....?,https://seasite.niu.edu/lao/LaoLanguage/grammar_notes/grammar1.htm
+ເດ,děe,and …? / what about …?,confirmed,NIU Spoken Lao,question word: what about? and ....?,https://seasite.niu.edu/lao/LaoLanguage/grammar_notes/grammar1.htm
+ເດ,děe,and …? / what about …?,confirmed,Wikipedia,"has the sense of ""and what about""",https://en.wikipedia.org/wiki/Lao_grammar
 ມາ,máa,come,confirmed,Wiktionary,"to come, arrive; to show up",https://en.wiktionary.org/wiki/ມາ
 ມາ,máa,come,confirmed,MOPT dictionary,come,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ມາ,máa,come,confirmed,Unicode CLDR,"beckon,catch,come,hand,hold,know,lift,me,offer,palm,tell",https://cldr.unicode.org/
 ຈາກ,jàak,from,confirmed,Wiktionary,from,https://en.wiktionary.org/wiki/ຈາກ
 ຈາກ,jàak,from,confirmed,MOPT dictionary,from,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຈາກ,jàak,from,confirmed,Android Lao UI,"""from"" lines up in 203 of 225 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
-ໃສ,sǎi,where,unverified,Wiktionary,(interrogative) where,https://en.wiktionary.org/wiki/ໃສ
+ໃສ,sǎi,where,confirmed,Wiktionary,(interrogative) where,https://en.wiktionary.org/wiki/ໃສ
+ໃສ,sǎi,where,confirmed,Wikipedia,where?,https://en.wikipedia.org/wiki/Lao_grammar
 ປະເທດ,pa-thêet,country,confirmed,Wiktionary,"country, state",https://en.wiktionary.org/wiki/ປະເທດ
 ປະເທດ,pa-thêet,country,confirmed,MOPT dictionary,country,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ປະເທດ,pa-thêet,country,confirmed,Android Lao UI,"""country"" lines up in 8 of 8 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
@@ -89,7 +95,8 @@
 ອັງກິດ,ǎng-kít,English,confirmed,Unicode CLDR,English,https://cldr.unicode.org/
 ອາຍຸ,ǎa-nyu,age,confirmed,Wiktionary,age,https://en.wiktionary.org/wiki/ອາຍຸ
 ອາຍຸ,ǎa-nyu,age,confirmed,NIU Spoken Lao,age,https://seasite.niu.edu/lao/LaoLanguage/spoken_lao/vocabularyList/vocabulary11to15.htm
-ຈັກ,ják,how many,unverified,Wiktionary,"how many, how much",https://en.wiktionary.org/wiki/ຈັກ
+ຈັກ,ják,how many,confirmed,Wiktionary,"how many, how much",https://en.wiktionary.org/wiki/ຈັກ
+ຈັກ,ják,how many,confirmed,Wikipedia,how much / how many,https://en.wikipedia.org/wiki/Lao_grammar
 ປີ,pǐi,year,confirmed,Wiktionary,year,https://en.wiktionary.org/wiki/ປີ
 ປີ,pǐi,year,confirmed,MOPT dictionary,year,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ປີ,pǐi,year,confirmed,Unicode CLDR,year,https://cldr.unicode.org/
@@ -136,7 +143,8 @@
 ອ້າຍ,âai,older brother,confirmed,Omniglot,older brother,https://www.omniglot.com/language/kinship/lao.htm
 ເອື້ອຍ,ʉ̂ai,older sister,confirmed,Omniglot,older sister,https://www.omniglot.com/language/kinship/lao.htm
 ເອື້ອຍ,ʉ̂ai,older sister,confirmed,Preply,older sister,https://preply.com/en/blog/family-members-in-lao/
-ນ້ອງຊາຍ,nɔ̂ɔng-sáai,younger brother,unverified,Omniglot,younger brother,https://www.omniglot.com/language/kinship/lao.htm
+ນ້ອງຊາຍ,nɔ̂ɔng-sáai,younger brother,confirmed,Omniglot,younger brother,https://www.omniglot.com/language/kinship/lao.htm
+ນ້ອງຊາຍ,nɔ̂ɔng-sáai,younger brother,confirmed,Wiktionary,younger brother,https://en.wiktionary.org/wiki/younger_brother
 ນ້ອງສາວ,nɔ̂ɔng-sǎao,younger sister,confirmed,MOPT dictionary,younger sister,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ນ້ອງສາວ,nɔ̂ɔng-sǎao,younger sister,confirmed,Omniglot,younger sister,https://www.omniglot.com/language/kinship/lao.htm
 ມີ,míi,have,confirmed,Wiktionary,to have,https://en.wiktionary.org/wiki/ມີ
@@ -218,7 +226,8 @@
 ສູນ,sǔun,zero,confirmed,MOPT dictionary,zero (0),https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ສູນ,sǔun,zero,confirmed,Unicode CLDR,"0,keycap,zero",https://cldr.unicode.org/
 ສູນ,sǔun,zero,confirmed,Android Lao UI,"""zero"" lines up in 2 of 2 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
-ເອັດ,ét,one (after ten),unverified,Wiktionary,"one (when used as part of another numeral – eleven, twenty-one, etc.)",https://en.wiktionary.org/wiki/ເອັດ
+ເອັດ,ét,one (after ten),confirmed,Wiktionary,"one (when used as part of another numeral – eleven, twenty-one, etc.)",https://en.wiktionary.org/wiki/ເອັດ
+ເອັດ,ét,one (after ten),confirmed,MOPT dictionary,ສິບເອັດ: eleven,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຊາວ,sáao,twenty,confirmed,Wiktionary,twenty,https://en.wiktionary.org/wiki/ຊາວ
 ຊາວ,sáao,twenty,confirmed,MOPT dictionary,twenty,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຮ້ອຍ,hɔ̂ɔi,hundred,confirmed,Wiktionary,hundred,https://en.wiktionary.org/wiki/ຮ້ອຍ
@@ -272,7 +281,8 @@
 ປາ,pǎa,fish,confirmed,Wiktionary,fish,https://en.wiktionary.org/wiki/ປາ
 ປາ,pǎa,fish,confirmed,MOPT dictionary,fish,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ປາ,pǎa,fish,confirmed,Unicode CLDR,fish,https://cldr.unicode.org/
-ຊີ້ນງົວ,sîin-ngúa,beef,unverified,NIU Spoken Lao,beef,https://seasite.niu.edu/lao/LaoLanguage/spoken_lao/vocabularyList/vocabulary26to30.htm
+ຊີ້ນງົວ,sîin-ngúa,beef,confirmed,NIU Spoken Lao,beef,https://seasite.niu.edu/lao/LaoLanguage/spoken_lao/vocabularyList/vocabulary26to30.htm
+ຊີ້ນງົວ,sîin-ngúa,beef,confirmed,Wiktionary,beef: meat,https://en.wiktionary.org/wiki/beef
 ໄຂ່,khai,egg,confirmed,Wiktionary,egg,https://en.wiktionary.org/wiki/ໄຂ່
 ໄຂ່,khai,egg,confirmed,MOPT dictionary,egg,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ໄຂ່,khai,egg,confirmed,Unicode CLDR,egg,https://cldr.unicode.org/
@@ -280,7 +290,7 @@
 ຜັກ,phák,vegetables,confirmed,MOPT dictionary,vegetable,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຜັກ,phák,vegetables,confirmed,Unicode CLDR,"food,fruit,tomato,vegetable",https://cldr.unicode.org/
 ຫິວເຂົ້າ,hǐu-khào,hungry,unverified,Culture Trip,hungry,https://theculturetrip.com/asia/laos/articles/21-essential-phrases-youll-need-in-laos
-ຫິວນ້ຳ,hǐu-nâm,thirsty,unverified,,,
+ຫິວນ້ຳ,hǐu-nâm,thirsty,unverified,Wiktionary,thirsty: needing to drink,https://en.wiktionary.org/wiki/thirsty
 ອີ່ມ,iim,full,confirmed,Wiktionary,full; satiated.,https://en.wiktionary.org/wiki/ອີ່ມ
 ອີ່ມ,iim,full,confirmed,NIU Spoken Lao,full (from eating),https://seasite.niu.edu/lao/LaoLanguage/spoken_lao/vocabularyList/vocabulary26to30.htm
 ຢາກ,yàak,want to,confirmed,MOPT dictionary,want,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
@@ -303,7 +313,8 @@
 ມັກ,mak,like,confirmed,Unicode CLDR,"143,adorable,cute,emotion,heart,ily,like,love,pink,special,sweet",https://cldr.unicode.org/
 ເຝີ,fə̌ə,noodle soup,confirmed,Wiktionary,pho (Vietnamese rice-noodle soup),https://en.wiktionary.org/wiki/ເຝີ
 ເຝີ,fə̌ə,noodle soup,confirmed,MOPT dictionary,noodle soup,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
-ຕຳໝາກຫຸ່ງ,tǎm-màak-hung,papaya salad,unverified,Preply,green papaya salad,https://preply.com/en/blog/how-to-order-food-in-lao/
+ຕຳໝາກຫຸ່ງ,tǎm-màak-hung,papaya salad,confirmed,Preply,green papaya salad,https://preply.com/en/blog/how-to-order-food-in-lao/
+ຕຳໝາກຫຸ່ງ,tǎm-màak-hung,papaya salad,confirmed,Wikipedia,green papaya salad,https://en.wikipedia.org/wiki/Green_papaya_salad
 ລາບ,lâap,laap,confirmed,Wiktionary,"larb, meat salad (a national specialty of Laos)",https://en.wiktionary.org/wiki/ລາບ
 ລາບ,lâap,laap,confirmed,MOPT dictionary,minced meat dish,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ກາເຟ,kǎa-fée,coffee,confirmed,Wiktionary,coffee,https://en.wiktionary.org/wiki/ກາເຟ
@@ -330,7 +341,8 @@
 ລ້າງ,lâang,wash,confirmed,MOPT dictionary,wash,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ໝໍ້,mɔ̀ɔ,pot,confirmed,Wiktionary,pot; cauldron; kettle,https://en.wiktionary.org/wiki/ໝໍ້
 ໝໍ້,mɔ̀ɔ,pot,confirmed,Unicode CLDR,"food,pot,soup,stew",https://cldr.unicode.org/
-ເຕົາ,tǎo,stove,unverified,MOPT dictionary,stove,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ເຕົາ,tǎo,stove,confirmed,MOPT dictionary,stove,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ເຕົາ,tǎo,stove,confirmed,Wiktionary,stove: device for heating food,https://en.wiktionary.org/wiki/stove
 ໄຟ,fái,fire,confirmed,Wiktionary,fire,https://en.wiktionary.org/wiki/ໄຟ
 ໄຟ,fái,fire,confirmed,MOPT dictionary,Fire,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ໄຟ,fái,fire,confirmed,Unicode CLDR,fire,https://cldr.unicode.org/
@@ -348,7 +360,8 @@
 ນ້ຳຕານ,nâm-tǎan,sugar,confirmed,MOPT dictionary,sugar,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ນ້ຳປາ,nâm-pǎa,fish sauce,confirmed,Wiktionary,fish sauce,https://en.wiktionary.org/wiki/ນ້ຳປາ
 ນ້ຳປາ,nâm-pǎa,fish sauce,confirmed,Preply,fish sauce,https://preply.com/en/blog/grocery-shopping-in-lao/
-ໝາກເຜັດ,màak-phét,chili,unverified,,,
+ໝາກເຜັດ,màak-phét,chili,confirmed,Wiktionary,hot pepper,https://en.wiktionary.org/wiki/ໝາກເຜັດ
+ໝາກເຜັດ,màak-phét,chili,confirmed,Wikipedia,chili pepper,https://en.wikipedia.org/wiki/Lao_cuisine
 ໝາກນາວ,màak-náao,lime,confirmed,Unicode CLDR,lemon,https://cldr.unicode.org/
 ໝາກນາວ,màak-náao,lime,confirmed,Preply,lime,https://preply.com/en/blog/fruits-in-lao/
 ໃສ່,sai,put in,confirmed,Wiktionary,"to wear, to put on",https://en.wiktionary.org/wiki/ໃສ່
@@ -356,7 +369,8 @@
 ໃສ່,sai,put in,confirmed,Android Lao UI,"""wear"" lines up in 2 of 2 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
 ຜັກທຽມ,phák-thíam,garlic,confirmed,Wiktionary,garlic,https://en.wiktionary.org/wiki/ຜັກທຽມ
 ຜັກທຽມ,phák-thíam,garlic,confirmed,MOPT dictionary,garlic,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
-ຜັກບົ່ວ,phák-bua,onion,unverified,MOPT dictionary,onion,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ຜັກບົ່ວ,phák-bua,onion,confirmed,MOPT dictionary,onion,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ຜັກບົ່ວ,phák-bua,onion,confirmed,Wiktionary,onion,https://en.wiktionary.org/wiki/onion
 ໝາກເລັ່ນ,màak-len,tomato,confirmed,MOPT dictionary,tomato,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ໝາກເລັ່ນ,màak-len,tomato,confirmed,Unicode CLDR,tomato,https://cldr.unicode.org/
 ນ້ຳມັນ,nâm-mán,oil,confirmed,Wiktionary,oil (petroleum or comestible).,https://en.wiktionary.org/wiki/ນ້ຳມັນ
@@ -367,7 +381,8 @@
 ຕົ້ມ,tôm,boil,confirmed,Wiktionary,to boil,https://en.wiktionary.org/wiki/ຕົ້ມ
 ຕົ້ມ,tôm,boil,confirmed,Preply,I boil ... (ຂ້ອຍຕົ້ມ),https://preply.com/en/blog/vegetables-in-lao/
 ຈືນ,jʉ̌ʉn,fry,unverified,Wiktionary,(transitive) to fry (in oil),https://en.wiktionary.org/wiki/ຈືນ
-ປີ້ງ,pîing,grill,unverified,MOPT dictionary,grill,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ປີ້ງ,pîing,grill,confirmed,MOPT dictionary,grill,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ປີ້ງ,pîing,grill,confirmed,Wiktionary,grill: to cook food on a grill,https://en.wiktionary.org/wiki/grill
 ຕັດ,tát,cut,confirmed,Wiktionary,to cut,https://en.wiktionary.org/wiki/ຕັດ
 ຕັດ,tát,cut,confirmed,MOPT dictionary,cut,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຕັດ,tát,cut,confirmed,Unicode CLDR,"barber,beauty,chop,cosmetology,cut,groom,hair,haircut,man,parlor,person,shears,style",https://cldr.unicode.org/
@@ -381,14 +396,16 @@
 ໂຕະ,tó,table,confirmed,Wiktionary,table,https://en.wiktionary.org/wiki/ໂຕະ
 ໂຕະ,tó,table,confirmed,MOPT dictionary,table,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ໂຕະ,tó,table,confirmed,Unicode CLDR,"ball,bat,game,paddle,ping,pingpong,pong,table,tennis",https://cldr.unicode.org/
-ເມນູ,mée-núu,menu,unverified,Android Lao UI,"""menu"" lines up in 14 of 14 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
+ເມນູ,mée-núu,menu,confirmed,Android Lao UI,"""menu"" lines up in 14 of 14 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
+ເມນູ,mée-núu,menu,confirmed,Wiktionary,menu,https://en.wiktionary.org/wiki/menu
 ສັ່ງ,sang,order,confirmed,MOPT dictionary,order,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ສັ່ງ,sang,order,confirmed,Ling,order (ຂ້ອຍຢາກສັ່ງ),https://ling-app.com/lo/ordering-food-in-lao/
 ຮັບ,hap,receive,confirmed,Wiktionary,"to obtain, get, receive",https://en.wiktionary.org/wiki/ຮັບ
 ຮັບ,hap,receive,confirmed,MOPT dictionary,receive,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຮັບ,hap,receive,confirmed,Unicode CLDR,"box,email,inbox,letter,mail,receive,tray,zero",https://cldr.unicode.org/
 ຮັບ,hap,receive,confirmed,Android Lao UI,"""receive"" lines up in 39 of 39 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
-ເອົາ,ǎo,take,unverified,NIU Spoken Lao,"to take; ""I'll have ...""",https://seasite.niu.edu/lao/laolanguage/spoken_lao/SpokenLao_Old_files_01/lesson_2_old/spoken_lao_lesson_2.htm
+ເອົາ,ǎo,take,confirmed,NIU Spoken Lao,"to take; ""I'll have ...""",https://seasite.niu.edu/lao/laolanguage/spoken_lao/SpokenLao_Old_files_01/lesson_2_old/spoken_lao_lesson_2.htm
+ເອົາ,ǎo,take,confirmed,Wiktionary,take: to get into one's hands or control,https://en.wiktionary.org/wiki/take/translations
 ຖ້ວຍ,thùai,bowl,confirmed,MOPT dictionary,bowl,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຖ້ວຍ,thùai,bowl,confirmed,Unicode CLDR,"bowl,breakfast,cereal,congee,oatmeal,porridge,spoon",https://cldr.unicode.org/
 ຈອກ,jɔ̀ɔk,glass,confirmed,Wiktionary,"glass, goblet",https://en.wiktionary.org/wiki/ຈອກ
@@ -445,7 +462,9 @@
 ມື້,mʉ̂ʉ,day,confirmed,MOPT dictionary,day,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ມື້,mʉ̂ʉ,day,confirmed,Unicode CLDR,day,https://cldr.unicode.org/
 ມື້,mʉ̂ʉ,day,confirmed,Android Lao UI,"""day"" lines up in 21 of 25 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
-ຊິ,si,will,unverified,MOPT dictionary,future tense auxiliary will,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ຊິ,si,will,confirmed,MOPT dictionary,future tense auxiliary will,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ຊິ,si,will,confirmed,Wiktionary,will: indicating future action,https://en.wiktionary.org/wiki/will
+ຊິ,si,will,confirmed,Wikipedia,marks an action in the future,https://en.wikipedia.org/wiki/Lao_grammar
 ວັນ,wán,day (in day names),confirmed,Wiktionary,day,https://en.wiktionary.org/wiki/ວັນ
 ວັນ,wán,day (in day names),confirmed,MOPT dictionary,day,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ວັນຈັນ,wán-jǎn,Monday,confirmed,Wiktionary,Monday,https://en.wiktionary.org/wiki/ວັນຈັນ
@@ -508,7 +527,8 @@
 ກາງຄືນ,kǎang-khʉ́ʉn,night,confirmed,MOPT dictionary,night,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ກາງຄືນ,kǎang-khʉ́ʉn,night,confirmed,Unicode CLDR,at night,https://cldr.unicode.org/
 ກາງຄືນ,kǎang-khʉ́ʉn,night,confirmed,Android Lao UI,"""night"" lines up in 12 of 14 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
-ຍາມໃດ,nyáam-dǎi,when,unverified,MOPT dictionary,when?,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ຍາມໃດ,nyáam-dǎi,when,confirmed,MOPT dictionary,when?,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ຍາມໃດ,nyáam-dǎi,when,confirmed,Wikipedia,which time (when),https://en.wikipedia.org/wiki/Lao_grammar
 ເວລາ,wée-láa,time,confirmed,Wiktionary,time; occasion,https://en.wiktionary.org/wiki/ເວລາ
 ເວລາ,wée-láa,time,confirmed,MOPT dictionary,time,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ເວລາ,wée-láa,time,confirmed,Unicode CLDR,"clock,time,watch",https://cldr.unicode.org/
@@ -534,7 +554,8 @@
 ນອນ,nɔ́ɔn,sleep,confirmed,MOPT dictionary,lie down,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ນອນ,nɔ́ɔn,sleep,confirmed,Unicode CLDR,"bed,bedtime,face,good,goodnight,nap,night,sleep,sleeping,tired,whatever,yawn,zzz",https://cldr.unicode.org/
 ນອນ,nɔ́ɔn,sleep,confirmed,Android Lao UI,"""sleep"" lines up in 4 of 8 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
-ອາບນ້ຳ,àap-nâm,bathe,unverified,Unicode CLDR,"bath,bathtub,person,taking,tub",https://cldr.unicode.org/
+ອາບນ້ຳ,àap-nâm,bathe,confirmed,Unicode CLDR,"bath,bathtub,person,taking,tub",https://cldr.unicode.org/
+ອາບນ້ຳ,àap-nâm,bathe,confirmed,Wiktionary,bathe: to clean oneself with water,https://en.wiktionary.org/wiki/bathe
 ຖູແຂ້ວ,thǔu-khɛ̀ɛo,brush teeth,confirmed,Unicode CLDR,"bathroom,brush,clean,dental,hygiene,teeth,toiletry,toothbrush",https://cldr.unicode.org/
 ຖູແຂ້ວ,thǔu-khɛ̀ɛo,brush teeth,confirmed,Ling,toothbrush (ແປງຖູແຂ້ວ),https://ling-app.com/blog/hygiene-in-lao/
 ທຸກມື້,thuk-mʉ̂ʉ,every day,unverified,MOPT dictionary,everyday,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
@@ -544,8 +565,10 @@
 ຕັ່ງ,tang,chair,confirmed,Wiktionary,stool; chair,https://en.wiktionary.org/wiki/ຕັ່ງ
 ຕັ່ງ,tang,chair,confirmed,MOPT dictionary,chair,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຕັ່ງ,tang,chair,confirmed,Unicode CLDR,chair,https://cldr.unicode.org/
-ເຄື່ອງນຸ່ງ,khʉang-nung,clothes,unverified,MOPT dictionary,clothing,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
-ຊັກ,sak,wash (clothes),unverified,MOPT dictionary,to wash,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ເຄື່ອງນຸ່ງ,khʉang-nung,clothes,confirmed,MOPT dictionary,clothing,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ເຄື່ອງນຸ່ງ,khʉang-nung,clothes,confirmed,Wiktionary,clothes: apparel,https://en.wiktionary.org/wiki/clothes
+ຊັກ,sak,wash (clothes),confirmed,MOPT dictionary,to wash,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ຊັກ,sak,wash (clothes),confirmed,Wiktionary,wash: to clean with water,https://en.wiktionary.org/wiki/wash
 ອະນາໄມ,a-náa-mái,clean,confirmed,MOPT dictionary,clean,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ອະນາໄມ,a-náa-mái,clean,confirmed,Unicode CLDR,"broom,cleaning,sweeping,witch",https://cldr.unicode.org/
 ອະນາໄມ,a-náa-mái,clean,confirmed,Android Lao UI,"""clean"" lines up in 3 of 4 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
@@ -630,7 +653,8 @@
 ລົດເມ,lot-mée,bus,confirmed,Wiktionary,bus,https://en.wiktionary.org/wiki/ລົດເມ
 ລົດເມ,lot-mée,bus,confirmed,MOPT dictionary,bus,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ລົດເມ,lot-mée,bus,confirmed,Unicode CLDR,bus,https://cldr.unicode.org/
-ຕຸກຕຸກ,túk-túk,tuk-tuk,unverified,Unicode CLDR,"auto,rickshaw,tuk",https://cldr.unicode.org/
+ຕຸກຕຸກ,túk-túk,tuk-tuk,confirmed,Unicode CLDR,"auto,rickshaw,tuk",https://cldr.unicode.org/
+ຕຸກຕຸກ,túk-túk,tuk-tuk,confirmed,Wiktionary,"tuk-tuk, written ຕຸກໆ with the repeat sign",https://en.wiktionary.org/wiki/tuk-tuk
 ຂີ່,khii,ride,confirmed,Wiktionary,to ride,https://en.wiktionary.org/wiki/ຂີ່
 ຂີ່,khii,ride,confirmed,MOPT dictionary,o ride,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ແນວໃດ,nɛ́ɛo-dǎi,how,confirmed,Wiktionary,how,https://en.wiktionary.org/wiki/ແນວໃດ
@@ -758,6 +782,7 @@
 ຕົກລົງ,tók-lóng,okay,confirmed,Android Lao UI,"""ok"" lines up in 1 of 3 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
 ວ່າງ,waang,free,confirmed,MOPT dictionary,free,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ວ່າງ,waang,free,confirmed,Android Lao UI,"""empty"" lines up in 11 of 15 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
-ທ່ຽວ,thiao,travel,unverified,MOPT dictionary,travel seek pleasure,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ທ່ຽວ,thiao,travel,confirmed,MOPT dictionary,travel seek pleasure,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ທ່ຽວ,thiao,travel,confirmed,Wiktionary,to travel,https://en.wiktionary.org/wiki/ທ່ຽວ
 ພ້ອມ,phɔ̂ɔm,ready,confirmed,Wiktionary,ready,https://en.wiktionary.org/wiki/ພ້ອມ
 ພ້ອມ,phɔ̂ɔm,ready,confirmed,Android Lao UI,"""ready"" lines up in 10 of 10 translated strings",https://github.com/aosp-mirror/platform_frameworks_base

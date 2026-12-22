@@ -1,6 +1,6 @@
 // Keeps the whole app on the phone so it works with no connection.
 // tools/build.py updates VERSION and precache.json whenever a file changes.
-const VERSION = '99bb96f6da8e';
+const VERSION = 'b4c82c86b116';
 const CORE = `lao-core-${VERSION}`;
 const AUDIO = 'lao-audio';
 const here = new URL('./', self.location).href;

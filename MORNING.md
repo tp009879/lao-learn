@@ -77,10 +77,11 @@ If the Lao changed, run `make-audio.bat` again. It remakes only those clips. The
 
 ## Unverified or unfinished
 
-- **37 of 310 course words** have only one source, plus 5 words in the Alphabet and Tones sections. They are tagged in the app and listed in `UNVERIFIED.md`.
+- **14 of 310 course words** have only one source, plus 2 words in the Alphabet and Tones sections. They are tagged in the app and listed in `UNVERIFIED.md`.
 - **ສະໜາມບິນ (airport):** Wiktionary gives a different tone from mine. It is marked on the unit 10 sheet.
-- **Freelang list:** not used, because it wasn't here. Read the copyright notice in your copy before using it. Git is set to leave the file out.
-- **Blocked websites:** freelang.net, wiktionary.org, kaikki.org, sealang.net, wikipedia.org and a few more, all listed in `DECISIONS.md`. I used a copy of Wiktionary's data from GitHub.
+- **ບໍ (the yes/no question word):** one source spells it ບໍ, another ບໍ່. The app uses ບໍ. Ask your Lao speaker.
+- **Freelang list:** not used. Freelang's notice doesn't allow its lists to be converted and passed on, and the entries I compared were the same as a dictionary I had already used. Git is set to leave your copy out.
+- **Blocked websites:** listed in `DECISIONS.md`. The SEAlang dictionary could not be used because its security certificate has expired.
 
 ## Choices worth checking
 

@@ -37,7 +37,7 @@
     {"id": "lotthiip", "lo": "ລົດຖີບ", "rom": "lot-thìip", "en": "bicycle", "alt": ["bike"], "pos": "noun", "pic": "bicycle", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "lotjak", "lo": "ລົດຈັກ", "rom": "lot-ják", "en": "motorbike", "alt": ["motorcycle"], "pos": "noun", "pic": "motor-scooter", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "lotmee", "lo": "ລົດເມ", "rom": "lot-mée", "en": "bus", "pos": "noun", "pic": "bus", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
-    {"id": "tuktuk", "lo": "ຕຸກຕຸກ", "rom": "túk-túk", "en": "tuk-tuk", "pos": "noun", "pic": "auto-rickshaw", "status": "unverified", "src": ["Unicode CLDR"]},
+    {"id": "tuktuk", "lo": "ຕຸກຕຸກ", "rom": "túk-túk", "en": "tuk-tuk", "pos": "noun", "pic": "auto-rickshaw", "status": "confirmed", "src": ["Unicode CLDR", "Wiktionary"]},
     {"id": "khii", "lo": "ຂີ່", "rom": "khii", "en": "ride", "alt": ["take (transport)"], "pos": "verb", "pic": "horse-racing", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
     {"id": "naeaeodai", "lo": "ແນວໃດ", "rom": "nɛ́ɛo-dǎi", "en": "how", "pos": "q", "pic": "person-shrugging", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
     {"id": "pii2", "lo": "ປີ້", "rom": "pîi", "en": "ticket", "pos": "noun", "pic": "ticket", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},

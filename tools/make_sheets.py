@@ -121,6 +121,8 @@ def unverified(c):
             f'- **All {sents} example sentences and {lines} conversation lines.** They were written for this app from the words above and common patterns.' + (f' {checked} have since been checked.' if checked else ''),
             '- **The pronunciation of whole sentences.** It is joined from the single words. In fast speech some tones soften.',
             '- **ສະໜາມບິນ (airport).** The meaning is confirmed, but Wiktionary gives a high tone on ໜາມ where this app has a low rising one.',
+            '- **ບໍ (yes/no question).** Northern Illinois University writes it ບໍ, as this app does. Wikipedia writes ບໍ່, the same as "not".',
+            '- **ຈືນ (fry).** Wiktionary has both ຈືນ and ຈຶນ. The MOPT dictionary has only ຈຶນ.',
             '- **The names of the consonants** (ກໍ ໄກ່ and so on). Schools use a few different example words.',
             '- **The grammar tips.**', '']
     with open(os.path.join(ROOT, 'UNVERIFIED.md'), 'w', encoding='utf-8', newline='\n') as f:

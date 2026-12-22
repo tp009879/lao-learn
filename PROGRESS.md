@@ -31,7 +31,7 @@ Everything in the request is built. See `MORNING.md` for how to use it.
 - [ ] Run the audio script on the Windows PC
 - [ ] Try it on a real iPhone
 - [ ] Have a Lao speaker check the review sheets
-- [ ] Read the Freelang notice and decide whether to use the list as a third source
+- [x] Read the Freelang notice (decision: not used, see `DECISIONS.md`)
 
 ## Pick up here
 

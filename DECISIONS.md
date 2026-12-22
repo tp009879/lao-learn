@@ -11,21 +11,28 @@ Choices made while building Lao Learn overnight, and why. Newest sections are at
 
 ## Freelang word list
 
-- The file was not available, so I could not read its copyright notice, and I did not use any of its data.
-- A web search shows Freelang's usual terms: free for personal use, may be passed on only unmodified, and may not be put at the disposal of the public in a changed form. The project site itself was blocked, so I could not read the exact wording. **Read the notice in your copy.**
+- Your file was not here, so I read the notice on Freelang's site: https://www.freelang.net/dictionary/dic-copyrights.php
+- Freelang labels the Lao list "Free of rights", but its general notice is stricter. It says word lists are not in the public domain, may not be converted to another format and distributed (article 11), and may not be passed to the public in a changed form without Freelang's consent (article 4). Using the list privately is fine.
+- **Decision: nothing from the list is in the app.** I only looked words up on Freelang's site to compare.
+- **It can't serve as a second source either.** I compared 31 words that both have, and Freelang's English was the same as the Lao government (MOPT) dictionary every time. It looks like the same list, so a match there proves nothing new.
 - To be safe: `.gitignore` leaves out any file with "freelang" in its name, and only the `app/` folder gets published. If you add the list to your repo folder, it stays on your computer.
 
 ## Where the Lao comes from
 
-- A word is marked **confirmed** when at least two independent sources agree on it: English Wiktionary, the Lao government (MOPT) Lao-English dictionary, Unicode CLDR, Android's Lao translation, or published Lao lessons found by web search (Omniglot, Northern Illinois University, Preply, Ling, Culture Trip).
+- A word is marked **confirmed** when at least two independent sources agree on it: English Wiktionary, the Lao government (MOPT) Lao-English dictionary, Unicode CLDR, Android's Lao translation, or Wikipedia's pages on Lao, or published Lao lessons found by web search (Omniglot, Northern Illinois University, Preply, Ling, Culture Trip).
 - Everything else is **unverified**. It is tagged in the app, in the review sheets, and listed in `UNVERIFIED.md`.
+- You allowed Wiktionary and Wikipedia at the end of the night. A second check there confirmed 23 more course words and 3 more in the Alphabet and Tones sections.
+- That check also corrected **ເດີ**. I had called it a "friendly softener", but Northern Illinois University and Wikipedia both say it adds emphasis. The first adds that you do not use it with people of higher status.
+- **ບໍ** stays unverified: Northern Illinois University spells the question word ບໍ, Wikipedia spells it ບໍ່. The app uses ບໍ, which keeps it apart from "not".
 - `data/evidence.csv` and `data/evidence-alphabet-tones.csv` show what each source says about every word.
 - **Example sentences and conversations are mine.** I built them from checked words and common patterns. No Lao speaker has checked them. That is what the review sheets are for.
 - One GitHub source (rober42539/lao-dictionary) now holds only a link to an unknown site in place of its data. I did not use it or follow the link.
 
 ### Blocked websites
 
-www.freelang.net, en.wiktionary.org, kaikki.org, www.sealang.net, en.wikipedia.org, downloads.tatoeba.org, huggingface.co, www.omniglot.com, learn.microsoft.com, ling-app.com, preply.com, seasite.niu.edu, guides.travel.sygic.com. Wiktionary's data was used through a copy on GitHub. The others were only seen as search results.
+downloads.tatoeba.org, huggingface.co, www.omniglot.com, learn.microsoft.com, ling-app.com, preply.com, seasite.niu.edu, guides.travel.sygic.com. These were only seen as search results.
+
+www.freelang.net, en.wiktionary.org, en.wikipedia.org and kaikki.org were blocked at first and opened later. www.sealang.net is allowed now, but its security certificate expired in 2024, so I did not use it.
 
 ## Course
 
