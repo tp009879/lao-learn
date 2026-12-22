@@ -1,0 +1,89 @@
+{
+  "id": 3,
+  "title": "Family",
+  "icon": "people-hugging",
+  "color": "gold",
+  "blurb": "Parents, brothers and sisters, and how to address elders",
+  "tips": [
+    {"title": "Everyone is family", "body": "Lao people call others by family words, not just \"you\". Someone a bit older than you is ອ້າຍ (older brother) or ເອື້ອຍ (older sister). Someone your parents' age is ລຸງ or ປ້າ."},
+    {"title": "Talking to elders", "body": "With elders, use a family word in place of ເຈົ້າ: ປ້າສະບາຍດີບໍ? is \"How are you, Auntie?\" Answer \"yes\" with ໂດຍ."},
+    {"title": "\"My\" goes after", "body": "Say the thing first, then ຂອງ (of), then the owner. ແມ່ຂອງຂ້ອຍ is \"mother of me\". In quick speech ຂອງ is often dropped."}
+  ],
+  "lessons": [
+    {"id": "3-1", "title": "Mom and Dad", "words": ["phawaw", "maeae", "nii", "phai", "khawawng"], "sentences": ["s03-01", "s03-02", "s03-03", "s03-04"], "talks": ["t03-01"]},
+    {"id": "3-2", "title": "Brothers and sisters", "words": ["aai", "ueai", "nawawngsaai", "nawawngsaao", "mii"], "sentences": ["s03-05", "s03-06", "s03-07"], "talks": ["t03-02"]},
+    {"id": "3-3", "title": "Talking to elders", "words": ["puu", "nyaa", "phawawthao", "maeaethao", "lung", "paa"], "sentences": ["s03-08", "s03-09", "s03-10"], "talks": ["t03-03"]},
+    {"id": "3-4", "title": "Husband, wife, kids", "words": ["phua", "mia", "luuksaai", "luuksaao", "taeaengngaan", "lae"], "sentences": ["s03-11", "s03-12", "s03-13", "s03-14"], "talks": ["t03-04"]},
+    {"id": "3-5", "title": "People I love", "words": ["khawawpkhua", "hak", "muu", "nan"], "sentences": ["s03-15", "s03-16", "s03-17", "s03-18"], "talks": ["t03-05"]}
+  ],
+  "words": [
+    {"id": "phawaw", "lo": "ພໍ່", "rom": "phɔɔ", "en": "father", "alt": ["dad"], "pos": "noun", "pic": "man", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "maeae", "lo": "ແມ່", "rom": "mɛɛ", "en": "mother", "alt": ["mom"], "pos": "noun", "pic": "woman", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "nii", "lo": "ນີ້", "rom": "nîi", "en": "this", "alt": ["here"], "pos": "pron", "pic": "backhand-index-pointing-down", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "phai", "lo": "ໃຜ", "rom": "phǎi", "en": "who", "pos": "q", "pic": "detective", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "khawawng", "lo": "ຂອງ", "rom": "khɔ̌ɔng", "en": "of", "alt": ["'s", "belonging to"], "pos": "prep", "pic": "link", "picHint": true, "note": "Links a thing to its owner.", "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
+    {"id": "aai", "lo": "ອ້າຍ", "rom": "âai", "en": "older brother", "alt": ["big brother", "elder brother"], "pos": "noun", "pic": "man-raising-hand", "picHint": true, "note": "Also a friendly way to address a man a little older than you.", "status": "confirmed", "src": ["Wiktionary", "Omniglot"]},
+    {"id": "ueai", "lo": "ເອື້ອຍ", "rom": "ʉ̂ai", "en": "older sister", "alt": ["big sister", "elder sister"], "pos": "noun", "pic": "woman-raising-hand", "picHint": true, "note": "Also a friendly way to address a woman a little older than you.", "status": "confirmed", "src": ["Omniglot", "Preply"]},
+    {"id": "nawawngsaai", "lo": "ນ້ອງຊາຍ", "rom": "nɔ̂ɔng-sáai", "en": "younger brother", "alt": ["little brother"], "pos": "noun", "pic": "boy", "picHint": true, "status": "unverified", "src": ["Omniglot"]},
+    {"id": "nawawngsaao", "lo": "ນ້ອງສາວ", "rom": "nɔ̂ɔng-sǎao", "en": "younger sister", "alt": ["little sister"], "pos": "noun", "pic": "girl", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
+    {"id": "mii", "lo": "ມີ", "rom": "míi", "en": "have", "alt": ["there is", "there are"], "pos": "verb", "pic": "handbag", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "puu", "lo": "ປູ່", "rom": "puu", "en": "grandfather (dad's side)", "alt": ["grandfather", "grandpa"], "pos": "noun", "pic": "old-man", "picHint": true, "note": "Your father's father.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Omniglot"]},
+    {"id": "nyaa", "lo": "ຍ່າ", "rom": "nyaa", "en": "grandmother (dad's side)", "alt": ["grandmother", "grandma"], "pos": "noun", "pic": "old-woman", "picHint": true, "note": "Your father's mother.", "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
+    {"id": "phawawthao", "lo": "ພໍ່ເຖົ້າ", "rom": "phɔɔ-thào", "en": "grandfather (mom's side)", "alt": ["grandfather", "grandpa"], "pos": "noun", "pic": "old-man", "picHint": true, "note": "Your mother's father. Also a respectful way to address an old man.", "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
+    {"id": "maeaethao", "lo": "ແມ່ເຖົ້າ", "rom": "mɛɛ-thào", "en": "grandmother (mom's side)", "alt": ["grandmother", "grandma"], "pos": "noun", "pic": "old-woman", "picHint": true, "note": "Your mother's mother. Also a respectful way to address an old woman.", "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
+    {"id": "lung", "lo": "ລຸງ", "rom": "lúng", "en": "uncle", "pos": "noun", "pic": "man-beard", "picHint": true, "note": "A parent's older brother, or any man your parents' age.", "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
+    {"id": "paa", "lo": "ປ້າ", "rom": "pâa", "en": "aunt", "alt": ["auntie"], "pos": "noun", "pic": "woman-curly-hair", "picHint": true, "note": "A parent's older sister, or any woman your parents' age.", "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
+    {"id": "phua", "lo": "ຜົວ", "rom": "phǔa", "en": "husband", "pos": "noun", "pic": "man-in-tuxedo", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "mia", "lo": "ເມຍ", "rom": "mía", "en": "wife", "pos": "noun", "pic": "woman-with-veil", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "luuksaai", "lo": "ລູກຊາຍ", "rom": "lûuk-sáai", "en": "son", "pos": "noun", "pic": "boy", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
+    {"id": "luuksaao", "lo": "ລູກສາວ", "rom": "lûuk-sǎao", "en": "daughter", "pos": "noun", "pic": "girl", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
+    {"id": "taeaengngaan", "lo": "ແຕ່ງງານ", "rom": "tɛɛng-ngáan", "en": "marry", "alt": ["married", "get married"], "pos": "verb", "pic": "wedding", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "lae", "lo": "ແລະ", "rom": "lɛ", "en": "and", "pos": "conj", "pic": "plus", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "khawawpkhua", "lo": "ຄອບຄົວ", "rom": "khɔ̂ɔp-khúa", "en": "family", "pos": "noun", "pic": "house-with-garden", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
+    {"id": "hak", "lo": "ຮັກ", "rom": "hak", "en": "love", "pos": "verb", "pic": "red-heart", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "muu", "lo": "ໝູ່", "rom": "muu", "en": "friend", "alt": ["friends", "buddy"], "pos": "noun", "pic": "busts-in-silhouette", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
+    {"id": "nan", "lo": "ນັ້ນ", "rom": "nân", "en": "that", "alt": ["there"], "pos": "pron", "pic": "backhand-index-pointing-right", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]}
+  ],
+  "sentences": [
+    {"id": "s03-01", "lo": "ນີ້ ແມ່ນ ໃຜ ?", "en": "Who is this?", "alt": ["Who's this?"]},
+    {"id": "s03-02", "lo": "ນີ້ ແມ່ນ ແມ່ ຂອງ ຂ້ອຍ", "en": "This is my mother.", "alt": ["This is my mom", "This is my mum"]},
+    {"id": "s03-03", "lo": "ນີ້ ແມ່ນ ພໍ່ ຂອງ ເຈົ້າ ບໍ ?", "en": "Is this your father?", "alt": ["Is this your dad?", "This is your father?"]},
+    {"id": "s03-04", "lo": "ແມ່ ຂອງ ຂ້ອຍ ເປັນ ຄູ", "en": "My mother is a teacher.", "alt": ["My mom is a teacher", "My mum is a teacher"]},
+    {"id": "s03-05", "lo": "ຂ້ອຍ ມີ ເອື້ອຍ", "en": "I have an older sister.", "alt": ["I have a big sister", "I have an elder sister"]},
+    {"id": "s03-06", "lo": "ເຈົ້າ ມີ ນ້ອງຊາຍ ບໍ ?", "en": "Do you have a younger brother?", "alt": ["Do you have a little brother?", "Do you have younger brothers?"]},
+    {"id": "s03-07", "lo": "ຂ້ອຍ ບໍ່ ມີ ອ້າຍ", "en": "I don't have an older brother.", "alt": ["I do not have an older brother", "I don't have a big brother", "I don't have an elder brother", "I have no older brother"]},
+    {"id": "s03-08", "lo": "ສະບາຍດີ / ລຸງ", "en": "Hello, Uncle.", "alt": ["Hi uncle"]},
+    {"id": "s03-09", "lo": "ປ້າ ສະບາຍດີ ບໍ ?", "en": "How are you, Auntie?", "alt": ["How are you aunt?", "Is auntie well?", "Are you well auntie?", "How is auntie?", "How is aunt?"]},
+    {"id": "s03-10", "lo": "ປູ່ ຂອງ ຂ້ອຍ ຢູ່ ປະເທດ ລາວ", "en": "My grandfather lives in Laos.", "alt": ["My grandpa lives in Laos", "My grandfather is in Laos", "My grandpa is in Laos"]},
+    {"id": "s03-11", "lo": "ເຈົ້າ ແຕ່ງງານ ແລ້ວ ບໍ ?", "en": "Are you married?", "alt": ["Are you married yet?", "Are you married already?", "Have you married?"]},
+    {"id": "s03-12", "lo": "ຂ້ອຍ ແຕ່ງງານ ແລ້ວ", "en": "I'm married.", "alt": ["I am married", "I'm already married", "I am already married"]},
+    {"id": "s03-13", "lo": "ຂ້ອຍ ມີ ລູກຊາຍ ແລະ ລູກສາວ", "en": "I have a son and a daughter.", "alt": ["I have sons and daughters", "I have a son and daughter"], "orders": ["ຂ້ອຍ ມີ ລູກສາວ ແລະ ລູກຊາຍ"]},
+    {"id": "s03-14", "lo": "ນີ້ ແມ່ນ ເມຍ ຂອງ ຂ້ອຍ", "en": "This is my wife."},
+    {"id": "s03-15", "lo": "ຂ້ອຍ ຮັກ ຄອບຄົວ ຂອງ ຂ້ອຍ", "en": "I love my family."},
+    {"id": "s03-16", "lo": "ນັ້ນ ແມ່ນ ໝູ່ ຂອງ ຂ້ອຍ", "en": "That's my friend.", "alt": ["That is my friend"]},
+    {"id": "s03-17", "lo": "ຄອບຄົວ ຂອງ ເຈົ້າ ຢູ່ ໃສ ?", "en": "Where is your family?", "alt": ["Where does your family live?", "Where's your family?"]},
+    {"id": "s03-18", "lo": "ຂ້ອຍ ຮັກ ເຈົ້າ", "en": "I love you."}
+  ],
+  "talks": [
+    {"id": "t03-01", "lines": [
+      {"who": "A", "lo": "ນີ້ ແມ່ນ ໃຜ ?", "en": "Who is this?"},
+      {"who": "B", "lo": "ນີ້ ແມ່ນ ພໍ່ ຂອງ ຂ້ອຍ", "en": "This is my father.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ມາ ຈາກ ອາເມລິກາ", "en": "I'm from America."}, {"lo": "ຂ້ອຍ ບໍ່ ໄປ", "en": "I'm not going."}]}
+    ]},
+    {"id": "t03-02", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ມີ ນ້ອງສາວ ບໍ ?", "en": "Do you have a younger sister?"},
+      {"who": "B", "lo": "ມີ / ນ້ອງສາວ ຂອງ ຂ້ອຍ ຊື່ ມະນີ", "en": "Yes. My younger sister's name is Manee.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ບໍ່ ເຂົ້າໃຈ", "en": "I don't understand."}, {"lo": "ນີ້ ແມ່ນ ພໍ່ ຂອງ ຂ້ອຍ", "en": "This is my father."}]}
+    ]},
+    {"id": "t03-03", "lines": [
+      {"who": "A", "lo": "ສະບາຍດີ ລຸງ / ສະບາຍດີ ບໍ ?", "en": "Hello, Uncle. How are you?"},
+      {"who": "B", "lo": "ສະບາຍດີ / ເຈົ້າ ເດ ?", "en": "I'm well. And you?", "ask": true, "wrong": [{"lo": "ລາກ່ອນ", "en": "Goodbye."}, {"lo": "ນີ້ ແມ່ນ ໃຜ ?", "en": "Who is this?"}]}
+    ]},
+    {"id": "t03-04", "lines": [
+      {"who": "A", "lo": "ເຈົ້າ ແຕ່ງງານ ແລ້ວ ບໍ ?", "en": "Are you married?"},
+      {"who": "B", "lo": "ແຕ່ງງານ ແລ້ວ / ນີ້ ແມ່ນ ຜົວ ຂອງ ຂ້ອຍ", "en": "Yes. This is my husband.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ຮຽນ ພາສາ ລາວ", "en": "I'm learning Lao."}, {"lo": "ຂ້ອຍ ເຮັດ ວຽກ ຢູ່ ວຽງຈັນ", "en": "I work in Vientiane."}]}
+    ]},
+    {"id": "t03-05", "lines": [
+      {"who": "A", "lo": "ຄອບຄົວ ຂອງ ເຈົ້າ ຢູ່ ໃສ ?", "en": "Where does your family live?"},
+      {"who": "B", "lo": "ຄອບຄົວ ຂອງ ຂ້ອຍ ຢູ່ ອາເມລິກາ", "en": "My family lives in America.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ຮັກ ເຈົ້າ", "en": "I love you."}, {"lo": "ຂ້ອຍ ແຕ່ງງານ ແລ້ວ", "en": "I'm married."}]}
+    ]}
+  ]
+}

@@ -8,6 +8,7 @@
 ## Units (played start to finish in the real app, with and without sound)
 - [x] 1. Greetings
 - [x] 2. About Me
+- [x] 3. Family
 
 ## Next
 - App screens, game, drive mode, offline support
