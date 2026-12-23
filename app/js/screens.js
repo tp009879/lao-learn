@@ -142,7 +142,7 @@ export function wordsScreen() {
   const { course, state } = app;
   const list = h('div.word-list');
   const count = h('p.hint', { role: 'status' });
-  const input = h('input.search', { type: 'search', placeholder: 'Search Lao, sound or English', 'aria-label': 'Search words', value: wordFilter.q, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search' });
+  const input = h('input.search', { type: 'search', placeholder: 'Search Lao or English', 'aria-label': 'Search words', value: wordFilter.q, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search' });
   const select = h('select', { 'aria-label': 'Which words to show' },
     [['all', 'All words'], ['met', 'Words I have met'], ['due', 'Ready to review'], ...(unverified().length ? [['flag', 'Unverified']] : []), ...course.units.map((u) => [`u${u.id}`, `Unit ${u.id}: ${u.title}`])].map(([v, t]) => h('option', { value: v, selected: v === wordFilter.show }, t)));
   const draw = () => {
@@ -161,7 +161,7 @@ export function wordsScreen() {
     };
     const words = [...course.words.values()].filter(hit);
     if (q) { // exact and early matches first
-      const score = (w) => (w.en.toLowerCase() === q || w.lo === q ? 0 : w.en.toLowerCase().startsWith(q) || w.lo.startsWith(q) ? 1 : 2);
+      const score = (w) => { const en = w.en.toLowerCase(); return en === q || w.lo === q ? 0 : en.startsWith(q) || w.lo.startsWith(q) ? 1 : en.includes(` ${q}`) || w.lo.includes(q) ? 2 : 3; }; // "rice" finds "sticky rice" before "price"
       words.sort((a, b) => score(a) - score(b) || a.n - b.n);
     }
     count.textContent = plural(words.length, 'word');

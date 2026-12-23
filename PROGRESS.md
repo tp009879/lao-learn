@@ -60,6 +60,15 @@ Found by reading and playing all lessons (audit 1):
 - [x] E34. With large text, the switches in Settings touched each other. They now have space between them
 - [x] E35. In the dark, the locked "Having fun" stop on the path looked empty: its black music notes were on a dark circle. They are light now
 - [x] E36. The table "Which tone will it be?" ran off the right side of every iPhone, and nothing said to swipe. It is turned on its side now and fits every screen
+- [x] E37. The vowel ເ◌າະ poked out of its square on small iPhones, and its sound sat lower than the others
+- [x] E38. In Settings, "See and export" touched the line above it
+- [x] E39. In Reading, the Practice buttons sat higher than their headings
+- [x] E40. After practicing vowels or reading, the end screen talked about letters and dots that reading does not have. Each practice now has its own words
+- [x] E41. Searching Words for "rice" showed "price" above "sticky rice". Whole words now come first
+- [x] E42. The streak message that opens by itself had no button to close it, and it said "a streak freeze" when two were used
+- [x] E43. The audit did not look at screens that are rarely seen (streak news, the end of every practice, the Drive player, the fix form, search, download notices, updates, the Home Screen guide). `npm run rare` now checks 51 of them, and it is part of every full audit
+- [x] E44. With large text, the play button of Drive mode was squashed into an egg shape
+- [x] E45. With large text, the word list broke the pronunciation into ragged pieces next to the word, and the search hint was cut off
 
 ## 3. Tools for the audits
 
@@ -231,3 +240,4 @@ Three in a row have to find nothing new.
 | 3 | 2026-12-23 | iPhone 14, dark. Automatic checks: nothing. All 72 lessons and quizzes read, all pictures looked at: no wrong answers or repeats, 3 small layout problems (E30 to E32) | All fixed |
 | 4 | 2026-12-23 | Large text, light. All 72 lessons and quizzes read, all pictures looked at: no wrong answers or repeats, 2 small layout problems (E33, E34) | All fixed |
 | 5 | 2026-12-23 | Largest iPhone, dark. All 72 lessons and quizzes read, all pictures looked at: no wrong answers or repeats, 2 problems with how things look (E35, E36) | All fixed |
+| 6 | 2026-12-23 | iPhone SE, dark, pages looked at in full size, and 51 rare screens for the first time. All 72 lessons and quizzes read: no wrong answers or repeats, 8 small problems (E37 to E42, E44, E45) | All fixed |

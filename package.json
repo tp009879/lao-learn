@@ -10,6 +10,7 @@
     "tour": "node tests/tour.mjs",
     "audit:full": "sh tests/full-audit.sh",
     "kinds": "node tests/kinds.mjs",
+    "rare": "node tests/rare.mjs",
     "clips": "node tests/clips.mjs",
     "audit": "node tests/audit.mjs",
     "build": "python3 tools/build.py",

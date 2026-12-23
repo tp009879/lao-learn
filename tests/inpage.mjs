@@ -21,6 +21,7 @@ export const helpers = () => {
     }
     if (document.documentElement.dataset.theme === 'dark') for (const el of $$('.pic.inky', root)) if (shown(el) && !el.closest('.unit, .got') && !getComputedStyle(el).filter.includes('invert')) bad.push('a black picture on a dark color');
     for (const el of $$('.guide .xang, .stop, .opt-pic, .xang.huge', root)) if (shown(el)) { const r = el.getBoundingClientRect(); if (r.left < -1 || r.right > wide + 1) bad.push(`a picture is cut off by the edge of the screen: ${el.className.baseVal ?? el.className}`); }
+    for (const el of $$('.round, .mic, .drive-play, .stop:not(.quiz)', root)) if (shown(el)) { const r = el.getBoundingClientRect(); if (Math.abs(r.width - r.height) > 2) bad.push(`a round button is squashed (${Math.round(r.width)} x ${Math.round(r.height)}): ${el.className}`); }
     for (const el of $$('.switch', root)) if (shown(el)) { const t = el.nextElementSibling; const last = [...el.querySelectorAll('small, b')].at(-1); if (t?.matches('.switch') && last && t.querySelector('b, span').getBoundingClientRect().top - last.getBoundingClientRect().bottom < 6) bad.push(`no space under: ${text(el)}`); }
     const leaves = $$('*', root).filter((el) => shown(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
     const box = new Map();
@@ -30,7 +31,7 @@ export const helpers = () => {
       if (cs.overflow !== 'visible' && el.scrollWidth > el.clientWidth + 1) bad.push(`text is cut off: ${text(el).slice(0, 40)}`);
       if (parseFloat(cs.fontSize) < 11.5 && !el.closest('svg')) bad.push(`tiny text (${cs.fontSize}): ${text(el).slice(0, 40)}`);
       if (el.matches('[lang=lo]') || el.closest('[lang=lo]')) if (parseFloat(cs.fontSize) < 17) bad.push(`tiny Lao text (${cs.fontSize}): ${text(el)}`);
-      const p = el.closest('.opt, .tile, .pair, .btn, .bubble, .say'); if (p) { const q = p.getBoundingClientRect(); if (r.left < q.left - 1 || r.right > q.right + 1 || r.top < q.top - 3 || r.bottom > q.bottom + 3) bad.push(`text spills out of its box: ${text(el).slice(0, 40)}`); }
+      const p = el.closest('.opt, .tile, .pair, .btn, .bubble, .say, .letter, .cell, .read, .chip, .stat'); if (p) { const q = p.getBoundingClientRect(); if (r.left < q.left - 1 || r.right > q.right + 1 || r.top < q.top - 3 || r.bottom > q.bottom + 3) bad.push(`text spills out of its box: ${text(el).slice(0, 40)}`); }
     }
     for (let i = 0; i < leaves.length; i++) for (let j = i + 1; j < leaves.length; j++) {
       const x = leaves[i]; const y = leaves[j]; const p = box.get(x); const q = box.get(y); const w = Math.min(p.right, q.right) - Math.max(p.left, q.left); const hh = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);

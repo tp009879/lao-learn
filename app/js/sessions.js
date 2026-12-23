@@ -79,7 +79,11 @@ const KINDS = {
       id: `letters:${kind}`, title: 'Letters',
       onfinish: (r, ses) => {
         for (const e of ses.list) if (!ses.missed.has(e.lo)) app.state.letters[e.lo] = (app.state.letters[e.lo] || 0) + 1;
-        endScreen(ses, r, { xp: 8, title: kind === 'reading' ? 'You can read that' : 'Letters done', sub: 'Each letter you get right earns a dot on the chart.' });
+        endScreen(ses, r, { xp: 8, ...{
+          consonants: { title: 'Letters done', sub: 'Each letter you get right earns a dot on the chart.' },
+          vowels: { title: 'Vowels done', sub: 'Each vowel you get right earns a dot on the chart.' },
+          reading: { title: 'You can read that', sub: 'Reading gets easier a few words at a time.' },
+        }[kind] });
       },
     };
   },

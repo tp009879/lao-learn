@@ -134,8 +134,9 @@ async function boot() {
   app.offline.start();
 }
 function streakNews(c, onclose) {
-  if (c.type === 'frozen') sheet(h('div.ask', art('happy', 'mid'), icon('snow', 'blue big'), h('h2', 'Your streak is safe'), h('p', `A streak freeze covered ${c.days === 1 ? 'the day' : `the ${c.days} days`} you missed. You are still on ${app.state.streak.count}.`)), { label: 'Streak freeze used', onclose });
-  else sheet(h('div.ask', art('sad', 'mid'), h('h2', 'Your streak ended'), h('p', `You made it to ${c.days} days. Everything you learned is still here, so today can be day one.`)), { label: 'Streak ended', onclose });
+  const okay = h('button.btn', { onclick: () => s.close() }, 'Okay');
+  const s = c.type === 'frozen' ? sheet(h('div.ask', art('happy', 'mid'), icon('snow', 'blue big'), h('h2', 'Your streak is safe'), h('p', `${c.days === 1 ? 'A streak freeze covered the day' : `${c.days} streak freezes covered the ${c.days} days`} you missed. You are still on ${app.state.streak.count}.`), okay), { label: 'Streak freeze used', onclose })
+    : sheet(h('div.ask', art('sad', 'mid'), h('h2', 'Your streak ended'), h('p', `You made it to ${c.days} days. Everything you learned is still here, so today can be day one.`), okay), { label: 'Streak ended', onclose });
 }
 
 if (query.has('test')) {
