@@ -25,6 +25,9 @@ const sample = (arr, n, r) => shuffle(arr, r).slice(0, n);
 // English words that could sneak a second correct answer into a tile bank
 const SMALL_WORDS = new Set(("i i'm i'll i've i'd am is are was were be been being a an the it it's its not don't doesn't didn't isn't aren't won't can't do does did to of in at on for very really so too will would my your you you're he she we they this that that's these those there there's here and or but if please have has had with by from as some any yes no okay ok now then up out off down one already yet also go going get").split(' '));
 
+/** Two exercises with the same name ask the same thing. */
+const question = (e) => [e.type, e.dir, e.word, e.sentence, e.talk, e.at, e.target].join('/');
+
 /** Exercises that need sound. Everything else works in silence. */
 export const AUDIO_TYPES = new Set(['listen', 'listenS', 'speak', 'tone']);
 
@@ -214,6 +217,12 @@ export class Generator {
     };
   }
 
+  /** Say a line from a conversation. */
+  speakLine(talk, at) {
+    const l = talk.lines[at];
+    return this.audio(l.lo) ? { type: 'speak', lo: l.lo, en: l.en, talk: talk.id, at, focus: this.focus(l) } : null;
+  }
+
   focus(s) {
     return [...new Set(wordsOf(s.lo).map((t) => this.c.byLao.get(t)?.id).filter(Boolean))];
   }
@@ -237,9 +246,10 @@ export class Generator {
     const old = pool.filter((w) => !L.words.includes(w.id));
     const due = reviewIds.map((id) => c.words.get(id)).filter((w) => w && old.includes(w));
     const reviewWords = [...due, ...shuffle(old.filter((w) => !due.includes(w)), this.r)];
-    // the very first lesson has few words, so borrow the unit's words as wrong options
+    // the very first lesson has few words, so the unit's other words help out when there are not enough wrong options
     const wide = pool.length >= 8 ? pool : c.unit(L.unit).words;
     const wideS = sentPool.length >= 4 ? sentPool : c.unit(L.unit).sentences;
+    const either = (f) => () => f(pool) || f(wide);
 
     const out = [];
     const push = (...tries) => {
@@ -247,42 +257,54 @@ export class Generator {
       return false;
     };
 
-    // 1. Meet the words two or three at a time, checking each batch straight away
+    // 1. Meet the words two or three at a time, checking each batch straight away.
+    // The wrong options are words that were already on screen, as long as there are enough of them.
     const batches = [];
     for (let i = 0; i < news.length; i += 3) batches.push(news.slice(i, i + 3));
     if (batches.length > 1 && batches.at(-1).length === 1) batches.at(-2).push(...batches.pop());
-    news.forEach((w, i) => { w._k = i; });
+    const met = old.slice();
+    let k = 0;
     for (const batch of batches) {
-      for (const w of batch) out.push({ type: 'card', word: w.id, focus: [] });
+      for (const w of batch) { out.push({ type: 'card', word: w.id, focus: [] }); met.push(w); }
       for (const w of batch) {
-        const styles = [
-          () => this.pic(w, wide),
-          () => this.listen(w, wide),
-          () => this.pick(w, wide, 'en'),
-          () => this.pick(w, wide, 'lo'),
-        ];
-        const k = w._k % 4;
-        push(...styles.slice(k), ...styles.slice(0, k));
+        const styles = [met, wide].map((from) => [
+          () => this.pic(w, from),
+          () => this.listen(w, from),
+          () => this.pick(w, from, 'en'),
+          () => this.pick(w, from, 'lo'),
+        ]).flatMap((x) => [...x.slice(k % 4), ...x.slice(0, k % 4)]);
+        push(...styles);
+        k++;
       }
     }
-    news.forEach((w) => { delete w._k; });
 
-    // 2. Use them in sentences
-    const S = shuffle(sents, this.r);
-    const s = (i) => S[i % S.length];
-    const newIds = L.words;
+    // 2. Use them in sentences. Each step takes the sentence that was used least, and never the one just seen.
+    const used = new Map(shuffle(sents, this.r).map((s) => [s, 0]));
+    let last = null;
+    const next = (...makers) => {
+      const order = [...used.keys()].filter((s) => s !== last).sort((a, b) => used.get(a) - used.get(b));
+      for (const make of makers) for (const s of order) {
+        const e = make(s);
+        if (e && !out.some((x) => question(x) === question(e))) { used.set(s, used.get(s) + 1); last = s; out.push(e); return true; }
+      }
+      return false;
+    };
+    const say = (s) => this.speak(s, true);
     push(() => this.pairs([...shuffle(news, this.r), ...reviewWords]));
-    push(() => this.blank(s(0), wide, newIds), () => this.blank(s(1), wide, newIds));
-    push(() => this.toEnglish(s(1), wideS), () => this.toEnglish(s(0), wideS));
-    push(() => this.build(s(2), wide), () => this.build(s(0), wide));
+    next((s) => either((p) => this.blank(s, p, L.words))());
+    next(say);
+    next((s) => this.toEnglish(s, wideS));
+    next((s) => either((p) => this.build(s, p))());
     for (const t of talks) {
       const asks = t.lines.map((l, i) => (l.ask ? i : -1)).filter((i) => i >= 0);
       for (const at of asks) push(() => this.convo(t, at));
+      // then it is your turn to say it
+      if (t === talks.at(-1) && asks.length) push(() => this.speakLine(t, asks[Math.floor(this.r() * asks.length)]));
     }
-    push(() => this.listenS(s(0), wideS), () => this.pickS(s(0), wideS));
+    next((s) => this.listenS(s, wideS), (s) => this.pickS(s, wideS));
     push(() => this.tone(L.unit));
-    push(() => this.build(s(3), wide), () => this.build(s(1), wide));
-    push(() => this.speak(s(1), true), () => this.toEnglish(s(2), wideS), () => this.pickS(s(2), wideS));
+    next((s) => either((p) => this.build(s, p))());
+    next(say, (s) => this.toEnglish(s, wideS), (s) => this.pickS(s, wideS));
 
     // 3. Bring back something older
     if (before.length) push(() => this.build(sample(before, 1, this.r)[0], pool), () => this.pickS(sample(before, 1, this.r)[0], sentPool));
@@ -294,7 +316,7 @@ export class Generator {
   /** Keep every session between min and max scored exercises. */
   fit(list, min, max, { wide, wideS, sents, news }) {
     const scored = () => list.filter((e) => e.type !== 'card');
-    const drop = ['pick', 'toneRead', 'pickS', 'blank', 'build', 'pic', 'listen'];
+    const drop = ['pick', 'toneRead', 'pickS', 'pic', 'listen', 'blank', 'build'];
     const covered = (skip) => new Set(scored().filter((e) => e !== skip).flatMap((e) => e.focus));
     const need = new Set(news.map((w) => w.id));
     for (const type of drop) {
@@ -304,11 +326,12 @@ export class Generator {
         list.splice(at, 1);
       }
     }
+    const fresh = (e) => e && !list.some((x) => question(x) === question(e)) && (!e.sentence || e.sentence !== list.at(-1).sentence) && (!e.word || e.word !== list.at(-1).word);
     let guard = 0;
-    while (scored().length < min && guard++ < 40) {
+    while (scored().length < min && guard++ < 60) {
       const w = news[guard % news.length];
       const s = sents[guard % sents.length];
-      const e = guard % 2 ? this.pick(w, wide, guard % 4 === 1 ? 'en' : 'lo') : (this.build(s, wide) || this.toEnglish(s, wideS));
+      const e = (guard % 2 ? [() => this.pick(w, wide, 'en'), () => this.pick(w, wide, 'lo')] : [() => this.build(s, wide), () => this.toEnglish(s, wideS), () => this.pickS(s, wideS)]).map((f) => f()).find(fresh);
       if (e) list.push(e);
     }
     return list;

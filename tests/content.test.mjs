@@ -76,6 +76,32 @@ for (const u of c.units.slice(1)) {
   const older = new Set(u.sentences.flatMap((s) => wordsOf(s.lo)).filter((x) => !mine.has(x) && !c.names[x]));
   t.ok(older.size >= (u.id === 2 ? 5 : 8), `unit ${u.id} reuses earlier words (${older.size})`);
 }
+// every word is backed by a dictionary, has a checked tone, and is used at least once after it is taught
+const table = async (name) => {
+  const rows = []; let row = ['']; let q = false;
+  for (const ch of (await readFile(new URL(`../data/${name}`, import.meta.url), 'utf8')).replace(/^\uFEFF/, '')) {
+    if (ch === '"') q = !q; else if (q) row[row.length - 1] += ch; else if (ch === ',') row.push(''); else if (ch === '\n') { rows.push(row); row = ['']; } else if (ch !== '\r') row[row.length - 1] += ch;
+  }
+  return rows.slice(1);
+};
+const DICTIONARIES = new Set(['Wiktionary', 'MOPT dictionary', 'SEAlang']);
+const evidence = [...await table('evidence.csv'), ...await table('evidence-alphabet-tones.csv')];
+const tones = new Map((await table('tones.csv')).map((r) => [r[0], r]));
+const lines = await table('sentences.csv');
+const TONES = { '\u0301': 'high rising', '\u030c': 'low rising', '\u0302': 'high falling', '\u0300': 'low falling' };
+const tonesOf = (rom) => rom.split(/[-\s]/).map((x) => TONES[x.normalize('NFD').match(/[\u0300-\u0302\u030c]/)?.[0]] || 'mid').join(', ');
+const used = new Set([...[...c.sentences.values()], ...[...c.talks.values()].flatMap((k) => k.lines)].flatMap((x) => wordsOf(x.lo)));
+const everyWord = new Map([...c.words.values()].map((w) => [w.lo, w]));
+for (const x of [...c.alphabet.consonants, ...c.alphabet.vowels, ...(c.alphabet.clusters || [])]) if (x.word) everyWord.set(x.word.lo, x.word);
+for (const w of [...c.alphabet.reading, ...c.tones.sets.flatMap((s) => s.words)]) everyWord.set(w.lo, w);
+for (const w of everyWord.values()) {
+  if (w.src.includes('Your review')) continue; // corrected by a person, who knows better than a dictionary
+  t.ok(w.src.some((s) => DICTIONARIES.has(s)), `${w.lo} is in a dictionary`);
+  t.ok(w.src.every((s) => evidence.some((r) => r[0] === w.lo && r[4] === s && r[5] && r[6])), `${w.lo}: what each source says is written down`);
+  t.ok(tones.get(w.lo)?.[3] === tonesOf(w.rom), `${w.lo}: the tones of ${w.rom} are the ones in data/tones.csv (${tones.get(w.lo)?.[3]})`);
+}
+for (const w of c.words.values()) t.ok(used.has(w.lo), `${w.lo} (${w.en}) is used in a sentence or conversation`);
+for (const s of c.sentences.values()) t.ok(s.checked || lines.some((r) => r[0] === s.id && r[1].replace(/\s/g, '') === s.lo.replace(/[\s/]/g, '')), `${s.id} is in data/sentences.csv`);
 // two different sentences must not share the same Lao
 const seen = new Map();
 for (const s of c.sentences.values()) {

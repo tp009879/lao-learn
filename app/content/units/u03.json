@@ -12,7 +12,7 @@
   "lessons": [
     {"id": "3-1", "title": "Mom and Dad", "words": ["phawaw", "maeae", "nii", "phai", "khawawng"], "sentences": ["s03-01", "s03-02", "s03-03", "s03-04"], "talks": ["t03-01"]},
     {"id": "3-2", "title": "Brothers and sisters", "words": ["aai", "ueai", "nawawngsaai", "nawawngsaao", "mii"], "sentences": ["s03-05", "s03-06", "s03-07"], "talks": ["t03-02"]},
-    {"id": "3-3", "title": "Talking to elders", "words": ["puu", "nyaa", "phawawthao", "maeaethao", "lung", "paa"], "sentences": ["s03-08", "s03-09", "s03-10"], "talks": ["t03-03"]},
+    {"id": "3-3", "title": "Talking to elders", "words": ["puu", "nyaa", "phawawthao", "maeaethao", "lung", "paa"], "sentences": ["s03-08", "s03-09", "s03-10", "s03-19", "s03-20", "s03-21"], "talks": ["t03-03"]},
     {"id": "3-4", "title": "Husband, wife, kids", "words": ["phua", "mia", "luuksaai", "luuksaao", "taeaengngaan", "lae"], "sentences": ["s03-11", "s03-12", "s03-13", "s03-14"], "talks": ["t03-04"]},
     {"id": "3-5", "title": "People I love", "words": ["khawawpkhua", "hak", "muu", "nan"], "sentences": ["s03-15", "s03-16", "s03-17", "s03-18"], "talks": ["t03-05"]}
   ],
@@ -23,7 +23,7 @@
     {"id": "phai", "lo": "ໃຜ", "rom": "phǎi", "en": "who", "pos": "q", "pic": "detective", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
     {"id": "khawawng", "lo": "ຂອງ", "rom": "khɔ̌ɔng", "en": "of", "alt": ["'s", "belonging to"], "pos": "prep", "pic": "link", "picHint": true, "note": "Links a thing to its owner.", "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
     {"id": "aai", "lo": "ອ້າຍ", "rom": "âai", "en": "older brother", "alt": ["big brother", "elder brother"], "pos": "noun", "pic": "man-raising-hand", "picHint": true, "note": "Also a friendly way to address a man a little older than you.", "status": "confirmed", "src": ["Wiktionary", "Omniglot"]},
-    {"id": "ueai", "lo": "ເອື້ອຍ", "rom": "ʉ̂ai", "en": "older sister", "alt": ["big sister", "elder sister"], "pos": "noun", "pic": "woman-raising-hand", "picHint": true, "note": "Also a friendly way to address a woman a little older than you.", "status": "confirmed", "src": ["Omniglot", "Preply"]},
+    {"id": "ueai", "lo": "ເອື້ອຍ", "rom": "ʉ̂ai", "en": "older sister", "alt": ["big sister", "elder sister"], "pos": "noun", "pic": "woman-raising-hand", "picHint": true, "note": "Also a friendly way to address a woman a little older than you.", "status": "confirmed", "src": ["Omniglot", "Preply", "SEAlang"]},
     {"id": "nawawngsaai", "lo": "ນ້ອງຊາຍ", "rom": "nɔ̂ɔng-sáai", "en": "younger brother", "alt": ["little brother"], "pos": "noun", "pic": "boy", "picHint": true, "status": "confirmed", "src": ["Omniglot", "Wiktionary"]},
     {"id": "nawawngsaao", "lo": "ນ້ອງສາວ", "rom": "nɔ̂ɔng-sǎao", "en": "younger sister", "alt": ["little sister"], "pos": "noun", "pic": "girl", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
     {"id": "mii", "lo": "ມີ", "rom": "míi", "en": "have", "alt": ["there is", "there are"], "pos": "verb", "pic": "handbag", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
@@ -62,7 +62,10 @@
     {"id": "s03-15", "lo": "ຂ້ອຍ ຮັກ ຄອບຄົວ ຂອງ ຂ້ອຍ", "en": "I love my family."},
     {"id": "s03-16", "lo": "ນັ້ນ ແມ່ນ ໝູ່ ຂອງ ຂ້ອຍ", "en": "That's my friend.", "alt": ["That is my friend"]},
     {"id": "s03-17", "lo": "ຄອບຄົວ ຂອງ ເຈົ້າ ຢູ່ ໃສ ?", "en": "Where is your family?", "alt": ["Where does your family live?", "Where's your family?"]},
-    {"id": "s03-18", "lo": "ຂ້ອຍ ຮັກ ເຈົ້າ", "en": "I love you."}
+    {"id": "s03-18", "lo": "ຂ້ອຍ ຮັກ ເຈົ້າ", "en": "I love you."},
+    {"id": "s03-19", "lo": "ນີ້ ແມ່ນ ຍ່າ ຂອງ ຂ້ອຍ", "en": "This is my grandmother.", "alt": ["This is my grandma", "This is my dad's mother", "This is my father's mother"]},
+    {"id": "s03-20", "lo": "ພໍ່ເຖົ້າ ຂອງ ຂ້ອຍ ຢູ່ ລາວ", "en": "My grandfather is in Laos.", "alt": ["My grandpa is in Laos", "My grandfather lives in Laos", "My grandpa lives in Laos"]},
+    {"id": "s03-21", "lo": "ແມ່ເຖົ້າ ຂອງ ຂ້ອຍ ສະບາຍດີ", "en": "My grandmother is fine.", "alt": ["My grandma is fine", "My grandmother is well", "My grandma is well", "My grandmother is doing well"]}
   ],
   "talks": [
     {"id": "t03-01", "lines": [

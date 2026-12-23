@@ -19,7 +19,7 @@
   "words": [
     {"id": "sueue", "lo": "ຊື່", "rom": "sʉʉ", "en": "name", "alt": ["be named", "be called"], "pos": "noun", "pic": "name-badge", "note": "Also works as a verb: \"to be named\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "nyang", "lo": "ຫຍັງ", "rom": "nyǎng", "en": "what", "pos": "q", "pic": "red-question-mark", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
-    {"id": "dee", "lo": "ເດ", "rom": "děe", "en": "and …? / what about …?", "alt": ["what about", "and you"], "pos": "part", "pic": "speech-balloon", "picHint": true, "note": "Bounces the question back: ເຈົ້າເດ? is \"And you?\"", "status": "confirmed", "src": ["NIU Spoken Lao", "Wikipedia"]},
+    {"id": "dee", "lo": "ເດ", "rom": "děe", "en": "and …? / what about …?", "alt": ["what about", "and you"], "pos": "part", "pic": "speech-balloon", "picHint": true, "note": "Bounces the question back: ເຈົ້າເດ? is \"And you?\"", "status": "confirmed", "src": ["NIU Spoken Lao", "Wikipedia", "SEAlang", "Tatoeba"]},
     {"id": "maa", "lo": "ມາ", "rom": "máa", "en": "come", "pos": "verb", "pic": "backhand-index-pointing-down", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "jaak", "lo": "ຈາກ", "rom": "jàak", "en": "from", "pos": "prep", "pic": "outbox-tray", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
     {"id": "sai", "lo": "ໃສ", "rom": "sǎi", "en": "where", "pos": "q", "pic": "compass", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Wikipedia"]},

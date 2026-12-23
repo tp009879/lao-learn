@@ -12,9 +12,9 @@
   "lessons": [
     {"id": "4-1", "title": "One to five", "words": ["nueng", "sawawng", "saam", "sii", "haa", "luuk"], "sentences": ["s04-01", "s04-02", "s04-03"], "talks": ["t04-01"]},
     {"id": "4-2", "title": "Six to ten", "words": ["hok", "jet", "paeaet", "kao", "sip"], "sentences": ["s04-04", "s04-05", "s04-06", "s04-07"], "talks": ["t04-02"]},
-    {"id": "4-3", "title": "Big numbers", "words": ["suun", "et", "saao", "hawawi", "phan"], "sentences": ["s04-08", "s04-09", "s04-10", "s04-11", "s04-12", "s04-13"], "talks": ["t04-03"]},
+    {"id": "4-3", "title": "Big numbers", "words": ["suun", "et", "saao", "hawawi", "phan"], "sentences": ["s04-08", "s04-09", "s04-10", "s04-11", "s04-12", "s04-13", "s04-22"], "talks": ["t04-03"]},
     {"id": "4-4", "title": "How much is it?", "words": ["thaodai", "laakhaa", "kiip", "ngoen", "an"], "sentences": ["s04-14", "s04-15", "s04-16", "s04-17"], "talks": ["t04-04"]},
-    {"id": "4-5", "title": "Buying and bargaining", "words": ["phaeaeng", "thueuek", "sueue2", "khaai", "dai", "lut"], "sentences": ["s04-18", "s04-19", "s04-20", "s04-21"], "talks": ["t04-05"]}
+    {"id": "4-5", "title": "Buying and bargaining", "words": ["phaeaeng", "thueuek", "sueue2", "khaai", "dai", "lut"], "sentences": ["s04-18", "s04-19", "s04-20", "s04-21", "s04-23"], "talks": ["t04-05"]}
   ],
   "words": [
     {"id": "nueng", "lo": "ໜຶ່ງ", "rom": "nʉng", "en": "one", "alt": ["1"], "pos": "num", "pic": "keycap-1", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
@@ -43,7 +43,7 @@
     {"id": "sueue2", "lo": "ຊື້", "rom": "sʉ̂ʉ", "en": "buy", "pos": "verb", "pic": "shopping-cart", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
     {"id": "khaai", "lo": "ຂາຍ", "rom": "khǎai", "en": "sell", "pos": "verb", "pic": "convenience-store", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
     {"id": "dai", "lo": "ໄດ້", "rom": "dâi", "en": "can", "alt": ["able to", "get", "okay"], "pos": "verb", "pic": "flexed-biceps", "picHint": true, "note": "After a verb it means \"can\".", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
-    {"id": "lut", "lo": "ຫຼຸດ", "rom": "lút", "en": "lower (the price)", "alt": ["reduce", "discount", "lower"], "pos": "verb", "pic": "down-arrow", "picHint": true, "status": "confirmed", "src": ["Android Lao UI", "Ling"]}
+    {"id": "lut", "lo": "ຫຼຸດ", "rom": "lút", "en": "lower (the price)", "alt": ["reduce", "discount", "lower"], "pos": "verb", "pic": "down-arrow", "picHint": true, "status": "confirmed", "src": ["Android Lao UI", "Ling", "SEAlang", "Tatoeba"]}
   ],
   "sentences": [
     {"id": "s04-01", "lo": "ໜຶ່ງ ສອງ ສາມ", "en": "one, two, three", "alt": ["1 2 3"]},
@@ -66,7 +66,9 @@
     {"id": "s04-18", "lo": "ແພງ ຫຼາຍ", "en": "Very expensive!", "alt": ["It's very expensive", "It is very expensive", "So expensive", "Too expensive"]},
     {"id": "s04-19", "lo": "ຫຼຸດ ໄດ້ ບໍ ?", "en": "Can you lower the price?", "alt": ["Can you give a discount?", "Can you reduce the price?", "Can you reduce it?", "Can you lower it?"]},
     {"id": "s04-20", "lo": "ຂ້ອຍ ຊື້ ອັນ ນີ້", "en": "I'll buy this one.", "alt": ["I buy this one", "I will buy this one", "I'll buy this", "I will buy this", "I'm buying this one"]},
-    {"id": "s04-21", "lo": "ອັນ ນັ້ນ ຖືກ ຫຼາຍ", "en": "That one is very cheap.", "alt": ["That is very cheap", "That's very cheap", "That one's very cheap"]}
+    {"id": "s04-21", "lo": "ອັນ ນັ້ນ ຖືກ ຫຼາຍ", "en": "That one is very cheap.", "alt": ["That is very cheap", "That's very cheap", "That one's very cheap"]},
+    {"id": "s04-22", "lo": "ສູນ ໜຶ່ງ ສອງ", "en": "zero, one, two"},
+    {"id": "s04-23", "lo": "ເຈົ້າ ຂາຍ ຫຍັງ ?", "en": "What do you sell?", "alt": ["What are you selling?"]}
   ],
   "talks": [
     {"id": "t04-01", "lines": [

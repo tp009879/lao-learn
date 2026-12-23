@@ -12,15 +12,19 @@ How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run au
 
 ## 2. The Lao
 
-- [ ] C1. Every word has script, pronunciation, English, tone and a dictionary source. 17 course words have only lessons or websites as a source
-- [ ] C2. Look for a second source for the 16 words that have one
-- [ ] C3. Compare all example sentences and conversation lines with real Lao text, and log the ones that can't be backed up
-- [ ] C4. Words that are taught but never used in a sentence or conversation
-- [ ] C5. A test that keeps all of this true
+- [x] C1. Every word has script, pronunciation, English, tone and a dictionary source. 17 course words have only lessons or websites as a source
+- [x] C2. Look for a second source for the 16 words that have one
+- [x] C3. Compare all example sentences and conversation lines with real Lao text, and log the ones that can't be backed up
+- [x] C4. Words that are taught but never used in a sentence or conversation
+- [x] C5. A test that keeps all of this true
+- [x] C6. Lessons ask you to speak only once. Now three times: two sentences and your line in the conversation
+- [x] C7. A sentence could come up four times in one lesson, or twice in a row
+- [x] C8. The first questions in a lesson offered words you had not seen yet
+- [x] C9. "I can't speak now" had to be tapped every time. Now once per lesson
 
 ## 3. Tools for the audits
 
-- [ ] D1. An audit that plays every lesson at iPhone size with the real clips and looks for wrong answers, repeats, dead buttons and layout problems, and writes down every question for reading
+- [x] D1. An audit that plays every lesson at iPhone size with the real clips and looks for wrong answers, repeats, dead buttons and layout problems, and writes down every question for reading
 
 ## 4. Units and lessons (words, sentences, answers, sound and look checked)
 
@@ -30,7 +34,7 @@ How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run au
 - [ ] 1-1 Hello! (5 words, 3 sentences, 1 conversation)
 - [ ] 1-2 Yes, no, good (4 words, 4 sentences, 1 conversation)
 - [ ] 1-3 Good manners (4 words, 3 sentences, 2 conversations)
-- [ ] 1-4 Goodbye (5 words, 4 sentences, 1 conversation)
+- [ ] 1-4 Goodbye (5 words, 5 sentences, 1 conversation)
 - [ ] 1-5 Nice to meet you (7 words, 4 sentences, 1 conversation)
 - [ ] 1-q Unit quiz
 - [ ] Grammar tips
@@ -49,7 +53,7 @@ How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run au
 
 - [ ] 3-1 Mom and Dad (5 words, 4 sentences, 1 conversation)
 - [ ] 3-2 Brothers and sisters (5 words, 3 sentences, 1 conversation)
-- [ ] 3-3 Talking to elders (6 words, 3 sentences, 1 conversation)
+- [ ] 3-3 Talking to elders (6 words, 6 sentences, 1 conversation)
 - [ ] 3-4 Husband, wife, kids (6 words, 4 sentences, 1 conversation)
 - [ ] 3-5 People I love (4 words, 4 sentences, 1 conversation)
 - [ ] 3-q Unit quiz
@@ -59,9 +63,9 @@ How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run au
 
 - [ ] 4-1 One to five (6 words, 3 sentences, 1 conversation)
 - [ ] 4-2 Six to ten (5 words, 4 sentences, 1 conversation)
-- [ ] 4-3 Big numbers (5 words, 6 sentences, 1 conversation)
+- [ ] 4-3 Big numbers (5 words, 7 sentences, 1 conversation)
 - [ ] 4-4 How much is it? (5 words, 4 sentences, 1 conversation)
-- [ ] 4-5 Buying and bargaining (6 words, 4 sentences, 1 conversation)
+- [ ] 4-5 Buying and bargaining (6 words, 5 sentences, 1 conversation)
 - [ ] 4-q Unit quiz
 - [ ] Grammar tips
 
@@ -70,7 +74,7 @@ How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run au
 - [ ] 5-1 Rice and water (5 words, 3 sentences, 1 conversation)
 - [ ] 5-2 Meat, fish, vegetables (6 words, 4 sentences, 1 conversation)
 - [ ] 5-3 Hungry or full? (4 words, 4 sentences, 1 conversation)
-- [ ] 5-4 How does it taste? (6 words, 4 sentences, 1 conversation)
+- [ ] 5-4 How does it taste? (6 words, 5 sentences, 1 conversation)
 - [ ] 5-5 Favorite dishes (5 words, 4 sentences, 1 conversation)
 - [ ] 5-q Unit quiz
 - [ ] Grammar tips
@@ -78,17 +82,17 @@ How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run au
 ### Unit 6. Kitchen
 
 - [ ] 6-1 On the counter (6 words, 4 sentences, 1 conversation)
-- [ ] 6-2 Hot! Careful! (5 words, 4 sentences, 1 conversation)
+- [ ] 6-2 Hot! Careful! (5 words, 5 sentences, 1 conversation)
 - [ ] 6-3 Add some flavor (6 words, 4 sentences, 1 conversation)
 - [ ] 6-4 Shopping list (4 words, 3 sentences, 1 conversation)
-- [ ] 6-5 Let's cook (6 words, 4 sentences, 1 conversation)
+- [ ] 6-5 Let's cook (6 words, 6 sentences, 1 conversation)
 - [ ] 6-q Unit quiz
 - [ ] Grammar tips
 
 ### Unit 7. Taking Orders
 
-- [ ] 7-1 Welcome, have a seat (5 words, 4 sentences, 1 conversation)
-- [ ] 7-2 How many? (7 words, 4 sentences, 2 conversations)
+- [ ] 7-1 Welcome, have a seat (5 words, 5 sentences, 1 conversation)
+- [ ] 7-2 How many? (7 words, 5 sentences, 2 conversations)
 - [ ] 7-3 Anything else? (5 words, 4 sentences, 1 conversation)
 - [ ] 7-4 For here or to go? (4 words, 3 sentences, 1 conversation)
 - [ ] 7-5 The bill (4 words, 4 sentences, 2 conversations)
@@ -98,10 +102,10 @@ How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run au
 ### Unit 8. Time and Days
 
 - [ ] 8-1 Today and tomorrow (5 words, 4 sentences, 1 conversation)
-- [ ] 8-2 Monday to Thursday (5 words, 3 sentences, 1 conversation)
+- [ ] 8-2 Monday to Thursday (5 words, 4 sentences, 1 conversation)
 - [ ] 8-3 Weekend and weeks (5 words, 3 sentences, 1 conversation)
 - [ ] 8-4 What time is it? (5 words, 4 sentences, 1 conversation)
-- [ ] 8-5 Morning to night (6 words, 3 sentences, 1 conversation)
+- [ ] 8-5 Morning to night (6 words, 5 sentences, 1 conversation)
 - [ ] 8-q Unit quiz
 - [ ] Grammar tips
 
@@ -109,7 +113,7 @@ How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run au
 
 - [ ] 9-1 Around the house (6 words, 3 sentences, 1 conversation)
 - [ ] 9-2 Morning routine (5 words, 4 sentences, 1 conversation)
-- [ ] 9-3 Chores (5 words, 3 sentences, 1 conversation)
+- [ ] 9-3 Chores (5 words, 4 sentences, 1 conversation)
 - [ ] 9-4 Open, close, watch (5 words, 4 sentences, 1 conversation)
 - [ ] 9-5 A quiet evening (5 words, 4 sentences, 1 conversation)
 - [ ] 9-q Unit quiz
@@ -120,17 +124,17 @@ How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run au
 - [ ] 10-1 Left, right, straight (5 words, 5 sentences, 1 conversation)
 - [ ] 10-2 Near or far? (5 words, 4 sentences, 1 conversation)
 - [ ] 10-3 Around town (6 words, 4 sentences, 1 conversation)
-- [ ] 10-4 How will you go? (7 words, 3 sentences, 1 conversation)
+- [ ] 10-4 How will you go? (7 words, 4 sentences, 1 conversation)
 - [ ] 10-5 Tickets and streets (4 words, 4 sentences, 1 conversation)
 - [ ] 10-q Unit quiz
 - [ ] Grammar tips
 
 ### Unit 11. Feelings and Small Talk
 
-- [ ] 11-1 How do you feel? (6 words, 4 sentences, 1 conversation)
+- [ ] 11-1 How do you feel? (6 words, 6 sentences, 1 conversation)
 - [ ] 11-2 Not feeling well (5 words, 4 sentences, 1 conversation)
-- [ ] 11-3 Weather (5 words, 4 sentences, 1 conversation)
-- [ ] 11-4 Having fun (6 words, 4 sentences, 1 conversation)
+- [ ] 11-3 Weather (5 words, 5 sentences, 1 conversation)
+- [ ] 11-4 Having fun (6 words, 6 sentences, 1 conversation)
 - [ ] 11-5 Say something nice (5 words, 4 sentences, 1 conversation)
 - [ ] 11-q Unit quiz
 - [ ] Grammar tips

@@ -346,6 +346,19 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
+SEAlang-and-Tatoeba
+===================
+
+SEAlang Library, Lao dictionaries (http://www.sealang.net/lao/dictionary.htm)
+Single words were looked up to check their meaning and tone. What it says about them is quoted in data/.
+
+Tatoeba (https://tatoeba.org), sentences under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/)
+A few Lao sentences are quoted in data/evidence.csv with a link to each one.
+
+CC-100 (https://data.statmt.org/cc-100/), text collected from the open web by Common Crawl
+Used only to count how often phrases appear. None of its text is in this project.
+
+
 Unicode-CLDR
 ============
 

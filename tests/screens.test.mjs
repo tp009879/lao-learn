@@ -38,6 +38,22 @@ const press = (page, name, sel = 'button') => page.locator(sel, { hasText: name 
 const clean = (t, log, what) => { for (const p of log.problems) t.ok(false, `${what}: ${p}`); };
 
 const tests = {
+  /** "I can't speak now" is asked once, not three times in a lesson. In the Speaking practice it only skips one. */
+  async quiet(t) {
+    const { page, ctx, play } = await open(t, { site: loud });
+    const at = await page.evaluate(() => { window.__lao.startLesson('1-2'); const x = window.__lao.app.session; const n = x.queue.filter((e) => e.type === 'speak').length; while (x.queue[0].type !== 'speak') { if (x.ex.type !== 'card') x.solved++; x.ex = x.queue.shift(); } x.solved++; x.next(); return { n, total: x.total }; });
+    await press(page, "I can't speak now");
+    const now = await page.evaluate(() => { const x = window.__lao.app.session; return { left: x.queue.filter((e) => e.type === 'speak').length, total: x.total, solved: x.solved, open: x.queue.length + 1 }; });
+    t.ok(at.n === 3 && now.left === 0 && now.total === at.total - 2, `one tap turns off speaking for the rest of the lesson (${JSON.stringify({ at, now })})`);
+    t.ok(now.solved + now.open === now.total, 'and the progress bar still ends at 100%');
+    t.ok((await page.textContent('.toast')).includes('No more speaking'), 'it says so');
+    await page.reload(); await page.waitForSelector('body.up');
+    const rest = await play({ id: '1-2', carry: true }); clean(t, rest, 'the rest of the lesson');
+    t.ok(!rest.types.speak && rest.solved === rest.scored && rest.done, 'the rest has no speaking either, also after closing the app');
+    await page.evaluate(() => window.__lao.startSpeaking()); await page.waitForSelector('.mic'); await press(page, "I can't speak now");
+    t.ok(await page.evaluate(() => (({ queue, list, ex }) => queue.length === list.length - 2 && ex.type === 'speak')(window.__lao.app.session)), 'Speaking practice goes on with the next sentence');
+    await ctx.close();
+  },
   /** What iPhone reads when the app is added to the Home Screen, and how the app fits around the notch. */
   async phone(t) {
     const { page, ctx } = await open(t, { site: loud });
@@ -159,7 +175,7 @@ const tests = {
     const [file] = await Promise.all([page.waitForEvent('download'), press(page, 'Export corrections.csv')]);
     const tmp = mkdtempSync(path.join(tmpdir(), 'lao-'));
     try {
-      for (const d of ['app', 'tools', 'review']) cpSync(path.join(root, d), path.join(tmp, d), { recursive: true });
+      for (const d of ['app', 'tools', 'review', 'data']) cpSync(path.join(root, d), path.join(tmp, d), { recursive: true });
       const csv = path.join(tmp, 'corrections.csv');
       writeFileSync(csv, readFileSync(await file.path()));
       const out = execFileSync('python3', [path.join(tmp, 'tools', 'apply_corrections.py'), csv], { encoding: 'utf8', env: { ...process.env, PYTHONUTF8: '1', PYTHONDONTWRITEBYTECODE: '1' } });
@@ -279,7 +295,7 @@ const tests = {
     clean(t, log, 'after a wrong answer'); t.ok(log.begin.wrong === 1 && log.begin.queue === half.stopped.queue - 1 && log.done, 'a wrong answer still counts, and its question comes back later');
     // after the very last answer: only the end screen is missing
     const xp = (await state()).xp;
-    await page.evaluate(() => { window.__lao.startLesson('1-3'); const x = window.__lao.app.session; x.queue = x.list.filter((e) => e.type === 'pick').slice(0, 1); x.next(); document.querySelectorAll('.opt')[window.__lao.solution()].click(); document.querySelector('.foot .btn.go').click(); });
+    await page.evaluate(() => { window.__lao.startLesson('1-3'); const x = window.__lao.app.session; x.queue = x.list.filter((e) => e.options).slice(0, 1); x.next(); document.querySelectorAll('.opt')[window.__lao.solution()].click(); document.querySelector('.foot .btn.go').click(); });
     await again(); await press(page, 'Carry on', '.sheet .btn'); await page.waitForSelector('.end-card h1');
     t.ok((await state()).xp > xp && (await state()).done['1-3']?.n === 1, 'closing the app after the last answer still gives the points');
     s = await state(); await again(); t.ok((await state()).xp === s.xp && !await page.locator('.sheet').count(), 'only once');

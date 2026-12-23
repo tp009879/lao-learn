@@ -19,19 +19,24 @@ Choices made while building Lao Learn overnight, and why. Newest sections are at
 ## Where the Lao comes from
 
 - A word is marked **confirmed** when at least two independent sources agree on it: English Wiktionary, the Lao government (MOPT) Lao-English dictionary, Unicode CLDR, Android's Lao translation, or Wikipedia's pages on Lao, or published Lao lessons found by web search (Omniglot, Northern Illinois University, Preply, Ling, Culture Trip).
+- **Every word now also has a dictionary behind it** (Wiktionary, the MOPT dictionary or SEAlang), and at least two sources. SEAlang combines three printed Lao dictionaries. It settled the 16 words that had only one source.
+- **Phrases are checked by their parts.** No dictionary lists ພົບກັນໃໝ່, ຍິນດີທີ່ໄດ້ຮູ້ຈັກ, ຕຳໝາກຫຸ່ງ, ຖູແຂ້ວ or ທຸກມື້ as one word. Each part is in SEAlang, and the whole phrase is in a published lesson, in the MOPT dictionary or on Tatoeba.
+- **Tones are checked word by word** in `data/tones.csv`, against Wiktionary's Vientiane pronunciation or SEAlang's.
+- **Sentences are compared with real Lao text**: 2.7 million lines of web pages (CC-100) and Tatoeba's Lao sentences. `data/sentences.csv` has the result. A line that was not found is not wrong, because news sites rarely print everyday talk. Those lines are shaded on the review sheets.
+- **"Confirmed" means confirmed in writing.** Only a Lao speaker can say whether a sentence sounds natural.
 - Everything else is **unverified**. It is tagged in the app, in the review sheets, and listed in `UNVERIFIED.md`.
 - You allowed Wiktionary and Wikipedia at the end of the night. A second check there confirmed 23 more course words and 3 more in the Alphabet and Tones sections.
 - That check also corrected **ເດີ**. I had called it a "friendly softener", but Northern Illinois University and Wikipedia both say it adds emphasis. The first adds that you do not use it with people of higher status.
-- **ບໍ** stays unverified: Northern Illinois University spells the question word ບໍ, Wikipedia spells it ບໍ່. The app uses ບໍ, which keeps it apart from "not".
+- **ບໍ:** Northern Illinois University and SEAlang spell the question word ບໍ, Wikipedia spells it ບໍ່. The app uses ບໍ, which keeps it apart from "not".
 - `data/evidence.csv` and `data/evidence-alphabet-tones.csv` show what each source says about every word.
 - **Example sentences and conversations are mine.** I built them from checked words and common patterns. No Lao speaker has checked them. That is what the review sheets are for.
 - One GitHub source (rober42539/lao-dictionary) now holds only a link to an unknown site in place of its data. I did not use it or follow the link.
 
 ### Blocked websites
 
-downloads.tatoeba.org, huggingface.co, www.omniglot.com, learn.microsoft.com, ling-app.com, preply.com, seasite.niu.edu, guides.travel.sygic.com. These were only seen as search results.
+www.omniglot.com, seasite.niu.edu and a few others were only seen as search results. Most of the rest was blocked at first and opened later.
 
-www.freelang.net, en.wiktionary.org, en.wikipedia.org and kaikki.org were blocked at first and opened later. www.sealang.net is allowed now, but its security certificate expired in 2024, so I did not use it.
+The security certificate of www.sealang.net expired in 2024, so I read it over plain http. It is only used to look words up, and nothing from it runs in the app.
 
 ## Course
 
@@ -49,11 +54,16 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 - Weak first syllables (sa-, pa-, ta-) have no mark, because the tone almost disappears in speech.
 - ຣ is written l, the way most people say it.
 - Search ignores tone marks and doubled letters, so "sabai" finds sa-bǎai-dǐi.
-- Checked against Wiktionary's Vientiane pronunciations: 98% agree. The known difference that affects a taught word is ສະໜາມບິນ (airport), where Wiktionary gives a different tone. It is flagged on the unit 10 review sheet.
+- Checked against Wiktionary's Vientiane pronunciations: 98% agree. The one taught word that differed was ສະໜາມບິນ (airport). SEAlang gives the tone this app has.
 
 ## Exercises and scoring
 
 - 10 to 15 scored exercises per lesson. New words get a card first, which is not scored.
+- **Three speaking turns in every lesson**, because the goal is to speak: two sentences and your line from the conversation. Before, there was one.
+- "I can't speak now" turns off speaking for the rest of that lesson, so it is tapped once, not three times.
+- A lesson never asks the same question twice, never uses a sentence more than three times, and never twice in a row. Missed questions still come back.
+- The first questions about new words only offer words that were already on screen.
+- Every taught word is used in a sentence or conversation. 22 were not, so 22 sentences were added.
 - Each wrong answer costs a heart and comes back at the end of the lesson until it is right.
 - In matching pairs, a slip costs nothing. A heart is lost only from single-answer exercises.
 - Speaking exercises are rated by you. The app never judges your pronunciation.

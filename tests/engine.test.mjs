@@ -99,6 +99,16 @@ for (const [name, audio] of Object.entries(SOUND)) {
         const types = new Set(scored.map((e) => e.type));
         t.ok(types.size >= 5, `${id} mixes at least 5 kinds of exercise (${[...types]})`);
         t.ok(types.has('convo'), `${id} has a conversation`);
+        // no question twice, no sentence too often, and never the same one twice in a row
+        const keys = scored.filter((e) => e.type !== 'pairs').map((e) => [e.type, e.dir, e.word, e.sentence, e.talk, e.at, e.set, e.target].join('/'));
+        t.ok(new Set(keys).size === keys.length, `${id} asks the same question twice (${keys.filter((k, i) => keys.indexOf(k) !== i)})`);
+        const about = scored.map((e) => e.sentence || e.word || (e.talk && `${e.talk}.${e.at}`));
+        for (const s of L.sentences) t.ok(about.filter((x) => x === s).length <= 3, `${id} uses ${s} more than three times`);
+        about.forEach((x, i) => t.ok(!x || x !== about[i + 1] || scored[i].type === 'convo', `${id} asks about ${x} twice in a row`));
+        if (name === 'all') {
+          t.ok(L.sentences.every((s) => about.includes(s)) || L.sentences.length > 5, `${id} uses all its sentences`);
+          t.ok(scored.filter((e) => e.type === 'speak').length === 3, `${id} has you say three things out loud (${scored.filter((e) => e.type === 'speak').length})`);
+        }
         // nothing asked about a word before its card
         const met = new Set();
         for (const e of list) {

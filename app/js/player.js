@@ -540,6 +540,11 @@ Session.prototype.rated = function rated(v) {
   this.busy = true;
   app.audio.stop(); this.recorder?.release();
   this.solved++; this.first++; this.mine = null;
+  // no speaking now means none in the rest of this lesson either
+  if (v === 'skip' && this.queue.some((e) => e.type !== 'speak')) {
+    const rest = this.queue.filter((e) => e.type !== 'speak');
+    if (rest.length < this.queue.length) { this.total -= this.queue.length - rest.length; this.queue = rest; toast('No more speaking in this one.'); }
+  }
   if (v === 'again' && this.mode !== 'test') { this.total++; this.queue.push({ ...this.ex, again: true }); }
   this.progress();
   this.next();

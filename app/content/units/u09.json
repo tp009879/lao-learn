@@ -12,22 +12,22 @@
   "lessons": [
     {"id": "9-1", "title": "Around the house", "words": ["huean", "hawawng", "hawawngnawawn", "hawawngnam", "patuu", "pawawngyiam"], "sentences": ["s09-01", "s09-02", "s09-03"], "talks": ["t09-01"]},
     {"id": "9-2", "title": "Morning routine", "words": ["tueuen", "nawawn", "aapnam", "thuukhaeaeo", "thukmueue"], "sentences": ["s09-04", "s09-05", "s09-06", "s09-07"], "talks": ["t09-02"]},
-    {"id": "9-3", "title": "Chores", "words": ["tiang", "tang", "khueangnung", "sak", "anaamai"], "sentences": ["s09-08", "s09-09", "s09-10"], "talks": ["t09-03"]},
+    {"id": "9-3", "title": "Chores", "words": ["tiang", "tang", "khueangnung", "sak", "anaamai"], "sentences": ["s09-08", "s09-09", "s09-10", "s09-19"], "talks": ["t09-03"]},
     {"id": "9-4", "title": "Open, close, watch", "words": ["poeoet", "pit", "thoolasap", "thoolathat", "boeng"], "sentences": ["s09-11", "s09-12", "s09-13", "s09-14"], "talks": ["t09-04"]},
     {"id": "9-5", "title": "A quiet evening", "words": ["fang", "aan", "khian", "puem", "phakphawawn"], "sentences": ["s09-15", "s09-16", "s09-17", "s09-18"], "talks": ["t09-05"]}
   ],
   "words": [
     {"id": "huean", "lo": "ເຮືອນ", "rom": "hʉ́an", "en": "house", "alt": ["home"], "pos": "noun", "pic": "house", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "hawawng", "lo": "ຫ້ອງ", "rom": "hɔ̀ɔng", "en": "room", "pos": "noun", "pic": "key", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
-    {"id": "hawawngnawawn", "lo": "ຫ້ອງນອນ", "rom": "hɔ̀ɔng-nɔ́ɔn", "en": "bedroom", "pos": "noun", "pic": "bed", "picHint": true, "status": "unverified", "src": ["Wiktionary"]},
+    {"id": "hawawngnawawn", "lo": "ຫ້ອງນອນ", "rom": "hɔ̀ɔng-nɔ́ɔn", "en": "bedroom", "pos": "noun", "pic": "bed", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "SEAlang"]},
     {"id": "hawawngnam", "lo": "ຫ້ອງນ້ຳ", "rom": "hɔ̀ɔng-nâm", "en": "bathroom", "alt": ["toilet", "restroom"], "pos": "noun", "pic": "toilet", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
     {"id": "patuu", "lo": "ປະຕູ", "rom": "pa-tǔu", "en": "door", "pos": "noun", "pic": "door", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "pawawngyiam", "lo": "ປ່ອງຢ້ຽມ", "rom": "pɔɔng-yîam", "en": "window", "pos": "noun", "pic": "window", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "tueuen", "lo": "ຕື່ນ", "rom": "tʉʉn", "en": "wake up", "alt": ["wake", "get up"], "pos": "verb", "pic": "alarm-clock", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
     {"id": "nawawn", "lo": "ນອນ", "rom": "nɔ́ɔn", "en": "sleep", "alt": ["go to bed", "lie down"], "pos": "verb", "pic": "sleeping-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
     {"id": "aapnam", "lo": "ອາບນ້ຳ", "rom": "àap-nâm", "en": "bathe", "alt": ["take a shower", "shower", "take a bath"], "pos": "verb", "pic": "shower", "status": "confirmed", "src": ["Unicode CLDR", "Wiktionary"]},
-    {"id": "thuukhaeaeo", "lo": "ຖູແຂ້ວ", "rom": "thǔu-khɛ̀ɛo", "en": "brush teeth", "alt": ["brush your teeth"], "pos": "verb", "pic": "toothbrush", "status": "confirmed", "src": ["Unicode CLDR", "Ling"]},
-    {"id": "thukmueue", "lo": "ທຸກມື້", "rom": "thuk-mʉ̂ʉ", "en": "every day", "alt": ["everyday"], "pos": "adv", "pic": "repeat-button", "picHint": true, "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "thuukhaeaeo", "lo": "ຖູແຂ້ວ", "rom": "thǔu-khɛ̀ɛo", "en": "brush teeth", "alt": ["brush your teeth"], "pos": "verb", "pic": "toothbrush", "status": "confirmed", "src": ["Unicode CLDR", "Ling", "SEAlang"]},
+    {"id": "thukmueue", "lo": "ທຸກມື້", "rom": "thuk-mʉ̂ʉ", "en": "every day", "alt": ["everyday"], "pos": "adv", "pic": "repeat-button", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "SEAlang", "Tatoeba"]},
     {"id": "tiang", "lo": "ຕຽງ", "rom": "tǐang", "en": "bed", "pos": "noun", "pic": "bed", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "tang", "lo": "ຕັ່ງ", "rom": "tang", "en": "chair", "alt": ["stool"], "pos": "noun", "pic": "chair", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "khueangnung", "lo": "ເຄື່ອງນຸ່ງ", "rom": "khʉang-nung", "en": "clothes", "alt": ["clothing"], "pos": "noun", "pic": "t-shirt", "status": "confirmed", "src": ["MOPT dictionary", "Wiktionary"]},
@@ -62,7 +62,8 @@
     {"id": "s09-15", "lo": "ຂ້ອຍ ມັກ ອ່ານ ປຶ້ມ", "en": "I like to read books.", "alt": ["I like reading books", "I like reading", "I like to read"]},
     {"id": "s09-16", "lo": "ມື້ນີ້ ຂ້ອຍ ພັກຜ່ອນ ຢູ່ ເຮືອນ", "en": "Today I'm resting at home.", "alt": ["I'm resting at home today", "Today I rest at home", "I am resting at home today", "Today I am resting at home", "Today I'm relaxing at home"], "orders": ["ຂ້ອຍ ພັກຜ່ອນ ຢູ່ ເຮືອນ ມື້ນີ້"]},
     {"id": "s09-17", "lo": "ຂຽນ ຊື່ ຂອງ ເຈົ້າ ແດ່", "en": "Please write your name.", "alt": ["Write your name please"]},
-    {"id": "s09-18", "lo": "ຟັງ ຂ້ອຍ ແດ່", "en": "Listen to me, please.", "alt": ["Please listen to me"]}
+    {"id": "s09-18", "lo": "ຟັງ ຂ້ອຍ ແດ່", "en": "Listen to me, please.", "alt": ["Please listen to me"]},
+    {"id": "s09-19", "lo": "ຫ້ອງ ນີ້ ມີ ສອງ ຕຽງ", "en": "This room has two beds.", "alt": ["There are two beds in this room"]}
   ],
   "talks": [
     {"id": "t09-01", "lines": [

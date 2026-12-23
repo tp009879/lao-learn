@@ -10,8 +10,8 @@
     {"title": "ເອົາ is how people order", "body": "ເອົາ means \"take\". ເອົາເຝີ is \"I'll have the noodle soup\". You can ask ເອົາຫຍັງຕື່ມບໍ, \"Anything else?\""}
   ],
   "lessons": [
-    {"id": "7-1", "title": "Welcome, have a seat", "words": ["nang", "to", "meenuu", "sang", "hap"], "sentences": ["s07-01", "s07-02", "s07-03", "s07-04"], "talks": ["t07-01"]},
-    {"id": "7-2", "title": "How many?", "words": ["ao", "thuai", "jawawk", "kaeaeo", "bia", "khawaw", "daeae"], "sentences": ["s07-05", "s07-06", "s07-07", "s07-08"], "talks": ["t07-02", "t07-03"]},
+    {"id": "7-1", "title": "Welcome, have a seat", "words": ["nang", "to", "meenuu", "sang", "hap"], "sentences": ["s07-01", "s07-02", "s07-03", "s07-04", "s07-20"], "talks": ["t07-01"]},
+    {"id": "7-2", "title": "How many?", "words": ["ao", "thuai", "jawawk", "kaeaeo", "bia", "khawaw", "daeae"], "sentences": ["s07-05", "s07-06", "s07-07", "s07-08", "s07-21"], "talks": ["t07-02", "t07-03"]},
     {"id": "7-3", "title": "Anything else?", "words": ["tueuem", "phawaw2", "lueue", "saa", "namkawawn"], "sentences": ["s07-09", "s07-10", "s07-11", "s07-12"], "talks": ["t07-04"]},
     {"id": "7-4", "title": "For here or to go?", "words": ["hawaw", "kapbaan", "lawawthaa", "hai"], "sentences": ["s07-13", "s07-14", "s07-15"], "talks": ["t07-05"]},
     {"id": "7-5", "title": "The bill", "words": ["thangmot", "laingoen", "jaai", "bat"], "sentences": ["s07-16", "s07-17", "s07-18", "s07-19"], "talks": ["t07-06", "t07-07"]}
@@ -34,8 +34,8 @@
     {"id": "lueue", "lo": "ຫຼື", "rom": "lʉ̌ʉ", "en": "or", "pos": "conj", "pic": "left-right-arrow", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"]},
     {"id": "saa", "lo": "ຊາ", "rom": "sáa", "en": "tea", "pos": "noun", "pic": "teacup-without-handle", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
     {"id": "namkawawn", "lo": "ນ້ຳກ້ອນ", "rom": "nâm-kɔ̂ɔn", "en": "ice", "pos": "noun", "pic": "ice", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
-    {"id": "hawaw", "lo": "ຫໍ່", "rom": "hɔɔ", "en": "wrap up", "alt": ["wrap", "pack"], "pos": "verb", "pic": "takeout-box", "note": "Used for take-away food.", "status": "unverified", "src": ["Android Lao UI"]},
-    {"id": "kapbaan", "lo": "ກັບບ້ານ", "rom": "káp-bâan", "en": "go home", "alt": ["home", "take home"], "pos": "verb", "pic": "house", "picHint": true, "status": "unverified", "src": ["MOPT dictionary"]},
+    {"id": "hawaw", "lo": "ຫໍ່", "rom": "hɔɔ", "en": "wrap up", "alt": ["wrap", "pack"], "pos": "verb", "pic": "takeout-box", "note": "Used for take-away food.", "status": "confirmed", "src": ["Android Lao UI", "SEAlang"]},
+    {"id": "kapbaan", "lo": "ກັບບ້ານ", "rom": "káp-bâan", "en": "go home", "alt": ["home", "take home"], "pos": "verb", "pic": "house", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "SEAlang"]},
     {"id": "lawawthaa", "lo": "ລໍຖ້າ", "rom": "lɔ́ɔ-thàa", "en": "wait", "pos": "verb", "pic": "hourglass-not-done", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
     {"id": "hai", "lo": "ໃຫ້", "rom": "hài", "en": "give", "alt": ["for"], "pos": "verb", "pic": "wrapped-gift", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
     {"id": "thangmot", "lo": "ທັງໝົດ", "rom": "tháng-mót", "en": "total", "alt": ["all", "altogether", "everything"], "pos": "adv", "pic": "input-numbers", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
@@ -62,7 +62,9 @@
     {"id": "s07-16", "lo": "ທັງໝົດ ເທົ່າໃດ ?", "en": "How much is it altogether?", "alt": ["How much altogether?", "How much in total?", "How much is the total?", "What's the total?", "What is the total?", "How much is everything?"]},
     {"id": "s07-17", "lo": "ໄລ່ເງິນ ແດ່", "en": "The bill, please.", "alt": ["Can I have the bill", "Bill please", "Check please", "The check please"]},
     {"id": "s07-18", "lo": "ທັງໝົດ ຮ້ອຍ ຊາວ ພັນ ກີບ", "en": "The total is 120,000 kip.", "alt": ["The total is one hundred twenty thousand kip", "Altogether it's 120,000 kip", "In total 120,000 kip"]},
-    {"id": "s07-19", "lo": "ຈ່າຍ ບັດ ໄດ້ ບໍ ?", "en": "Can I pay by card?", "alt": ["Can I pay with a card?", "Can you pay by card?", "Can I pay with card?"]}
+    {"id": "s07-19", "lo": "ຈ່າຍ ບັດ ໄດ້ ບໍ ?", "en": "Can I pay by card?", "alt": ["Can I pay with a card?", "Can you pay by card?", "Can I pay with card?"]},
+    {"id": "s07-20", "lo": "ນັ່ງ ໂຕະ ນີ້ ໄດ້ ບໍ ?", "en": "Can I sit at this table?", "alt": ["Can we sit at this table?", "May I sit at this table?", "Is it okay to sit at this table?"]},
+    {"id": "s07-21", "lo": "ຂໍ ນ້ຳ ສອງ ຈອກ ແດ່", "en": "Two glasses of water, please.", "alt": ["Can I have two glasses of water, please?", "May I have two glasses of water, please?"]}
   ],
   "talks": [
     {"id": "t07-01", "lines": [

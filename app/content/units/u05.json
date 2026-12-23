@@ -13,7 +13,7 @@
     {"id": "5-1", "title": "Rice and water", "words": ["kin", "khao", "khaoniao", "nam", "dueuem"], "sentences": ["s05-01", "s05-02", "s05-03"], "talks": ["t05-01"]},
     {"id": "5-2", "title": "Meat, fish, vegetables", "words": ["kai", "muu2", "paa2", "siinngua", "khai", "phak"], "sentences": ["s05-04", "s05-05", "s05-06", "s05-07"], "talks": ["t05-02"]},
     {"id": "5-3", "title": "Hungry or full?", "words": ["hiukhao", "hiunam", "iim", "yaak"], "sentences": ["s05-08", "s05-09", "s05-10", "s05-11"], "talks": ["t05-03"]},
-    {"id": "5-4", "title": "How does it taste?", "words": ["saeaep", "phet", "waan", "som", "khem", "mak"], "sentences": ["s05-12", "s05-13", "s05-14", "s05-15"], "talks": ["t05-04"]},
+    {"id": "5-4", "title": "How does it taste?", "words": ["saeaep", "phet", "waan", "som", "khem", "mak"], "sentences": ["s05-12", "s05-13", "s05-14", "s05-15", "s05-20"], "talks": ["t05-04"]},
     {"id": "5-5", "title": "Favorite dishes", "words": ["foeoe", "tammaakhung", "laap", "kaafee", "maakmai"], "sentences": ["s05-16", "s05-17", "s05-18", "s05-19"], "talks": ["t05-05"]}
   ],
   "words": [
@@ -28,8 +28,8 @@
     {"id": "siinngua", "lo": "ຊີ້ນງົວ", "rom": "sîin-ngúa", "en": "beef", "pos": "noun", "pic": "cut-of-meat", "status": "confirmed", "src": ["NIU Spoken Lao", "Wiktionary"]},
     {"id": "khai", "lo": "ໄຂ່", "rom": "khai", "en": "egg", "alt": ["eggs"], "pos": "noun", "pic": "egg", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "phak", "lo": "ຜັກ", "rom": "phák", "en": "vegetables", "alt": ["vegetable", "greens"], "pos": "noun", "pic": "leafy-green", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
-    {"id": "hiukhao", "lo": "ຫິວເຂົ້າ", "rom": "hǐu-khào", "en": "hungry", "alt": ["be hungry"], "pos": "adj", "pic": "face-savoring-food", "picHint": true, "status": "unverified", "src": ["Culture Trip"]},
-    {"id": "hiunam", "lo": "ຫິວນ້ຳ", "rom": "hǐu-nâm", "en": "thirsty", "alt": ["be thirsty"], "pos": "adj", "pic": "hot-face", "picHint": true, "status": "unverified", "src": ["Wiktionary"]},
+    {"id": "hiukhao", "lo": "ຫິວເຂົ້າ", "rom": "hǐu-khào", "en": "hungry", "alt": ["be hungry"], "pos": "adj", "pic": "face-savoring-food", "picHint": true, "status": "confirmed", "src": ["Culture Trip", "SEAlang"]},
+    {"id": "hiunam", "lo": "ຫິວນ້ຳ", "rom": "hǐu-nâm", "en": "thirsty", "alt": ["be thirsty"], "pos": "adj", "pic": "hot-face", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "SEAlang"]},
     {"id": "iim", "lo": "ອີ່ມ", "rom": "iim", "en": "full", "alt": ["full up", "satisfied"], "pos": "adj", "pic": "relieved-face", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "NIU Spoken Lao"]},
     {"id": "yaak", "lo": "ຢາກ", "rom": "yàak", "en": "want to", "alt": ["want"], "pos": "verb", "pic": "star-struck", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Android Lao UI"]},
     {"id": "saeaep", "lo": "ແຊບ", "rom": "sɛ̂ɛp", "en": "delicious", "alt": ["tasty", "yummy"], "pos": "adj", "pic": "drooling-face", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
@@ -39,7 +39,7 @@
     {"id": "khem", "lo": "ເຄັມ", "rom": "khém", "en": "salty", "pos": "adj", "pic": "salt", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "mak", "lo": "ມັກ", "rom": "mak", "en": "like", "pos": "verb", "pic": "thumbs-up", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "foeoe", "lo": "ເຝີ", "rom": "fə̌ə", "en": "noodle soup", "alt": ["pho"], "pos": "noun", "pic": "steaming-bowl", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
-    {"id": "tammaakhung", "lo": "ຕຳໝາກຫຸ່ງ", "rom": "tǎm-màak-hung", "en": "papaya salad", "pos": "noun", "pic": "green-salad", "note": "Pounded green papaya: sour, salty and spicy.", "status": "confirmed", "src": ["Preply", "Wikipedia"]},
+    {"id": "tammaakhung", "lo": "ຕຳໝາກຫຸ່ງ", "rom": "tǎm-màak-hung", "en": "papaya salad", "pos": "noun", "pic": "green-salad", "note": "Pounded green papaya: sour, salty and spicy.", "status": "confirmed", "src": ["Preply", "Wikipedia", "SEAlang", "Tatoeba"]},
     {"id": "laap", "lo": "ລາບ", "rom": "lâap", "en": "laap", "alt": ["larb", "minced meat salad"], "pos": "noun", "pic": "shallow-pan-of-food", "note": "Minced meat with herbs, a national favorite.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
     {"id": "kaafee", "lo": "ກາເຟ", "rom": "kǎa-fée", "en": "coffee", "pos": "noun", "pic": "hot-beverage", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "maakmai", "lo": "ໝາກໄມ້", "rom": "màak-mâi", "en": "fruit", "pos": "noun", "pic": "red-apple", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]}
@@ -63,7 +63,8 @@
     {"id": "s05-16", "lo": "ຂ້ອຍ ມັກ ຕຳໝາກຫຸ່ງ", "en": "I like papaya salad."},
     {"id": "s05-17", "lo": "ເຈົ້າ ຢາກ ດື່ມ ກາເຟ ບໍ ?", "en": "Do you want to drink coffee?", "alt": ["Would you like to drink coffee?", "Do you want coffee?", "Do you want some coffee?", "Would you like some coffee?"]},
     {"id": "s05-18", "lo": "ລາບ ນີ້ ແຊບ ຫຼາຍ", "en": "This laap is very delicious.", "alt": ["This larb is very delicious", "This laap is delicious", "This laap is very tasty", "This larb is delicious"]},
-    {"id": "s05-19", "lo": "ຂ້ອຍ ຢາກ ກິນ ເຝີ", "en": "I want to eat noodle soup.", "alt": ["I want to eat pho", "I'd like to eat noodle soup", "I'd like to eat pho"]}
+    {"id": "s05-19", "lo": "ຂ້ອຍ ຢາກ ກິນ ເຝີ", "en": "I want to eat noodle soup.", "alt": ["I want to eat pho", "I'd like to eat noodle soup", "I'd like to eat pho"]},
+    {"id": "s05-20", "lo": "ອັນ ນີ້ ສົ້ມ ຫຼາຍ", "en": "This one is very sour.", "alt": ["This is very sour", "This one is so sour", "This is so sour"]}
   ],
   "talks": [
     {"id": "t05-01", "lines": [

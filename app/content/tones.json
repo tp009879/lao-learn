@@ -23,7 +23,7 @@
       "words": [
         {"lo": "ເກົ້າ", "rom": "kâo", "en": "nine", "pic": "keycap-9", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "tone": "fall"},
         {"lo": "ເກົ່າ", "rom": "kao", "en": "old", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR", "Android Lao UI"], "tone": "mid"},
-        {"lo": "ເກົາ", "rom": "kǎo", "en": "scratch", "status": "unverified", "src": ["MOPT dictionary"], "tone": "rise"}
+        {"lo": "ເກົາ", "rom": "kǎo", "en": "scratch", "status": "confirmed", "src": ["MOPT dictionary", "SEAlang"], "tone": "rise"}
       ]
     },
     {

@@ -67,7 +67,7 @@ main:focus, .sheet:focus { outline: none; }
 .lao-line { display: inline-flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 7px; vertical-align: top; }
 .no-rom .lao-line { gap: 4px 2px; }
 .lw { display: inline-flex; flex-direction: column; align-items: center; text-align: center; border-radius: 10px; min-width: 0; }
-button.lw { padding: 0 3px 3px; margin: 0 -3px; position: relative; }
+button.lw { padding: 0 3px 3px; margin: 0 -3px; position: relative; min-width: 38px; }
 button.lw::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 0; border-bottom: 2px dotted var(--line); }
 button.lw:active, button.lw.on { background: var(--blue-soft); }
 .lw .lo { font-size: 24px; white-space: nowrap; } .lw .rom { font-size: 14px; line-height: 1.25; white-space: nowrap; }
@@ -349,7 +349,7 @@ input:focus, textarea:focus, select:focus { outline: 3px solid var(--blue); outl
 @keyframes pop { from { transform: scale(.8); opacity: 0; } }
 .end-words { width: 100%; text-align: left; } .end-words h2 { font-size: 18px; margin-bottom: 8px; }
 .chips, .unit-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: baseline; gap: 7px; min-height: 44px; padding: 6px 14px; border-radius: 15px; background: var(--card); border: 2px solid var(--line); font-size: 16px; align-items: center; } .chip small { color: var(--sub); } .chip.on { background: var(--blue-soft); border-color: var(--blue); }
+.chip { display: inline-flex; align-items: baseline; gap: 7px; min-height: 44px; padding: 6px 14px; border-radius: 15px; background: var(--card); border: 2px solid var(--line); font-size: 16px; align-items: center; } .chip .lo { font-size: 19px; } .chip small { color: var(--sub); } .chip.on { background: var(--blue-soft); border-color: var(--blue); }
 .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; } .confetti i { position: absolute; top: -20px; width: var(--s); height: var(--s); transform: rotate(45deg); animation: fall var(--d) var(--w) cubic-bezier(.3, .2, .7, 1) both; }
 @keyframes fall { to { transform: translate(var(--x), 105dvh) rotate(405deg); } }
 

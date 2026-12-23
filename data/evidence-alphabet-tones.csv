@@ -15,7 +15,8 @@
 ເກົ່າ,kao,old,confirmed,Wiktionary,old (of objects),https://en.wiktionary.org/wiki/ເກົ່າ
 ເກົ່າ,kao,old,confirmed,Unicode CLDR,"clue,key,lock,old",https://cldr.unicode.org/
 ເກົ່າ,kao,old,confirmed,Android Lao UI,"""old"" lines up in 4 of 4 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
-ເກົາ,kǎo,scratch,unverified,MOPT dictionary,to scratch n,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ເກົາ,kǎo,scratch,confirmed,MOPT dictionary,to scratch n,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ເກົາ,kǎo,scratch,confirmed,SEAlang,to scratch,http://www.sealang.net/lao/dictionary.htm
 ຊື່,sʉʉ,name,confirmed,Wiktionary,name,https://en.wiktionary.org/wiki/ຊື່
 ຊື່,sʉʉ,name,confirmed,MOPT dictionary,name,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຊື່,sʉʉ,name,confirmed,Unicode CLDR,"badge,name",https://cldr.unicode.org/
@@ -163,7 +164,8 @@
 ຢາ,yǎa,medicine,confirmed,Wiktionary,medicine,https://en.wiktionary.org/wiki/ຢາ
 ຢາ,yǎa,medicine,confirmed,MOPT dictionary,medicine,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
 ຢາ,yǎa,medicine,confirmed,Unicode CLDR,"doctor,drugs,medicated,medicine,pill,pills,sick,vitamin",https://cldr.unicode.org/
-ຣະຄັງ,la-kháng,bell,unverified,Wikipedia,bell; also written ລະຄັງ,https://en.wikipedia.org/wiki/Lao_script
+ຣະຄັງ,la-kháng,bell,confirmed,Wikipedia,bell; also written ລະຄັງ,https://en.wikipedia.org/wiki/Lao_script
+ຣະຄັງ,la-kháng,bell,confirmed,SEAlang,bell (spelled ລະຄັງ),http://www.sealang.net/lao/dictionary.htm
 ລີງ,líing,monkey,confirmed,Wiktionary,monkey,https://en.wiktionary.org/wiki/ລີງ
 ລີງ,líing,monkey,confirmed,Unicode CLDR,monkey,https://cldr.unicode.org/
 ວີ,wíi,fan,confirmed,Wiktionary,fan (to cool oneself),https://en.wiktionary.org/wiki/ວີ
@@ -329,6 +331,7 @@
 ຖະໜົນ,tha-nǒn,street,confirmed,Android Lao UI,"""road"" lines up in 2 of 2 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
 ສະໜາມບິນ,sa-nǎam-bǐn,airport,confirmed,Wiktionary,airport,https://en.wiktionary.org/wiki/ສະໜາມບິນ
 ສະໜາມບິນ,sa-nǎam-bǐn,airport,confirmed,MOPT dictionary,airport,https://github.com/google/language-resources/tree/master/third_party/lo_dictionary_by_mopt_laos
+ສະໜາມບິນ,sa-nǎam-bǐn,airport,confirmed,SEAlang,airfield,http://www.sealang.net/lao/dictionary.htm
 ຫຍັງ,nyǎng,what,confirmed,Wiktionary,(interrogative) what...?,https://en.wiktionary.org/wiki/ຫຍັງ
 ຫຍັງ,nyǎng,what,confirmed,Android Lao UI,"""what"" lines up in 9 of 19 translated strings",https://github.com/aosp-mirror/platform_frameworks_base
 ໜາວ,nǎao,cold,confirmed,Wiktionary,cold,https://en.wiktionary.org/wiki/ໜາວ

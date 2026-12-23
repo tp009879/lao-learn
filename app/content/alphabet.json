@@ -186,7 +186,7 @@
       "sound": "l",
       "cls": "low",
       "say": "ຣໍ ຣະຄັງ",
-      "word": {"lo": "ຣະຄັງ", "rom": "la-kháng", "en": "bell", "pic": "bell", "status": "unverified", "src": ["Wikipedia"]},
+      "word": {"lo": "ຣະຄັງ", "rom": "la-kháng", "en": "bell", "pic": "bell", "status": "confirmed", "src": ["Wikipedia", "SEAlang"]},
       "note": "Only in foreign words and names. Most people say it like l. Everyday spelling uses ລ: ລະຄັງ."
     },
     {"lo": "ລ", "sound": "l", "cls": "low", "say": "ລໍ ລີງ", "word": {"lo": "ລີງ", "rom": "líing", "en": "monkey", "pic": "monkey", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]}, "note": "Like l in \"love\"."},
@@ -504,6 +504,6 @@
     {"lo": "ຮ້ານອາຫານ", "rom": "hâan-ǎa-hǎan", "en": "restaurant", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"], "level": 5},
     {"lo": "ລາຄາ", "rom": "láa-kháa", "en": "price", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "level": 5},
     {"lo": "ຖະໜົນ", "rom": "tha-nǒn", "en": "street", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"], "level": 5},
-    {"lo": "ສະໜາມບິນ", "rom": "sa-nǎam-bǐn", "en": "airport", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"], "level": 5}
+    {"lo": "ສະໜາມບິນ", "rom": "sa-nǎam-bǐn", "en": "airport", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "SEAlang"], "level": 5}
   ]
 }

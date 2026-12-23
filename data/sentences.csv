@@ -1,0 +1,406 @@
+﻿id,lao,english,found,times the whole phrase was found
+s01-01,ເຈົ້າສະບາຍດີບໍ?,How are you?,"whole phrase, in real Lao text",51
+s01-02,ຂ້ອຍສະບາຍດີ,I'm fine.,"whole phrase, in real Lao text",3
+s01-03,ຂ້ອຍສະບາຍດີຂອບໃຈ,"I'm fine, thank you.","every pair of words, in real Lao text",0
+s01-04,ດີບໍ?,Is it good?,"whole phrase, in real Lao text",592
+s01-05,ດີຫຼາຍ,Very good!,"whole phrase, in real Lao text",1240
+s01-06,ບໍ່ດີ,It's not good.,"whole phrase, in real Lao text",4182
+s01-07,ແມ່ນບໍ?,Is that right?,"whole phrase, in real Lao text",5494
+s01-08,ຂໍໂທດເດີ,Sorry about that!,"whole phrase, in real Lao text",30
+s01-09,ຂອບໃຈເດີ,Thanks!,"whole phrase, in real Lao text",65
+s01-10,ບໍ່ເປັນຫຍັງເດີ,No problem!,"whole phrase, in real Lao text",2
+s01-11,ຂ້ອຍໄປກ່ອນເດີ,I'm heading off now!,"whole phrase, in real Lao text",1
+s01-12,ເຈົ້າໄປບໍ?,Are you going?,"whole phrase, in real Lao text",5
+s01-13,ຂ້ອຍບໍ່ໄປ,I'm not going.,"whole phrase, in real Lao text",4
+s01-14,ໂຊກດີເດີ,Good luck!,"whole phrase, in real Lao text",11
+s01-15,ແມ່ນແລ້ວ,That's right.,"whole phrase, in real Lao text",811
+s01-16,ເຊີນກ່ອນ,"Please, go ahead.","whole phrase, in real Lao text",1
+s01-17,ຂ້ອຍຮູ້ຈັກເຈົ້າ,I know you.,"every pair of words, in real Lao text",0
+s01-18,ຍິນດີຄືກັນ,Glad to meet you too.,not found together: ຍິນດີຄືກັນ,0
+s01-19,ລາກ່ອນເດີ,Goodbye!,"whole phrase, in real Lao text",1
+s02-01,ເຈົ້າຊື່ຫຍັງ?,What's your name?,"whole phrase, in real Lao text",24
+s02-02,ຂ້ອຍຊື່ແອນນາ,My name is Anna.,"every pair of words, in real Lao text",0
+s02-03,ຂ້ອຍຊື່ສົມສັກເຈົ້າເດ?,My name is Somsak. And you?,"every pair of words, in real Lao text",0
+s02-04,ເຈົ້າມາຈາກໃສ?,Where are you from?,"whole phrase, in real Lao text",8
+s02-05,ຂ້ອຍມາຈາກອາເມລິກາ,I'm from America.,"every pair of words, in real Lao text",0
+s02-06,ຂ້ອຍມາຈາກປະເທດລາວ,I'm from Laos.,"every pair of words, in real Lao text",0
+s02-07,ເຈົ້າໄປໃສ?,Where are you going?,"whole phrase, in real Lao text",5
+s02-08,ເຈົ້າຢູ່ໃສ?,Where do you live?,"whole phrase, in real Lao text",37
+s02-09,ຂ້ອຍຢູ່ວຽງຈັນ,I live in Vientiane.,"whole phrase, in real Lao text",2
+s02-10,ຂ້ອຍເປັນຄົນອາເມລິກາ,I'm American.,"every pair of words, in real Lao text",0
+s02-11,ເຈົ້າເປັນຄົນລາວບໍ?,Are you Lao?,"whole phrase, in real Lao text",1
+s02-12,ຂ້ອຍບໍ່ແມ່ນຄົນລາວ,I'm not Lao.,"every pair of words, in real Lao text",0
+s02-13,ເຈົ້າອາຍຸຈັກປີ?,How old are you?,"whole phrase, in real Lao text",3
+s02-14,ເຈົ້າເຮັດວຽກຫຍັງ?,What work do you do?,"whole phrase, in real Lao text",2
+s02-15,ຂ້ອຍເຮັດວຽກຢູ່ວຽງຈັນ,I work in Vientiane.,"every pair of words, in real Lao text",0
+s02-16,ເຈົ້າເຮັດຫຍັງ?,What are you doing?,"whole phrase, in real Lao text",37
+s02-17,ຂ້ອຍຮຽນພາສາລາວ,I'm learning Lao.,"whole phrase, in real Lao text",1
+s02-18,ເຈົ້າເວົ້າພາສາອັງກິດບໍ?,Do you speak English?,"every pair of words, in real Lao text",0
+s02-19,ຂ້ອຍບໍ່ເຂົ້າໃຈ,I don't understand.,"whole phrase, in real Lao text",17
+s02-20,ຂ້ອຍເປັນຄູ,I'm a teacher.,"whole phrase, in real Lao text",1
+s02-21,ໂຮງຮຽນຢູ່ໃສ?,Where is the school?,"whole phrase, in real Lao text",1
+s03-01,ນີ້ແມ່ນໃຜ?,Who is this?,"whole phrase, in real Lao text",23
+s03-02,ນີ້ແມ່ນແມ່ຂອງຂ້ອຍ,This is my mother.,"every pair of words, in real Lao text",0
+s03-03,ນີ້ແມ່ນພໍ່ຂອງເຈົ້າບໍ?,Is this your father?,"every pair of words, in real Lao text",0
+s03-04,ແມ່ຂອງຂ້ອຍເປັນຄູ,My mother is a teacher.,"every pair of words, in real Lao text",0
+s03-05,ຂ້ອຍມີເອື້ອຍ,I have an older sister.,"whole phrase, in real Lao text",2
+s03-06,ເຈົ້າມີນ້ອງຊາຍບໍ?,Do you have a younger brother?,"every pair of words, in real Lao text",0
+s03-07,ຂ້ອຍບໍ່ມີອ້າຍ,I don't have an older brother.,"every pair of words, in real Lao text",0
+s03-08,ສະບາຍດີລຸງ,"Hello, Uncle.","every pair of words, in real Lao text",0
+s03-09,ປ້າສະບາຍດີບໍ?,"How are you, Auntie?",not found together: ປ້າສະບາຍດີ,0
+s03-10,ປູ່ຂອງຂ້ອຍຢູ່ປະເທດລາວ,My grandfather lives in Laos.,"every pair of words, in real Lao text",0
+s03-11,ເຈົ້າແຕ່ງງານແລ້ວບໍ?,Are you married?,"every pair of words, in real Lao text",0
+s03-12,ຂ້ອຍແຕ່ງງານແລ້ວ,I'm married.,"whole phrase, in real Lao text",12
+s03-13,ຂ້ອຍມີລູກຊາຍແລະລູກສາວ,I have a son and a daughter.,"every pair of words, in real Lao text",0
+s03-14,ນີ້ແມ່ນເມຍຂອງຂ້ອຍ,This is my wife.,"every pair of words, in real Lao text",0
+s03-15,ຂ້ອຍຮັກຄອບຄົວຂອງຂ້ອຍ,I love my family.,"every pair of words, in real Lao text",0
+s03-16,ນັ້ນແມ່ນໝູ່ຂອງຂ້ອຍ,That's my friend.,"every pair of words, in real Lao text",0
+s03-17,ຄອບຄົວຂອງເຈົ້າຢູ່ໃສ?,Where is your family?,"every pair of words, in real Lao text",0
+s03-18,ຂ້ອຍຮັກເຈົ້າ,I love you.,"whole phrase, in real Lao text",65
+s03-19,ນີ້ແມ່ນຍ່າຂອງຂ້ອຍ,This is my grandmother.,"every pair of words, in real Lao text",0
+s03-20,ພໍ່ເຖົ້າຂອງຂ້ອຍຢູ່ລາວ,My grandfather is in Laos.,"every pair of words, in real Lao text",0
+s03-21,ແມ່ເຖົ້າຂອງຂ້ອຍສະບາຍດີ,My grandmother is fine.,"every pair of words, in real Lao text",0
+s04-01,ໜຶ່ງສອງສາມ,"one, two, three","whole phrase, in real Lao text",1
+s04-02,ສາມສີ່ຫ້າ,"three, four, five","whole phrase, in real Lao text",1
+s04-03,ຂ້ອຍມີລູກສອງຄົນ,I have two children.,"whole phrase, in real Lao text",1
+s04-04,ຫົກເຈັດແປດ,"six, seven, eight",not found together: ເຈັດແປດ,0
+s04-05,ແປດເກົ້າສິບ,"eight, nine, ten","whole phrase, in real Lao text",1
+s04-06,ສິບຫ້າ,fifteen,"whole phrase, in real Lao text",253
+s04-07,ນ້ອງສາວຂອງຂ້ອຍອາຍຸສິບປີ,My younger sister is ten years old.,"every pair of words, in real Lao text",0
+s04-08,ສິບເອັດ,eleven,"whole phrase, in real Lao text",143
+s04-09,ຊາວຫ້າ,twenty-five,"whole phrase, in real Lao text",42
+s04-10,ສາມສິບເອັດ,thirty-one,"whole phrase, in real Lao text",10
+s04-11,ສອງຮ້ອຍຫ້າສິບ,two hundred fifty,"whole phrase, in real Lao text",4
+s04-12,ໜຶ່ງພັນ,one thousand,"whole phrase, in real Lao text",79
+s04-13,ຂ້ອຍອາຍຸສາມສິບຫ້າປີ,I'm thirty-five years old.,"every pair of words, in real Lao text",0
+s04-14,ອັນນີ້ເທົ່າໃດ?,How much is this?,"every pair of words, in real Lao text",0
+s04-15,ລາຄາຊາວພັນກີບ,It costs twenty thousand kip.,"every pair of words, in real Lao text",0
+s04-16,ລາຄາເທົ່າໃດ?,What's the price?,"whole phrase, in real Lao text",73
+s04-17,ຂ້ອຍບໍ່ມີເງິນ,I don't have money.,"whole phrase, in real Lao text",6
+s04-18,ແພງຫຼາຍ,Very expensive!,"whole phrase, in real Lao text",206
+s04-19,ຫຼຸດໄດ້ບໍ?,Can you lower the price?,"whole phrase, in real Lao text",1
+s04-20,ຂ້ອຍຊື້ອັນນີ້,I'll buy this one.,"every pair of words, in real Lao text",0
+s04-21,ອັນນັ້ນຖືກຫຼາຍ,That one is very cheap.,"every pair of words, in real Lao text",0
+s04-22,ສູນໜຶ່ງສອງ,"zero, one, two","every pair of words, in real Lao text",0
+s04-23,ເຈົ້າຂາຍຫຍັງ?,What do you sell?,"every pair of words, in real Lao text",0
+s05-01,ກິນເຂົ້າແລ້ວບໍ?,Have you eaten yet?,"whole phrase, in real Lao text",8
+s05-02,ຂ້ອຍກິນເຂົ້າໜຽວ,I eat sticky rice.,"every pair of words, in real Lao text",0
+s05-03,ຂ້ອຍດື່ມນ້ຳ,I drink water.,"whole phrase, in real Lao text",1
+s05-04,ຂ້ອຍບໍ່ກິນໝູ,I don't eat pork.,"every pair of words, in real Lao text",0
+s05-05,ເຈົ້າກິນປາບໍ?,Do you eat fish?,"every pair of words, in real Lao text",0
+s05-06,ຂ້ອຍກິນໄຂ່ແລະຜັກ,I eat eggs and vegetables.,"every pair of words, in real Lao text",0
+s05-07,ຊີ້ນງົວແພງຫຼາຍ,Beef is very expensive.,not found together: ຊີ້ນງົວແພງ,0
+s05-08,ເຈົ້າຫິວເຂົ້າບໍ?,Are you hungry?,not found together: ເຈົ້າຫິວເຂົ້າ,0
+s05-09,ຂ້ອຍຫິວນ້ຳຫຼາຍ,I'm very thirsty.,not found together: ຂ້ອຍຫິວນ້ຳ and ຫິວນ້ຳຫຼາຍ,0
+s05-10,ຂ້ອຍອີ່ມແລ້ວ,I'm full.,"every pair of words, in real Lao text",0
+s05-11,ຂ້ອຍຢາກກິນໄກ່,I want to eat chicken.,"every pair of words, in real Lao text",0
+s05-12,ແຊບບໍ?,Is it delicious?,"whole phrase, in real Lao text",10
+s05-13,ແຊບຫຼາຍ,Very delicious!,"whole phrase, in real Lao text",75
+s05-14,ຂ້ອຍບໍ່ມັກເຜັດ,I don't like spicy food.,"every pair of words, in real Lao text",0
+s05-15,ເຈົ້າມັກຫວານບໍ?,Do you like sweet things?,"every pair of words, in real Lao text",0
+s05-16,ຂ້ອຍມັກຕຳໝາກຫຸ່ງ,I like papaya salad.,"every pair of words, in real Lao text",0
+s05-17,ເຈົ້າຢາກດື່ມກາເຟບໍ?,Do you want to drink coffee?,"every pair of words, in real Lao text",0
+s05-18,ລາບນີ້ແຊບຫຼາຍ,This laap is very delicious.,not found together: ລາບນີ້,0
+s05-19,ຂ້ອຍຢາກກິນເຝີ,I want to eat noodle soup.,"every pair of words, in real Lao text",0
+s05-20,ອັນນີ້ສົ້ມຫຼາຍ,This one is very sour.,not found together: ນີ້ສົ້ມ,0
+s06-01,ມີດຢູ່ໃສ?,Where is the knife?,"every pair of words, in real Lao text",0
+s06-02,ບ່ວງຢູ່ເຮືອນຄົວ,The spoon is in the kitchen.,not found together: ບ່ວງຢູ່,0
+s06-03,ຂ້ອຍບໍ່ມີສ້ອມ,I don't have a fork.,"every pair of words, in real Lao text",0
+s06-04,ລ້າງຈານແລ້ວບໍ?,Are the dishes washed?,"every pair of words, in real Lao text",0
+s06-05,ລະວັງເດີ,Be careful!,"whole phrase, in real Lao text",12
+s06-06,ໝໍ້ຮ້ອນຫຼາຍ,The pot is very hot.,"every pair of words, in real Lao text",0
+s06-07,ລະວັງມີດເດີ,Watch out for the knife!,not found together: ລະວັງມີດ and ມີດເດີ,0
+s06-08,ເຕົາຮ້ອນບໍ?,Is the stove hot?,not found together: ເຕົາຮ້ອນ,0
+s06-09,ໃສ່ໝາກເຜັດບໍ?,Do you want chili in it?,"every pair of words, in real Lao text",0
+s06-10,ບໍ່ໃສ່ນ້ຳຕານ,No sugar in it.,"whole phrase, in real Lao text",6
+s06-11,ໃສ່ເກືອແລະໝາກນາວ,Add salt and lime.,"every pair of words, in real Lao text",0
+s06-12,ນ້ຳປາເຄັມຫຼາຍ,Fish sauce is very salty.,not found together: ນ້ຳປາເຄັມ,0
+s06-13,ຂ້ອຍຊື້ໝາກເລັ່ນແລະຜັກທຽມ,I'm buying tomatoes and garlic.,not found together: ຊື້ໝາກເລັ່ນ,0
+s06-14,ໃສ່ນ້ຳມັນກ່ອນ,Put the oil in first.,"every pair of words, in real Lao text",0
+s06-15,ເຈົ້າມີຜັກບົ່ວບໍ?,Do you have onions?,"every pair of words, in real Lao text",0
+s06-16,ຂ້ອຍມັກແຕ່ງກິນ,I like to cook.,"every pair of words, in real Lao text",0
+s06-17,ລ້າງຜັກກ່ອນ,Wash the vegetables first.,"every pair of words, in real Lao text",0
+s06-18,ຕົ້ມໄຂ່ສອງໜ່ວຍ,Boil two eggs.,"every pair of words, in real Lao text",0
+s06-19,ຂ້ອຍຢາກກິນປີ້ງປາ,I want to eat grilled fish.,"every pair of words, in real Lao text",0
+s06-20,ໄຟຮ້ອນລະວັງເດີ,The fire is hot. Be careful!,"every pair of words, in real Lao text",0
+s06-21,ຈືນປາກ່ອນ,Fry the fish first.,"every pair of words, in real Lao text",0
+s06-22,ຂ້ອຍຕັດຊີ້ນງົວ,I'm cutting the beef.,not found together: ຕັດຊີ້ນງົວ,0
+s07-01,ເຊີນນັ່ງ,Please have a seat.,"whole phrase, in real Lao text",41
+s07-02,ຮັບຫຍັງດີ?,What would you like?,"every pair of words, in real Lao text",0
+s07-03,ນີ້ແມ່ນເມນູ,Here is the menu.,"whole phrase, in real Lao text",3
+s07-04,ເຈົ້າຢາກສັ່ງຫຍັງ?,What do you want to order?,"every pair of words, in real Lao text",0
+s07-05,ເອົາຈັກຖ້ວຍ?,How many bowls?,"every pair of words, in real Lao text",0
+s07-06,ຂ້ອຍເອົາເຝີສອງຖ້ວຍ,I'll have two bowls of noodle soup.,not found together: ເອົາເຝີ and ເຝີສອງ,0
+s07-07,ຂໍນ້ຳແດ່,"Water, please.",not found together: ນ້ຳແດ່,0
+s07-08,ເອົາເບຍສາມແກ້ວ,Three bottles of beer.,"every pair of words, in real Lao text",0
+s07-09,ເອົາຫຍັງຕື່ມບໍ?,Anything else?,"every pair of words, in real Lao text",0
+s07-10,ພໍແລ້ວຂອບໃຈ,"That's enough, thank you.","every pair of words, in real Lao text",0
+s07-11,ເອົາກາເຟຫຼືຊາ?,Coffee or tea?,not found together: ເອົາກາເຟ,0
+s07-12,ໃສ່ນ້ຳກ້ອນບໍ?,Do you want ice in it?,not found together: ນ້ຳກ້ອນບໍ,0
+s07-13,ກິນຢູ່ນີ້ຫຼືຫໍ່ກັບບ້ານ?,Eat here or take it home?,"every pair of words, in real Lao text",0
+s07-14,ລໍຖ້າແດ່ເດີ,Please wait a moment.,"every pair of words, in real Lao text",0
+s07-15,ເອົາບ່ວງໃຫ້ຂ້ອຍແດ່,Please give me a spoon.,"every pair of words, in real Lao text",0
+s07-16,ທັງໝົດເທົ່າໃດ?,How much is it altogether?,"whole phrase, in real Lao text",3
+s07-17,ໄລ່ເງິນແດ່,"The bill, please.",not found together: ໄລ່ເງິນແດ່,0
+s07-18,ທັງໝົດຮ້ອຍຊາວພັນກີບ,"The total is 120,000 kip.","every pair of words, in real Lao text",0
+s07-19,ຈ່າຍບັດໄດ້ບໍ?,Can I pay by card?,"every pair of words, in real Lao text",0
+s07-20,ນັ່ງໂຕະນີ້ໄດ້ບໍ?,Can I sit at this table?,"every pair of words, in real Lao text",0
+s07-21,ຂໍນ້ຳສອງຈອກແດ່,"Two glasses of water, please.",not found together: ຈອກແດ່,0
+s08-01,ມື້ນີ້ຂ້ອຍເຮັດວຽກ,I'm working today.,"every pair of words, in real Lao text",0
+s08-02,ມື້ອື່ນຂ້ອຍຊິໄປວຽງຈັນ,Tomorrow I'll go to Vientiane.,not found together: ມື້ອື່ນຂ້ອຍ,0
+s08-03,ມື້ວານນີ້ເຈົ້າໄປໃສ?,Where did you go yesterday?,not found together: ມື້ວານນີ້ເຈົ້າ,0
+s08-04,ຂ້ອຍຊິຢູ່ລາວສິບມື້,I'll be in Laos for ten days.,"every pair of words, in real Lao text",0
+s08-05,ມື້ນີ້ແມ່ນວັນຫຍັງ?,What day is it today?,"whole phrase, in real Lao text",1
+s08-06,ມື້ນີ້ແມ່ນວັນພຸດ,Today is Wednesday.,"every pair of words, in real Lao text",0
+s08-07,ວັນຈັນຂ້ອຍຮຽນພາສາລາວ,On Monday I study Lao.,not found together: ວັນຈັນຂ້ອຍ,0
+s08-08,ວັນເສົາເຈົ້າຊິໄປໃສ?,Where will you go on Saturday?,not found together: ວັນເສົາເຈົ້າ,0
+s08-09,ວັນອາທິດຂ້ອຍບໍ່ເຮັດວຽກ,I don't work on Sunday.,not found together: ວັນອາທິດຂ້ອຍ,0
+s08-10,ຂ້ອຍຢູ່ລາວສອງອາທິດແລ້ວ,I've been in Laos for two weeks.,"every pair of words, in real Lao text",0
+s08-11,ດຽວນີ້ຈັກໂມງ?,What time is it now?,not found together: ດຽວນີ້ຈັກ,0
+s08-12,ສາມໂມງເຄິ່ງ,half past three,"whole phrase, in real Lao text",2
+s08-13,ລໍຖ້າສິບນາທີແດ່,Please wait ten minutes.,not found together: ລໍຖ້າສິບ and ນາທີແດ່,0
+s08-14,ຂ້ອຍເຮັດວຽກແປດຊົ່ວໂມງ,I work eight hours.,not found together: ວຽກແປດ,0
+s08-15,ຕອນເຊົ້າຂ້ອຍດື່ມກາເຟ,In the morning I drink coffee.,"every pair of words, in real Lao text",0
+s08-16,ເຈົ້າຊິມາຍາມໃດ?,When will you come?,"every pair of words, in real Lao text",0
+s08-17,ມື້ນີ້ຂ້ອຍບໍ່ມີເວລາ,I don't have time today.,"whole phrase, in real Lao text",1
+s08-18,ມື້ນີ້ແມ່ນວັນພະຫັດ,Today is Thursday.,"whole phrase, in real Lao text",1
+s08-19,ຕອນບ່າຍມື້ນີ້ເຈົ້າຊິໄປໃສ?,Where are you going this afternoon?,"every pair of words, in real Lao text",0
+s08-20,ເຈົ້າເຮັດວຽກກາງຄືນບໍ?,Do you work at night?,"every pair of words, in real Lao text",0
+s09-01,ຫ້ອງນ້ຳຢູ່ໃສ?,Where is the bathroom?,"every pair of words, in real Lao text",0
+s09-02,ເຮືອນຂອງຂ້ອຍມີສາມຫ້ອງນອນ,My house has three bedrooms.,"every pair of words, in real Lao text",0
+s09-03,ນີ້ແມ່ນຫ້ອງຂອງຂ້ອຍ,This is my room.,"every pair of words, in real Lao text",0
+s09-04,ຂ້ອຍຕື່ນຫົກໂມງ,I wake up at six o'clock.,not found together: ຕື່ນຫົກ,0
+s09-05,ຂ້ອຍອາບນ້ຳທຸກມື້,I bathe every day.,"every pair of words, in real Lao text",0
+s09-06,ຖູແຂ້ວແລ້ວບໍ?,Have you brushed your teeth?,"every pair of words, in real Lao text",0
+s09-07,ເຈົ້ານອນຈັກໂມງ?,What time do you go to bed?,"every pair of words, in real Lao text",0
+s09-08,ຂ້ອຍຊັກເຄື່ອງນຸ່ງວັນເສົາ,I wash clothes on Saturday.,not found together: ເຄື່ອງນຸ່ງວັນເສົາ,0
+s09-09,ຂ້ອຍຊິອະນາໄມຫ້ອງນ້ຳ,I'm going to clean the bathroom.,not found together: ຊິອະນາໄມ and ອະນາໄມຫ້ອງນ້ຳ,0
+s09-10,ຢູ່ນີ້ມີຕັ່ງສີ່ໜ່ວຍ,There are four chairs here.,not found together: ຕັ່ງສີ່ and ສີ່ໜ່ວຍ,0
+s09-11,ເປີດປະຕູແດ່,"Open the door, please.",not found together: ປະຕູແດ່,0
+s09-12,ປິດໂທລະທັດແດ່,"Turn off the TV, please.",not found together: ປິດໂທລະທັດ and ໂທລະທັດແດ່,0
+s09-13,ຕອນແລງຂ້ອຍເບິ່ງໂທລະທັດ,In the evening I watch TV.,not found together: ຕອນແລງຂ້ອຍ,0
+s09-14,ໂທລະສັບຂອງຂ້ອຍຢູ່ໃສ?,Where is my phone?,"every pair of words, in real Lao text",0
+s09-15,ຂ້ອຍມັກອ່ານປຶ້ມ,I like to read books.,"every pair of words, in real Lao text",0
+s09-16,ມື້ນີ້ຂ້ອຍພັກຜ່ອນຢູ່ເຮືອນ,Today I'm resting at home.,not found together: ຂ້ອຍພັກຜ່ອນ,0
+s09-17,ຂຽນຊື່ຂອງເຈົ້າແດ່,Please write your name.,"every pair of words, in real Lao text",0
+s09-18,ຟັງຂ້ອຍແດ່,"Listen to me, please.","every pair of words, in real Lao text",0
+s09-19,ຫ້ອງນີ້ມີສອງຕຽງ,This room has two beds.,"every pair of words, in real Lao text",0
+s10-01,ລ້ຽວຊ້າຍ,Turn left.,"whole phrase, in real Lao text",72
+s10-02,ລ້ຽວຂວາ,Turn right.,"whole phrase, in real Lao text",53
+s10-03,ໄປຊື່ໆ,Go straight.,"whole phrase, in real Lao text",34
+s10-04,ຢຸດຢູ່ນີ້ແດ່,"Stop here, please.","every pair of words, in real Lao text",0
+s10-05,ໄປຊື່ໆແລ້ວລ້ຽວຊ້າຍ,"Go straight, then turn left.","every pair of words, in real Lao text",0
+s10-06,ຢູ່ໄກບໍ?,Is it far?,"every pair of words, in real Lao text",0
+s10-07,ບໍ່ໄກໃກ້ຫຼາຍ,Not far. It's very near.,"every pair of words, in real Lao text",0
+s10-08,ຢູ່ຂ້າງໂຮງຮຽນ,It's next to the school.,"whole phrase, in real Lao text",1
+s10-09,ຫ້ອງນ້ຳຢູ່ຫຼັງເຮືອນ,The bathroom is behind the house.,"every pair of words, in real Lao text",0
+s10-10,ຕະຫຼາດຢູ່ໃສ?,Where is the market?,"whole phrase, in real Lao text",4
+s10-11,ໂຮງແຮມຢູ່ໃກ້ວັດ,The hotel is near the temple.,"every pair of words, in real Lao text",0
+s10-12,ທະນາຄານຢູ່ຂ້າງໂຮງໝໍ,The bank is next to the hospital.,"every pair of words, in real Lao text",0
+s10-13,ຂ້ອຍຢາກໄປສະໜາມບິນ,I want to go to the airport.,"every pair of words, in real Lao text",0
+s10-14,ຂ້ອຍຂີ່ລົດຖີບໄປໂຮງຮຽນ,I ride a bicycle to school.,"every pair of words, in real Lao text",0
+s10-15,ຂີ່ຕຸກຕຸກໄປຕະຫຼາດ,Take a tuk-tuk to the market.,not found together: ຂີ່ຕຸກຕຸກ and ຕຸກຕຸກໄປ,0
+s10-16,ລົດເມມາຈັກໂມງ?,What time does the bus come?,"every pair of words, in real Lao text",0
+s10-17,ຂ້ອຍຢາກຊື້ປີ້ສອງໃບ,I want to buy two tickets.,not found together: ປີ້ສອງ,0
+s10-18,ຂັບລົດລະວັງເດີ,Drive carefully!,not found together: ລົດລະວັງ,0
+s10-19,ຖະໜົນນີ້ຊື່ຫຍັງ?,What's this street called?,"every pair of words, in real Lao text",0
+s10-20,ຍ່າງໄປວັດໄດ້ບໍ?,Can I walk to the temple?,"every pair of words, in real Lao text",0
+s10-21,ຂ້ອຍຂີ່ລົດຈັກໄປຕະຫຼາດ,I ride a motorbike to the market.,"every pair of words, in real Lao text",0
+s11-01,ຂ້ອຍດີໃຈຫຼາຍ,I'm very happy.,"whole phrase, in real Lao text",13
+s11-02,ເຈົ້າເມື່ອຍບໍ?,Are you tired?,"whole phrase, in real Lao text",2
+s11-03,ຢ່າໃຈຮ້າຍເດີ,Don't be angry!,not found together: ໃຈຮ້າຍເດີ,0
+s11-04,ມື້ນີ້ຂ້ອຍເຮັດວຽກຫຼາຍເມື່ອຍແລ້ວ,I worked a lot today. I'm tired.,"every pair of words, in real Lao text",0
+s11-05,ຂ້ອຍເຈັບຫົວ,I have a headache.,"whole phrase, in real Lao text",3
+s11-06,ມື້ນີ້ຂ້ອຍບໍ່ສະບາຍ,I'm not feeling well today.,"every pair of words, in real Lao text",0
+s11-07,ກິນຢາແລ້ວບໍ?,Have you taken medicine?,"every pair of words, in real Lao text",0
+s11-08,ຂ້ອຍຄິດຮອດຄອບຄົວ,I miss my family.,"every pair of words, in real Lao text",0
+s11-09,ມື້ນີ້ອາກາດດີຫຼາຍ,The weather is very nice today.,not found together: ມື້ນີ້ອາກາດ,0
+s11-10,ຝົນຕົກບໍ?,Is it raining?,"whole phrase, in real Lao text",10
+s11-11,ຂ້ອຍບໍ່ມັກອາກາດໜາວ,I don't like cold weather.,"every pair of words, in real Lao text",0
+s11-12,ມື້ອື່ນຝົນຕົກບໍ?,Will it rain tomorrow?,not found together: ມື້ອື່ນຝົນຕົກ,0
+s11-13,ມ່ວນບໍ?,Is it fun?,"whole phrase, in real Lao text",25
+s11-14,ຂ້ອຍມັກຟັງເພງລາວ,I like listening to Lao music.,"every pair of words, in real Lao text",0
+s11-15,ເຈົ້າມັກຮ້ອງເພງບໍ?,Do you like to sing?,"every pair of words, in real Lao text",0
+s11-16,ໄປຟ້ອນມ່ວນຫຼາຍ,Going dancing is a lot of fun.,"every pair of words, in real Lao text",0
+s11-17,ເຈົ້າເວົ້າພາສາລາວເກັ່ງຫຼາຍ,You speak Lao very well.,"every pair of words, in real Lao text",0
+s11-18,ລູກສາວຂອງເຈົ້າໜ້າຮັກແທ້,Your daughter is really cute.,"every pair of words, in real Lao text",0
+s11-19,ເຈົ້າໃຈດີຫຼາຍ,You're very kind.,"every pair of words, in real Lao text",0
+s11-20,ປະເທດລາວງາມແທ້,Laos is really beautiful.,"every pair of words, in real Lao text",0
+s11-21,ຂ້ອຍເສຍໃຈຫຼາຍ,I'm very sad.,"whole phrase, in real Lao text",4
+s11-22,ຢ່າຢ້ານ,Don't be afraid!,"whole phrase, in real Lao text",43
+s11-23,ມື້ນີ້ແດດຮ້ອນຫຼາຍ,The sun is very hot today.,not found together: ມື້ນີ້ແດດ,0
+s11-24,ຍິ້ມແດ່,"Smile, please!","whole phrase, in real Lao text",1
+s11-25,ໝາຂອງເຈົ້າຊື່ຫຍັງ?,What is your dog's name?,"every pair of words, in real Lao text",0
+s12-01,ຊ່ວຍຂ້ອຍແດ່,Please help me.,"whole phrase, in real Lao text",6
+s12-02,ອັນນີ້ນ້ອຍມີອັນໃຫຍ່ບໍ?,This one is small. Do you have a big one?,"every pair of words, in real Lao text",0
+s12-03,ເວົ້າອີກແດ່,"Say it again, please.","every pair of words, in real Lao text",0
+s12-04,ຂ້ອຍໄປນຳໄດ້ບໍ?,Can I go with you?,"every pair of words, in real Lao text",0
+s12-05,ເຈົ້າແນະນຳຫຍັງ?,What do you recommend?,"every pair of words, in real Lao text",0
+s12-06,ແຊບແຕ່ເຜັດຫຼາຍ,Delicious but very spicy.,"every pair of words, in real Lao text",0
+s12-07,ມື້ນີ້ມີຫຍັງພິເສດບໍ?,Is there anything special today?,"every pair of words, in real Lao text",0
+s12-08,ເຈົ້າເຄີຍໄປວຽງຈັນບໍ?,Have you ever been to Vientiane?,"every pair of words, in real Lao text",0
+s12-09,ເປັນຫຍັງເຈົ້າຮຽນພາສາລາວ?,Why are you learning Lao?,"every pair of words, in real Lao text",0
+s12-10,ເພາະວ່າຂ້ອຍຮັກປະເທດລາວ,Because I love Laos.,"every pair of words, in real Lao text",0
+s12-11,ເວົ້າຊ້າໆແດ່,Please speak slowly.,not found together: ຊ້າໆແດ່,0
+s12-12,ຂ້ອຍຕ້ອງໄປໂຮງໝໍ,I have to go to the hospital.,"every pair of words, in real Lao text",0
+s12-13,ຂ້າມຖະໜົນລະວັງເດີ,Be careful crossing the street!,not found together: ຖະໜົນລະວັງ,0
+s12-14,ວັນເສົາເຈົ້າວ່າງບໍ?,Are you free on Saturday?,not found together: ວັນເສົາເຈົ້າ,0
+s12-15,ໄປກິນເຂົ້ານຳກັນບໍ?,Shall we go eat together?,"every pair of words, in real Lao text",0
+s12-16,ຂ້ອຍພ້ອມແລ້ວ,I'm ready.,"whole phrase, in real Lao text",1
+t01-01.1,ເຈົ້າສະບາຍດີບໍ?,How are you?,"whole phrase, in real Lao text",51
+t01-01.2,ຂ້ອຍສະບາຍດີ,I'm fine.,"whole phrase, in real Lao text",3
+t01-02.1,ດີບໍ?,Is it good?,"whole phrase, in real Lao text",592
+t01-02.2,ດີຫຼາຍ,Very good!,"whole phrase, in real Lao text",1240
+t01-03.1,ຂໍໂທດເດີ,Sorry about that!,"whole phrase, in real Lao text",30
+t01-03.2,ບໍ່ເປັນຫຍັງ,No problem.,"whole phrase, in real Lao text",328
+t01-04.1,ຂອບໃຈຫຼາຍໆ,Thank you very much.,"whole phrase, in real Lao text",199
+t01-04.2,ບໍ່ເປັນຫຍັງເດີ,You're welcome!,"whole phrase, in real Lao text",2
+t01-05.1,ຂ້ອຍໄປກ່ອນເດີ,I'm heading off now!,"whole phrase, in real Lao text",1
+t01-05.2,ໂຊກດີພົບກັນໃໝ່,"Good luck, see you again.","every pair of words, in real Lao text",0
+t01-06.1,ຍິນດີທີ່ໄດ້ຮູ້ຈັກ,Nice to meet you.,"whole phrase, in real Lao text",14
+t01-06.2,ຍິນດີຄືກັນ,Glad to meet you too.,not found together: ຍິນດີຄືກັນ,0
+t02-01.1,ສະບາຍດີເຈົ້າຊື່ຫຍັງ?,Hello. What's your name?,"every pair of words, in real Lao text",0
+t02-01.2,ຂ້ອຍຊື່ແອນນາເຈົ້າເດ?,My name is Anna. And you?,"every pair of words, in real Lao text",0
+t02-02.1,ເຈົ້າມາຈາກໃສ?,Where are you from?,"whole phrase, in real Lao text",8
+t02-02.2,ຂ້ອຍມາຈາກອາເມລິກາ,I'm from America.,"every pair of words, in real Lao text",0
+t02-03.1,ເຈົ້າເປັນຄົນລາວບໍ?,Are you Lao?,"whole phrase, in real Lao text",1
+t02-03.2,ບໍ່ແມ່ນຂ້ອຍເປັນຄົນອາເມລິກາ,"No, I'm American.","every pair of words, in real Lao text",0
+t02-04.1,ເຈົ້າເຮັດວຽກຢູ່ໃສ?,Where do you work?,"every pair of words, in real Lao text",0
+t02-04.2,ຂ້ອຍເຮັດວຽກຢູ່ວຽງຈັນ,I work in Vientiane.,"every pair of words, in real Lao text",0
+t02-05.1,ເຈົ້າເປັນນັກຮຽນບໍ?,Are you a student?,"whole phrase, in real Lao text",3
+t02-05.2,ບໍ່ແມ່ນຂ້ອຍເປັນຄູ,"No, I'm a teacher.","every pair of words, in real Lao text",0
+t03-01.1,ນີ້ແມ່ນໃຜ?,Who is this?,"whole phrase, in real Lao text",23
+t03-01.2,ນີ້ແມ່ນພໍ່ຂອງຂ້ອຍ,This is my father.,"every pair of words, in real Lao text",0
+t03-02.1,ເຈົ້າມີນ້ອງສາວບໍ?,Do you have a younger sister?,"every pair of words, in real Lao text",0
+t03-02.2,ມີນ້ອງສາວຂອງຂ້ອຍຊື່ມະນີ,Yes. My younger sister's name is Manee.,"every pair of words, in real Lao text",0
+t03-03.1,ສະບາຍດີລຸງສະບາຍດີບໍ?,"Hello, Uncle. How are you?",not found together: ສະບາຍດີລຸງ,0
+t03-03.2,ສະບາຍດີເຈົ້າເດ?,I'm well. And you?,"every pair of words, in real Lao text",0
+t03-04.1,ເຈົ້າແຕ່ງງານແລ້ວບໍ?,Are you married?,"every pair of words, in real Lao text",0
+t03-04.2,ແຕ່ງງານແລ້ວນີ້ແມ່ນຜົວຂອງຂ້ອຍ,Yes. This is my husband.,"every pair of words, in real Lao text",0
+t03-05.1,ຄອບຄົວຂອງເຈົ້າຢູ່ໃສ?,Where does your family live?,"every pair of words, in real Lao text",0
+t03-05.2,ຄອບຄົວຂອງຂ້ອຍຢູ່ອາເມລິກາ,My family lives in America.,"every pair of words, in real Lao text",0
+t04-01.1,ເຈົ້າມີລູກຈັກຄົນ?,How many children do you have?,"every pair of words, in real Lao text",0
+t04-01.2,ຂ້ອຍມີລູກສາມຄົນ,I have three children.,"every pair of words, in real Lao text",0
+t04-02.1,ລູກຊາຍຂອງເຈົ້າອາຍຸຈັກປີ?,How old is your son?,"every pair of words, in real Lao text",0
+t04-02.2,ອາຍຸແປດປີ,He's eight years old.,"whole phrase, in real Lao text",7
+t04-03.1,ເຈົ້າອາຍຸຈັກປີ?,How old are you?,"whole phrase, in real Lao text",3
+t04-03.2,ຊາວເຈັດປີ,Twenty-seven.,"whole phrase, in real Lao text",1
+t04-04.1,ອັນນີ້ເທົ່າໃດ?,How much is this?,"every pair of words, in real Lao text",0
+t04-04.2,ສາມສິບພັນກີບ,Thirty thousand kip.,"whole phrase, in real Lao text",1
+t04-05.1,ຫ້າສິບພັນກີບ,Fifty thousand kip.,"whole phrase, in real Lao text",13
+t04-05.2,ແພງຫຼາຍຫຼຸດໄດ້ບໍ?,That's very expensive. Can you lower it?,"every pair of words, in real Lao text",0
+t04-05.3,ໄດ້ສີ່ສິບພັນ,Yes. Forty thousand.,"every pair of words, in real Lao text",0
+t05-01.1,ກິນເຂົ້າແລ້ວບໍ?,Have you eaten yet?,"whole phrase, in real Lao text",8
+t05-01.2,ກິນແລ້ວຂອບໃຈ,"Yes, I've eaten. Thanks.","every pair of words, in real Lao text",0
+t05-02.1,ເຈົ້າກິນໝູບໍ?,Do you eat pork?,"every pair of words, in real Lao text",0
+t05-02.2,ບໍ່ກິນຂ້ອຍກິນໄກ່,No. I eat chicken.,"every pair of words, in real Lao text",0
+t05-03.1,ເຈົ້າຫິວເຂົ້າບໍ?,Are you hungry?,not found together: ເຈົ້າຫິວເຂົ້າ,0
+t05-03.2,ບໍ່ຂ້ອຍອີ່ມແລ້ວ,"No, I'm full.","every pair of words, in real Lao text",0
+t05-04.1,ແຊບບໍ?,Is it delicious?,"whole phrase, in real Lao text",10
+t05-04.2,ແຊບຫຼາຍຂອບໃຈ,"Very delicious, thank you.","every pair of words, in real Lao text",0
+t05-05.1,ເຈົ້າຢາກກິນຫຍັງ?,What do you want to eat?,"whole phrase, in real Lao text",1
+t05-05.2,ຂ້ອຍຢາກກິນຕຳໝາກຫຸ່ງ,I want to eat papaya salad.,"every pair of words, in real Lao text",0
+t06-01.1,ຈານຢູ່ໃສ?,Where are the plates?,"whole phrase, in real Lao text",1
+t06-01.2,ຢູ່ເຮືອນຄົວ,In the kitchen.,"whole phrase, in real Lao text",12
+t06-02.1,ລະວັງເດີໝໍ້ຮ້ອນຫຼາຍ,Careful! The pot is very hot.,"every pair of words, in real Lao text",0
+t06-02.2,ໂດຍຂອບໃຈ,"Yes, thank you.","whole phrase, in real Lao text",11
+t06-03.1,ໃສ່ໝາກເຜັດບໍ?,Do you want chili in it?,"every pair of words, in real Lao text",0
+t06-03.2,ບໍ່ໃສ່ຂ້ອຍບໍ່ມັກເຜັດ,No. I don't like it spicy.,"every pair of words, in real Lao text",0
+t06-04.1,ໃສ່ຫຍັງກ່ອນ?,What goes in first?,"every pair of words, in real Lao text",0
+t06-04.2,ໃສ່ນ້ຳມັນກ່ອນ,Put the oil in first.,"every pair of words, in real Lao text",0
+t06-05.1,ເຈົ້າມັກແຕ່ງກິນບໍ?,Do you like to cook?,"every pair of words, in real Lao text",0
+t06-05.2,ມັກຂ້ອຍມັກປີ້ງໄກ່,Yes. I like to grill chicken.,"every pair of words, in real Lao text",0
+t07-01.1,ສະບາຍດີເຊີນນັ່ງ,Hello! Please have a seat.,"every pair of words, in real Lao text",0
+t07-01.2,ຂອບໃຈ,Thank you.,"whole phrase, in real Lao text",8903
+t07-01.3,ຮັບຫຍັງດີ?,What would you like?,"every pair of words, in real Lao text",0
+t07-02.1,ຂໍເຝີແດ່,"Noodle soup, please.",not found together: ເຝີແດ່,0
+t07-02.2,ເອົາຈັກຖ້ວຍ?,How many bowls?,"every pair of words, in real Lao text",0
+t07-03.1,ເອົາຈັກແກ້ວ?,How many bottles?,"whole phrase, in real Lao text",1
+t07-03.2,ເອົາສອງແກ້ວ,Two bottles.,"every pair of words, in real Lao text",0
+t07-04.1,ເອົາຫຍັງຕື່ມບໍ?,Anything else?,"every pair of words, in real Lao text",0
+t07-04.2,ພໍແລ້ວຂອບໃຈ,"That's enough, thank you.","every pair of words, in real Lao text",0
+t07-05.1,ກິນຢູ່ນີ້ຫຼືຫໍ່ກັບບ້ານ?,Eat here or take it home?,"every pair of words, in real Lao text",0
+t07-05.2,ຫໍ່ກັບບ້ານແດ່,"To go, please.","every pair of words, in real Lao text",0
+t07-06.1,ໄລ່ເງິນແດ່,"The bill, please.",not found together: ໄລ່ເງິນແດ່,0
+t07-06.2,ໂດຍທັງໝົດເກົ້າສິບພັນກີບ,"Yes. The total is 90,000 kip.","every pair of words, in real Lao text",0
+t07-07.1,ຈ່າຍບັດໄດ້ບໍ?,Can I pay by card?,"every pair of words, in real Lao text",0
+t07-07.2,ໄດ້,"Yes, you can.","whole phrase, in real Lao text",743205
+t08-01.1,ມື້ອື່ນເຈົ້າຊິເຮັດຫຍັງ?,What will you do tomorrow?,"every pair of words, in real Lao text",0
+t08-01.2,ຂ້ອຍຊິເຮັດວຽກ,I'm going to work.,"every pair of words, in real Lao text",0
+t08-02.1,ມື້ນີ້ແມ່ນວັນຫຍັງ?,What day is it today?,"whole phrase, in real Lao text",1
+t08-02.2,ມື້ນີ້ແມ່ນວັນອັງຄານ,Today is Tuesday.,"every pair of words, in real Lao text",0
+t08-03.1,ວັນອາທິດເຈົ້າເຮັດວຽກບໍ?,Do you work on Sunday?,not found together: ວັນອາທິດເຈົ້າ,0
+t08-03.2,ບໍ່ຂ້ອຍເຮັດວຽກວັນຈັນແລະວັນສຸກ,No. I work Monday and Friday.,"every pair of words, in real Lao text",0
+t08-04.1,ດຽວນີ້ຈັກໂມງ?,What time is it now?,not found together: ດຽວນີ້ຈັກ,0
+t08-04.2,ຫ້າໂມງເຄິ່ງ,Half past five.,"whole phrase, in real Lao text",1
+t08-05.1,ເຈົ້າຊິມາຍາມໃດ?,When will you come?,"every pair of words, in real Lao text",0
+t08-05.2,ມື້ອື່ນຕອນແລງຫົກໂມງ,"Tomorrow evening, at six.","every pair of words, in real Lao text",0
+t09-01.1,ຂໍໂທດຫ້ອງນ້ຳຢູ່ໃສ?,"Excuse me, where is the bathroom?","every pair of words, in real Lao text",0
+t09-01.2,ຢູ່ນັ້ນ,It's there.,"whole phrase, in real Lao text",1715
+t09-02.1,ເຈົ້າຕື່ນຈັກໂມງ?,What time do you wake up?,not found together: ຕື່ນຈັກ,0
+t09-02.2,ທຸກມື້ຂ້ອຍຕື່ນຫົກໂມງເຄິ່ງ,I wake up at half past six every day.,not found together: ທຸກມື້ຂ້ອຍ and ຕື່ນຫົກ,0
+t09-03.1,ມື້ນີ້ເຈົ້າຊິເຮັດຫຍັງ?,What are you going to do today?,"every pair of words, in real Lao text",0
+t09-03.2,ຂ້ອຍຊິຊັກເຄື່ອງນຸ່ງ,I'm going to wash clothes.,"every pair of words, in real Lao text",0
+t09-04.1,ຮ້ອນຫຼາຍເປີດປ່ອງຢ້ຽມແດ່,"It's very hot. Open the window, please.",not found together: ປ່ອງຢ້ຽມແດ່,0
+t09-04.2,ໄດ້ເປີດແລ້ວ,Okay. It's open now.,"whole phrase, in real Lao text",12
+t09-05.1,ຕອນແລງເຈົ້າມັກເຮັດຫຍັງ?,What do you like to do in the evening?,not found together: ຕອນແລງເຈົ້າ,0
+t09-05.2,ຂ້ອຍມັກພັກຜ່ອນແລະອ່ານປຶ້ມ,I like to rest and read books.,not found together: ມັກພັກຜ່ອນ,0
+t10-01.1,ລ້ຽວຊ້າຍບໍ?,Do I turn left?,"every pair of words, in real Lao text",0
+t10-01.2,ບໍ່ລ້ຽວຂວາ,"No, turn right.","every pair of words, in real Lao text",0
+t10-02.1,ໂຮງຮຽນຢູ່ໄກບໍ?,Is the school far?,"every pair of words, in real Lao text",0
+t10-02.2,ບໍ່ໄກຍ່າງໄປໄດ້,Not far. You can walk.,"every pair of words, in real Lao text",0
+t10-03.1,ຂໍໂທດທະນາຄານຢູ່ໃສ?,"Excuse me, where is the bank?","every pair of words, in real Lao text",0
+t10-03.2,ໄປຊື່ໆຢູ່ໃກ້ຕະຫຼາດ,Go straight. It's near the market.,"every pair of words, in real Lao text",0
+t10-04.1,ເຈົ້າຊິໄປສະໜາມບິນແນວໃດ?,How will you get to the airport?,not found together: ສະໜາມບິນແນວໃດ,0
+t10-04.2,ຂ້ອຍຊິຂີ່ລົດເມໄປ,I'll take the bus.,"every pair of words, in real Lao text",0
+t10-05.1,ຂ້ອຍຢາກຊື້ປີ້ໄປວຽງຈັນ,I want to buy a ticket to Vientiane.,"every pair of words, in real Lao text",0
+t10-05.2,ເອົາຈັກໃບ?,How many?,"every pair of words, in real Lao text",0
+t11-01.1,ເຈົ້າເມື່ອຍບໍ?,Are you tired?,"whole phrase, in real Lao text",2
+t11-01.2,ເມື່ອຍຂ້ອຍຢາກນອນ,Yes. I want to sleep.,"every pair of words, in real Lao text",0
+t11-02.1,ຂ້ອຍເຈັບຫົວ,I have a headache.,"whole phrase, in real Lao text",3
+t11-02.2,ກິນຢາແລ້ວບໍ?,Have you taken medicine?,"every pair of words, in real Lao text",0
+t11-03.1,ມື້ນີ້ອາກາດເປັນແນວໃດ?,How is the weather today?,not found together: ມື້ນີ້ອາກາດ,0
+t11-03.2,ຮ້ອນຫຼາຍບໍ່ມີລົມ,Very hot. There's no wind.,"every pair of words, in real Lao text",0
+t11-04.1,ເຈົ້າມັກເຮັດຫຍັງ?,What do you like to do?,"whole phrase, in real Lao text",1
+t11-04.2,ຂ້ອຍມັກຮ້ອງເພງແລະຟ້ອນ,I like to sing and dance.,"every pair of words, in real Lao text",0
+t11-05.1,ເຈົ້າເວົ້າພາສາລາວເກັ່ງແທ້,You speak Lao really well.,"every pair of words, in real Lao text",0
+t11-05.2,ຂອບໃຈຫຼາຍໆເຈົ້າໃຈດີ,Thank you very much. You're kind.,"every pair of words, in real Lao text",0
+t12-01.1,ສະບາຍດີຢາກໄດ້ຫຍັງ?,Hello! What do you want?,"every pair of words, in real Lao text",0
+t12-01.2,ຂ້ອຍຢາກຊື້ໝາກໄມ້,I want to buy fruit.,"every pair of words, in real Lao text",0
+t12-01.3,ອັນນີ້ຫວານຫຼາຍ,This one is very sweet.,"every pair of words, in real Lao text",0
+t12-01.4,ລາຄາເທົ່າໃດ?,How much is it?,"whole phrase, in real Lao text",73
+t12-01.5,ສາມສິບພັນກີບ,Thirty thousand kip.,"whole phrase, in real Lao text",1
+t12-01.6,ແພງຫຼາຍຫຼຸດໄດ້ບໍ?,That's expensive. Can you lower the price?,"every pair of words, in real Lao text",0
+t12-01.7,ໄດ້ຊາວຫ້າພັນ,Okay. Twenty-five thousand.,"every pair of words, in real Lao text",0
+t12-01.8,ຂອບໃຈເດີຂ້ອຍເອົາອັນນີ້,Thanks! I'll take this one.,"every pair of words, in real Lao text",0
+t12-02.1,ສະບາຍດີເຊີນນັ່ງຮັບຫຍັງດີ?,"Hello, have a seat. What would you like?","every pair of words, in real Lao text",0
+t12-02.2,ເຈົ້າແນະນຳຫຍັງ?,What do you recommend?,"every pair of words, in real Lao text",0
+t12-02.3,ຕຳໝາກຫຸ່ງແລະປີ້ງໄກ່ແຊບຫຼາຍ,The papaya salad and grilled chicken are delicious.,not found together: ຕຳໝາກຫຸ່ງແລະ,0
+t12-02.4,ຂ້ອຍມັກຕຳໝາກຫຸ່ງແຕ່ບໍ່ມັກເຜັດ,"I like papaya salad, but I don't like it spicy.","every pair of words, in real Lao text",0
+t12-02.5,ບໍ່ເປັນຫຍັງບໍ່ໃສ່ໝາກເຜັດ,No problem. No chili in it.,"every pair of words, in real Lao text",0
+t12-02.6,ຂໍເຂົ້າໜຽວແລະນ້ຳນຳ,"Sticky rice and water too, please.",not found together: ຂໍເຂົ້າໜຽວ,0
+t12-02.7,ແນ່ນອນເອົາຫຍັງຕື່ມບໍ?,Of course. Anything else?,"every pair of words, in real Lao text",0
+t12-02.8,ພໍແລ້ວຂອບໃຈ,"That's all, thank you.","every pair of words, in real Lao text",0
+t12-03.1,ສະບາຍດີແມ່ນີ້ແມ່ນແອນນາ,"Hi, Mom. This is Anna.","every pair of words, in real Lao text",0
+t12-03.2,ສະບາຍດີປ້າຍິນດີທີ່ໄດ້ຮູ້ຈັກ,"Hello, Auntie. Nice to meet you.",not found together: ສະບາຍດີປ້າ,0
+t12-03.3,ລູກມາຈາກໃສ?,"Where are you from, dear?","every pair of words, in real Lao text",0
+t12-03.4,ຂ້ອຍມາຈາກອາເມລິກາ,I'm from America.,"every pair of words, in real Lao text",0
+t12-03.5,ຢູ່ລາວດົນແລ້ວບໍ?,Have you been in Laos long?,"every pair of words, in real Lao text",0
+t12-03.6,ສອງເດືອນແລ້ວ,Two months now.,"whole phrase, in real Lao text",13
+t12-03.7,ເຈົ້າເວົ້າລາວເກັ່ງແທ້ກິນເຂົ້າແລ້ວບໍ?,You speak Lao so well! Have you eaten?,"every pair of words, in real Lao text",0
+t12-03.8,ຂອບໃຈປ້າຍັງບໍ່ໄດ້ກິນ,"Thank you, Auntie. Not yet.","every pair of words, in real Lao text",0
+t12-03.9,ເຊີນກິນນຳກັນເດີ,Please eat with us!,"every pair of words, in real Lao text",0
+t12-04.1,ຂໍໂທດໄປຕະຫຼາດແນວໃດ?,"Excuse me, how do I get to the market?","every pair of words, in real Lao text",0
+t12-04.2,ໄປຊື່ໆຂ້າມຖະໜົນແລ້ວລ້ຽວຂວາ,"Go straight, cross the street, then turn right.","every pair of words, in real Lao text",0
+t12-04.3,ຂ້ອຍບໍ່ເຂົ້າໃຈເວົ້າຊ້າໆແດ່,I don't understand. Please speak slowly.,not found together: ຊ້າໆແດ່,0
+t12-04.4,ໄປຊື່ໆລ້ຽວຂວາຕະຫຼາດຢູ່ຂ້າງວັດ,Go straight. Turn right. The market is next to the temple.,"every pair of words, in real Lao text",0
+t12-04.5,ເຂົ້າໃຈແລ້ວຍ່າງໄປໄກບໍ?,I understand now. Is it far to walk?,"every pair of words, in real Lao text",0
+t12-04.6,ບໍ່ໄກສິບນາທີ,Not far. Ten minutes.,"every pair of words, in real Lao text",0
+t12-04.7,ຂອບໃຈຫຼາຍໆ,Thank you very much.,"whole phrase, in real Lao text",199
+t12-05.1,ວັນເສົາເຈົ້າວ່າງບໍ?,Are you free on Saturday?,not found together: ວັນເສົາເຈົ້າ,0
+t12-05.2,ວ່າງເປັນຫຍັງ?,"Yes, I'm free. Why?","every pair of words, in real Lao text",0
+t12-05.3,ໄປທ່ຽວວັດນຳກັນບໍ?,Shall we go see the temples together?,not found together: ວັດນຳກັນ,0
+t12-05.4,ດີຫຼາຍໄປຈັກໂມງ?,Great! What time shall we go?,"every pair of words, in real Lao text",0
+t12-05.5,ແປດໂມງຕອນເຊົ້າຂີ່ຕຸກຕຸກໄປ,Eight in the morning. We'll take a tuk-tuk.,not found together: ຂີ່ຕຸກຕຸກ and ຕຸກຕຸກໄປ,0
+t12-05.6,ຕົກລົງຂ້ອຍຊິລໍຖ້າຢູ່ໂຮງແຮມ,Okay. I'll wait at the hotel.,"every pair of words, in real Lao text",0
+t12-05.7,ພົບກັນໃໝ່ວັນເສົາເດີ,See you again on Saturday!,not found together: ພົບກັນໃໝ່ວັນເສົາ,0

@@ -11,7 +11,13 @@ from content import ROOT, Course, ref, show
 OUT = os.path.join(ROOT, 'review')
 COLUMNS = ['ref', 'lao', 'pronunciation', 'english', 'checked', 'new_lao', 'new_pronunciation', 'new_english', 'note', 'id']
 FILL_IN = COLUMNS[4:9]
-SPECIAL = {'ສະໜາມບິນ': 'Is the tone right? Wiktionary gives a high tone on ໜາມ. This app has a low rising one.'}
+RARE = 'Would you say it like this? We could not find these words together in Lao text.'
+
+
+def not_found():
+    """The lines that were looked up in real Lao text and not found: {id: text}"""
+    with open(os.path.join(ROOT, 'data', 'sentences.csv'), encoding='utf-8-sig', newline='') as f:
+        return {r['id']: r['lao'] for r in csv.DictReader(f) if r['found'].startswith('not found')}
 
 CSS = '''
 @font-face{font-family:Lao;src:url(../app/fonts/lao-looped-var.woff2);font-weight:400 700}
@@ -54,21 +60,25 @@ def page(title, body):
 
 
 INTRO = '''<p>Is this what people say in everyday Vientiane Lao? Tick OK, or write the better version on the right.
-Shaded rows need the most care: only one source backs them. No Lao speaker has checked the sentences yet.</p>
+Shaded rows need the most care. No Lao speaker has checked the sentences yet.</p>
 <div class="who"><span>Checked by</span><span>Date</span></div>'''
 
 
 def unit_page(c, u):
-    words = [dict(id=ref(u['id'], 'word', w['id'], n), lo=w['lo'], rom=w['rom'], en=', '.join([w['en']] + w.get('alt', [])), flag=w['status'] != 'confirmed',
-                  ask=SPECIAL.get(w['lo'])) for n, w in enumerate(u['words'], 1)]
-    sents = [dict(id=s['id'], lo=s['lo'], rom=c.rom_of(s['lo']), en=s['en']) for s in u['sentences']]
+    words = [dict(id=ref(u['id'], 'word', w['id'], n), lo=w['lo'], rom=w['rom'], en=', '.join([w['en']] + w.get('alt', [])), flag=w['status'] != 'confirmed') for n, w in enumerate(u['words'], 1)]
+    rare = not_found()
+
+    def look(i, x):
+        odd = i in rare and rare[i].replace(' ', '') == x['lo'].replace(' ', '').replace('/', '') and not x.get('checked')
+        return dict(flag=odd, ask=RARE if odd else '')
+    sents = [dict(id=s['id'], lo=s['lo'], rom=c.rom_of(s['lo']), en=s['en'], **look(s['id'], s)) for s in u['sentences']]
     body = [f'<h1>Unit {u["id"]}: {e(u["title"])}</h1>', INTRO, f'<h2>Words ({len(words)})</h2>', table(words),
             f'<h2>Sentences ({len(sents)})</h2>', table(sents, '36%'), '<h2>Conversations</h2>']
     for t in u['talks']:
         if t.get('title'):
             body.append(f'<h2>{e(t["title"])}</h2>')
         first = t['lines'][0]['who']
-        body.append(table([dict(id=f'{t["id"]}.{n}', lo=l['lo'], rom=c.rom_of(l['lo']), en=l['en'], cls='' if l['who'] == first else 'me') for n, l in enumerate(t['lines'], 1)], '36%'))
+        body.append(table([dict(id=f'{t["id"]}.{n}', lo=l['lo'], rom=c.rom_of(l['lo']), en=l['en'], cls='' if l['who'] == first else 'me', **look(f'{t["id"]}.{n}', l)) for n, l in enumerate(t['lines'], 1)], '36%'))
         body.append('<p></p>')
     body.append('<h2>Grammar tips in the app</h2>' + ''.join(f'<div class="tip"><b>{e(t["title"])}</b><br>{e(t["body"])}</div>' for t in u['tips']))
     return page(f'Unit {u["id"]}: {u["title"]}', ''.join(body))
@@ -118,11 +128,11 @@ def unverified(c):
     lines = sum(len(t['lines']) for u in c.units for t in u['talks'])
     checked = sum(1 for r in c.rows() if r[1] in ('sentence', 'conversation') and r[6].get('checked'))
     out += ['## Also not checked by a Lao speaker', '',
-            f'- **All {sents} example sentences and {lines} conversation lines.** They were written for this app from the words above and common patterns.' + (f' {checked} have since been checked.' if checked else ''),
+            f'- **All {sents} example sentences and {lines} conversation lines.** They were written for this app from the words above and common patterns. `data/sentences.csv` says how much of each one turns up in real Lao text.' + (f' {checked} have since been checked.' if checked else ''),
             '- **The pronunciation of whole sentences.** It is joined from the single words. In fast speech some tones soften.',
-            '- **ສະໜາມບິນ (airport).** The meaning is confirmed, but Wiktionary gives a high tone on ໜາມ where this app has a low rising one.',
             '- **ບໍ (yes/no question).** Northern Illinois University writes it ບໍ, as this app does. Wikipedia writes ບໍ່, the same as "not".',
             '- **ຈືນ (fry).** Wiktionary has both ຈືນ and ຈຶນ. The MOPT dictionary has only ຈຶນ.',
+            '- **Three tones come from the spelling rules only:** ໝາກເລັ່ນ (tomato), ເມນູ (menu) and ຕຸກຕຸກ (tuk-tuk). All other tones match Wiktionary or SEAlang, see `data/tones.csv`.',
             '- **The names of the consonants** (ກໍ ໄກ່ and so on). Schools use a few different example words.',
             '- **The grammar tips.**', '']
     with open(os.path.join(ROOT, 'UNVERIFIED.md'), 'w', encoding='utf-8', newline='\n') as f:

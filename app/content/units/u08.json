@@ -11,10 +11,10 @@
   ],
   "lessons": [
     {"id": "8-1", "title": "Today and tomorrow", "words": ["mueuenii", "mueueueuen", "mueuewaannii", "mueue", "si"], "sentences": ["s08-01", "s08-02", "s08-03", "s08-04"], "talks": ["t08-01"]},
-    {"id": "8-2", "title": "Monday to Thursday", "words": ["wan", "wanjan", "wanangkhaan", "wanphut", "wanphahat"], "sentences": ["s08-05", "s08-06", "s08-07"], "talks": ["t08-02"]},
+    {"id": "8-2", "title": "Monday to Thursday", "words": ["wan", "wanjan", "wanangkhaan", "wanphut", "wanphahat"], "sentences": ["s08-05", "s08-06", "s08-07", "s08-18"], "talks": ["t08-02"]},
     {"id": "8-3", "title": "Weekend and weeks", "words": ["wansuk", "wansao", "wanaathit", "aathit", "duean"], "sentences": ["s08-08", "s08-09", "s08-10"], "talks": ["t08-03"]},
     {"id": "8-4", "title": "What time is it?", "words": ["moong", "khoeng", "naathii", "suamoong", "diaonii"], "sentences": ["s08-11", "s08-12", "s08-13", "s08-14"], "talks": ["t08-04"]},
-    {"id": "8-5", "title": "Morning to night", "words": ["tawawnsao", "tawawnbaai", "tawawnlaeaeng", "kaangkhueuen", "nyaamdai", "weelaa"], "sentences": ["s08-15", "s08-16", "s08-17"], "talks": ["t08-05"]}
+    {"id": "8-5", "title": "Morning to night", "words": ["tawawnsao", "tawawnbaai", "tawawnlaeaeng", "kaangkhueuen", "nyaamdai", "weelaa"], "sentences": ["s08-15", "s08-16", "s08-17", "s08-19", "s08-20"], "talks": ["t08-05"]}
   ],
   "words": [
     {"id": "mueuenii", "lo": "ມື້ນີ້", "rom": "mʉ̂ʉ-nîi", "en": "today", "pos": "adv", "pic": "calendar", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
@@ -61,7 +61,10 @@
     {"id": "s08-14", "lo": "ຂ້ອຍ ເຮັດ ວຽກ ແປດ ຊົ່ວໂມງ", "en": "I work eight hours.", "alt": ["I work for eight hours", "I worked eight hours", "I work 8 hours"]},
     {"id": "s08-15", "lo": "ຕອນເຊົ້າ ຂ້ອຍ ດື່ມ ກາເຟ", "en": "In the morning I drink coffee.", "alt": ["I drink coffee in the morning", "Mornings I drink coffee"], "orders": ["ຂ້ອຍ ດື່ມ ກາເຟ ຕອນເຊົ້າ"]},
     {"id": "s08-16", "lo": "ເຈົ້າ ຊິ ມາ ຍາມໃດ ?", "en": "When will you come?", "alt": ["When are you coming?", "When are you going to come?"], "orders": ["ຍາມໃດ ເຈົ້າ ຊິ ມາ"]},
-    {"id": "s08-17", "lo": "ມື້ນີ້ ຂ້ອຍ ບໍ່ ມີ ເວລາ", "en": "I don't have time today.", "alt": ["Today I don't have time", "I have no time today", "Today I have no time"], "orders": ["ຂ້ອຍ ບໍ່ ມີ ເວລາ ມື້ນີ້"]}
+    {"id": "s08-17", "lo": "ມື້ນີ້ ຂ້ອຍ ບໍ່ ມີ ເວລາ", "en": "I don't have time today.", "alt": ["Today I don't have time", "I have no time today", "Today I have no time"], "orders": ["ຂ້ອຍ ບໍ່ ມີ ເວລາ ມື້ນີ້"]},
+    {"id": "s08-18", "lo": "ມື້ນີ້ ແມ່ນ ວັນພະຫັດ", "en": "Today is Thursday.", "alt": ["It's Thursday today", "Today's Thursday"]},
+    {"id": "s08-19", "lo": "ຕອນບ່າຍ ມື້ນີ້ ເຈົ້າ ຊິ ໄປ ໃສ ?", "en": "Where are you going this afternoon?", "alt": ["Where will you go this afternoon?"]},
+    {"id": "s08-20", "lo": "ເຈົ້າ ເຮັດ ວຽກ ກາງຄືນ ບໍ ?", "en": "Do you work at night?", "alt": ["Do you work nights?"]}
   ],
   "talks": [
     {"id": "t08-01", "lines": [

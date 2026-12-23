@@ -42,6 +42,7 @@ s01-15,ແມ່ນ ແລ້ວ,mɛɛn lɛ̂ɛo,That's right.,,,,,,s01-15
 s01-16,ເຊີນ ກ່ອນ,sə́ən kɔɔn,"Please, go ahead.",,,,,,s01-16
 s01-17,ຂ້ອຍ ຮູ້ຈັກ ເຈົ້າ,khɔ̀ɔi hûu-ják jâo,I know you.,,,,,,s01-17
 s01-18,ຍິນດີ ຄືກັນ,nyín-dǐi khʉ́ʉ-kǎn,Glad to meet you too.,,,,,,s01-18
+s01-19,ລາກ່ອນ ເດີ,láa-kɔɔn də̌ə,Goodbye!,,,,,,s01-19
 t01-01.1,ເຈົ້າ ສະບາຍດີ ບໍ ?,jâo sa-bǎai-dǐi bɔ̌ɔ?,How are you?,,,,,,t01-01.1
 t01-01.2,ຂ້ອຍ ສະບາຍດີ,khɔ̀ɔi sa-bǎai-dǐi,I'm fine.,,,,,,t01-01.2
 t01-01.2x1,ຂອບໃຈ ເຈົ້າ,khɔ̀ɔp-jǎi jâo,Thank you.,,,,,,t01-01.2x1
@@ -177,6 +178,9 @@ s03-15,ຂ້ອຍ ຮັກ ຄອບຄົວ ຂອງ ຂ້ອຍ,khɔ̀ɔ
 s03-16,ນັ້ນ ແມ່ນ ໝູ່ ຂອງ ຂ້ອຍ,nân mɛɛn muu khɔ̌ɔng khɔ̀ɔi,That's my friend.,,,,,,s03-16
 s03-17,ຄອບຄົວ ຂອງ ເຈົ້າ ຢູ່ ໃສ ?,khɔ̂ɔp-khúa khɔ̌ɔng jâo yuu sǎi?,Where is your family?,,,,,,s03-17
 s03-18,ຂ້ອຍ ຮັກ ເຈົ້າ,khɔ̀ɔi hak jâo,I love you.,,,,,,s03-18
+s03-19,ນີ້ ແມ່ນ ຍ່າ ຂອງ ຂ້ອຍ,nîi mɛɛn nyaa khɔ̌ɔng khɔ̀ɔi,This is my grandmother.,,,,,,s03-19
+s03-20,ພໍ່ເຖົ້າ ຂອງ ຂ້ອຍ ຢູ່ ລາວ,phɔɔ-thào khɔ̌ɔng khɔ̀ɔi yuu láao,My grandfather is in Laos.,,,,,,s03-20
+s03-21,ແມ່ເຖົ້າ ຂອງ ຂ້ອຍ ສະບາຍດີ,mɛɛ-thào khɔ̌ɔng khɔ̀ɔi sa-bǎai-dǐi,My grandmother is fine.,,,,,,s03-21
 t03-01.1,ນີ້ ແມ່ນ ໃຜ ?,nîi mɛɛn phǎi?,Who is this?,,,,,,t03-01.1
 t03-01.2,ນີ້ ແມ່ນ ພໍ່ ຂອງ ຂ້ອຍ,nîi mɛɛn phɔɔ khɔ̌ɔng khɔ̀ɔi,This is my father.,,,,,,t03-01.2
 t03-01.2x1,ຂ້ອຍ ມາ ຈາກ ອາເມລິກາ,khɔ̀ɔi máa jàak ǎa-mée-li-kǎa,I'm from America.,,,,,,t03-01.2x1
@@ -245,6 +249,8 @@ s04-18,ແພງ ຫຼາຍ,phɛ́ɛng lǎai,Very expensive!,,,,,,s04-18
 s04-19,ຫຼຸດ ໄດ້ ບໍ ?,lút dâi bɔ̌ɔ?,Can you lower the price?,,,,,,s04-19
 s04-20,ຂ້ອຍ ຊື້ ອັນ ນີ້,khɔ̀ɔi sʉ̂ʉ ǎn nîi,I'll buy this one.,,,,,,s04-20
 s04-21,ອັນ ນັ້ນ ຖືກ ຫຼາຍ,ǎn nân thʉ̀ʉk lǎai,That one is very cheap.,,,,,,s04-21
+s04-22,ສູນ ໜຶ່ງ ສອງ,sǔun nʉng sɔ̌ɔng,"zero, one, two",,,,,,s04-22
+s04-23,ເຈົ້າ ຂາຍ ຫຍັງ ?,jâo khǎai nyǎng?,What do you sell?,,,,,,s04-23
 t04-01.1,ເຈົ້າ ມີ ລູກ ຈັກ ຄົນ ?,jâo míi lûuk ják khón?,How many children do you have?,,,,,,t04-01.1
 t04-01.2,ຂ້ອຍ ມີ ລູກ ສາມ ຄົນ,khɔ̀ɔi míi lûuk sǎam khón,I have three children.,,,,,,t04-01.2
 t04-01.2x1,ຂ້ອຍ ແຕ່ງງານ ແລ້ວ,khɔ̀ɔi tɛɛng-ngáan lɛ̂ɛo,I'm married.,,,,,,t04-01.2x1
@@ -311,6 +317,7 @@ s05-16,ຂ້ອຍ ມັກ ຕຳໝາກຫຸ່ງ,khɔ̀ɔi mak tǎm-mà
 s05-17,ເຈົ້າ ຢາກ ດື່ມ ກາເຟ ບໍ ?,jâo yàak dʉʉm kǎa-fée bɔ̌ɔ?,Do you want to drink coffee?,,,,,,s05-17
 s05-18,ລາບ ນີ້ ແຊບ ຫຼາຍ,lâap nîi sɛ̂ɛp lǎai,This laap is very delicious.,,,,,,s05-18
 s05-19,ຂ້ອຍ ຢາກ ກິນ ເຝີ,khɔ̀ɔi yàak kǐn fə̌ə,I want to eat noodle soup.,,,,,,s05-19
+s05-20,ອັນ ນີ້ ສົ້ມ ຫຼາຍ,ǎn nîi sòm lǎai,This one is very sour.,,,,,,s05-20
 t05-01.1,ກິນ ເຂົ້າ ແລ້ວ ບໍ ?,kǐn khào lɛ̂ɛo bɔ̌ɔ?,Have you eaten yet?,,,,,,t05-01.1
 t05-01.2,ກິນ ແລ້ວ / ຂອບໃຈ,"kǐn lɛ̂ɛo, khɔ̀ɔp-jǎi","Yes, I've eaten. Thanks.",,,,,,t05-01.2
 t05-01.2x1,ແພງ ຫຼາຍ,phɛ́ɛng lǎai,Very expensive!,,,,,,t05-01.2x1
@@ -377,6 +384,9 @@ s06-16,ຂ້ອຍ ມັກ ແຕ່ງກິນ,khɔ̀ɔi mak tɛɛng-kǐn,I
 s06-17,ລ້າງ ຜັກ ກ່ອນ,lâang phák kɔɔn,Wash the vegetables first.,,,,,,s06-17
 s06-18,ຕົ້ມ ໄຂ່ ສອງ ໜ່ວຍ,tôm khai sɔ̌ɔng nuai,Boil two eggs.,,,,,,s06-18
 s06-19,ຂ້ອຍ ຢາກ ກິນ ປີ້ງ ປາ,khɔ̀ɔi yàak kǐn pîing pǎa,I want to eat grilled fish.,,,,,,s06-19
+s06-20,ໄຟ ຮ້ອນ / ລະວັງ ເດີ,"fái hɔ̂ɔn, la-wáng də̌ə",The fire is hot. Be careful!,,,,,,s06-20
+s06-21,ຈືນ ປາ ກ່ອນ,jʉ̌ʉn pǎa kɔɔn,Fry the fish first.,,,,,,s06-21
+s06-22,ຂ້ອຍ ຕັດ ຊີ້ນງົວ,khɔ̀ɔi tát sîin-ngúa,I'm cutting the beef.,,,,,,s06-22
 t06-01.1,ຈານ ຢູ່ ໃສ ?,jǎan yuu sǎi?,Where are the plates?,,,,,,t06-01.1
 t06-01.2,ຢູ່ ເຮືອນຄົວ,yuu hʉ́an-khúa,In the kitchen.,,,,,,t06-01.2
 t06-01.2x1,ແຊບ ຫຼາຍ,sɛ̂ɛp lǎai,Very delicious!,,,,,,t06-01.2x1
@@ -441,6 +451,8 @@ s07-16,ທັງໝົດ ເທົ່າໃດ ?,tháng-mót thao-dǎi?,How muc
 s07-17,ໄລ່ເງິນ ແດ່,lai-ngə́n dɛɛ,"The bill, please.",,,,,,s07-17
 s07-18,ທັງໝົດ ຮ້ອຍ ຊາວ ພັນ ກີບ,tháng-mót hɔ̂ɔi sáao phán kìip,"The total is 120,000 kip.",,,,,,s07-18
 s07-19,ຈ່າຍ ບັດ ໄດ້ ບໍ ?,jaai bát dâi bɔ̌ɔ?,Can I pay by card?,,,,,,s07-19
+s07-20,ນັ່ງ ໂຕະ ນີ້ ໄດ້ ບໍ ?,nang tó nîi dâi bɔ̌ɔ?,Can I sit at this table?,,,,,,s07-20
+s07-21,ຂໍ ນ້ຳ ສອງ ຈອກ ແດ່,khɔ̌ɔ nâm sɔ̌ɔng jɔ̀ɔk dɛɛ,"Two glasses of water, please.",,,,,,s07-21
 t07-01.1,ສະບາຍດີ / ເຊີນ ນັ່ງ,"sa-bǎai-dǐi, sə́ən nang",Hello! Please have a seat.,,,,,,t07-01.1
 t07-01.2,ຂອບໃຈ,khɔ̀ɔp-jǎi,Thank you.,,,,,,t07-01.2
 t07-01.3,ຮັບ ຫຍັງ ດີ ?,hap nyǎng dǐi?,What would you like?,,,,,,t07-01.3
@@ -513,6 +525,9 @@ s08-14,ຂ້ອຍ ເຮັດ ວຽກ ແປດ ຊົ່ວໂມງ,khɔ�
 s08-15,ຕອນເຊົ້າ ຂ້ອຍ ດື່ມ ກາເຟ,tɔ̌ɔn-sâo khɔ̀ɔi dʉʉm kǎa-fée,In the morning I drink coffee.,,,,,,s08-15
 s08-16,ເຈົ້າ ຊິ ມາ ຍາມໃດ ?,jâo si máa nyáam-dǎi?,When will you come?,,,,,,s08-16
 s08-17,ມື້ນີ້ ຂ້ອຍ ບໍ່ ມີ ເວລາ,mʉ̂ʉ-nîi khɔ̀ɔi bɔɔ míi wée-láa,I don't have time today.,,,,,,s08-17
+s08-18,ມື້ນີ້ ແມ່ນ ວັນພະຫັດ,mʉ̂ʉ-nîi mɛɛn wán-pha-hát,Today is Thursday.,,,,,,s08-18
+s08-19,ຕອນບ່າຍ ມື້ນີ້ ເຈົ້າ ຊິ ໄປ ໃສ ?,tɔ̌ɔn-baai mʉ̂ʉ-nîi jâo si pǎi sǎi?,Where are you going this afternoon?,,,,,,s08-19
+s08-20,ເຈົ້າ ເຮັດ ວຽກ ກາງຄືນ ບໍ ?,jâo het wîak kǎang-khʉ́ʉn bɔ̌ɔ?,Do you work at night?,,,,,,s08-20
 t08-01.1,ມື້ອື່ນ ເຈົ້າ ຊິ ເຮັດ ຫຍັງ ?,mʉ̂ʉ-ʉʉn jâo si het nyǎng?,What will you do tomorrow?,,,,,,t08-01.1
 t08-01.2,ຂ້ອຍ ຊິ ເຮັດ ວຽກ,khɔ̀ɔi si het wîak,I'm going to work.,,,,,,t08-01.2
 t08-01.2x1,ຂ້ອຍ ໄປ ໂຮງຮຽນ ມື້ວານນີ້,khɔ̀ɔi pǎi hóong-hían mʉ̂ʉ-wáan-nîi,I went to school yesterday.,,,,,,t08-01.2x1
@@ -577,6 +592,7 @@ s09-15,ຂ້ອຍ ມັກ ອ່ານ ປຶ້ມ,khɔ̀ɔi mak aan pʉ̂m
 s09-16,ມື້ນີ້ ຂ້ອຍ ພັກຜ່ອນ ຢູ່ ເຮືອນ,mʉ̂ʉ-nîi khɔ̀ɔi phak-phɔɔn yuu hʉ́an,Today I'm resting at home.,,,,,,s09-16
 s09-17,ຂຽນ ຊື່ ຂອງ ເຈົ້າ ແດ່,khǐan sʉʉ khɔ̌ɔng jâo dɛɛ,Please write your name.,,,,,,s09-17
 s09-18,ຟັງ ຂ້ອຍ ແດ່,fáng khɔ̀ɔi dɛɛ,"Listen to me, please.",,,,,,s09-18
+s09-19,ຫ້ອງ ນີ້ ມີ ສອງ ຕຽງ,hɔ̀ɔng nîi míi sɔ̌ɔng tǐang,This room has two beds.,,,,,,s09-19
 t09-01.1,ຂໍໂທດ / ຫ້ອງນ້ຳ ຢູ່ ໃສ ?,"khɔ̌ɔ-thôot, hɔ̀ɔng-nâm yuu sǎi?","Excuse me, where is the bathroom?",,,,,,t09-01.1
 t09-01.2,ຢູ່ ນັ້ນ,yuu nân,It's there.,,,,,,t09-01.2
 t09-01.2x1,ຕອນເຊົ້າ,tɔ̌ɔn-sâo,In the morning.,,,,,,t09-01.2x1
@@ -644,6 +660,7 @@ s10-17,ຂ້ອຍ ຢາກ ຊື້ ປີ້ ສອງ ໃບ,khɔ̀ɔi yà
 s10-18,ຂັບ ລົດ ລະວັງ ເດີ,kháp lot la-wáng də̌ə,Drive carefully!,,,,,,s10-18
 s10-19,ຖະໜົນ ນີ້ ຊື່ ຫຍັງ ?,tha-nǒn nîi sʉʉ nyǎng?,What's this street called?,,,,,,s10-19
 s10-20,ຍ່າງ ໄປ ວັດ ໄດ້ ບໍ ?,nyaang pǎi wat dâi bɔ̌ɔ?,Can I walk to the temple?,,,,,,s10-20
+s10-21,ຂ້ອຍ ຂີ່ ລົດຈັກ ໄປ ຕະຫຼາດ,khɔ̀ɔi khii lot-ják pǎi ta-làat,I ride a motorbike to the market.,,,,,,s10-21
 t10-01.1,ລ້ຽວ ຊ້າຍ ບໍ ?,lîao sâai bɔ̌ɔ?,Do I turn left?,,,,,,t10-01.1
 t10-01.2,ບໍ່ / ລ້ຽວ ຂວາ,"bɔɔ, lîao khǔa","No, turn right.",,,,,,t10-01.2
 t10-01.2x1,ຂ້ອຍ ຕື່ນ ຫົກ ໂມງ,khɔ̀ɔi tʉʉn hók móong,I wake up at six.,,,,,,t10-01.2x1
@@ -711,6 +728,11 @@ s11-17,ເຈົ້າ ເວົ້າ ພາສາ ລາວ ເກັ່ງ �
 s11-18,ລູກສາວ ຂອງ ເຈົ້າ ໜ້າຮັກ ແທ້,lûuk-sǎao khɔ̌ɔng jâo nàa-hak thɛ̂ɛ,Your daughter is really cute.,,,,,,s11-18
 s11-19,ເຈົ້າ ໃຈດີ ຫຼາຍ,jâo jǎi-dǐi lǎai,You're very kind.,,,,,,s11-19
 s11-20,ປະເທດ ລາວ ງາມ ແທ້,pa-thêet láao ngáam thɛ̂ɛ,Laos is really beautiful.,,,,,,s11-20
+s11-21,ຂ້ອຍ ເສຍໃຈ ຫຼາຍ,khɔ̀ɔi sǐa-jǎi lǎai,I'm very sad.,,,,,,s11-21
+s11-22,ຢ່າ ຢ້ານ,yaa yâan,Don't be afraid!,,,,,,s11-22
+s11-23,ມື້ນີ້ ແດດ ຮ້ອນ ຫຼາຍ,mʉ̂ʉ-nîi dɛ̀ɛt hɔ̂ɔn lǎai,The sun is very hot today.,,,,,,s11-23
+s11-24,ຍິ້ມ ແດ່,nyîm dɛɛ,"Smile, please!",,,,,,s11-24
+s11-25,ໝາ ຂອງ ເຈົ້າ ຊື່ ຫຍັງ ?,mǎa khɔ̌ɔng jâo sʉʉ nyǎng?,What is your dog's name?,,,,,,s11-25
 t11-01.1,ເຈົ້າ ເມື່ອຍ ບໍ ?,jâo mʉai bɔ̌ɔ?,Are you tired?,,,,,,t11-01.1
 t11-01.2,ເມື່ອຍ / ຂ້ອຍ ຢາກ ນອນ,"mʉai, khɔ̀ɔi yàak nɔ́ɔn",Yes. I want to sleep.,,,,,,t11-01.2
 t11-01.2x1,ຂ້ອຍ ຢາກ ຊື້ ປີ້,khɔ̀ɔi yàak sʉ̂ʉ pîi,I want to buy a ticket.,,,,,,t11-01.2x1

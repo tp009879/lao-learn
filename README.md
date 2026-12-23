@@ -8,7 +8,8 @@ A phone app for learning everyday Lao as spoken in Vientiane. Start with `MORNIN
 | `dist/` | The finished app, made by the build. This is the only folder that goes online. It is not in git |
 | `app/content/` | The course: one file per unit, plus the alphabet and tones |
 | `review/` | Printable sheets for a Lao speaker, and the corrections table |
-| `data/` | What each source says about each word |
+| `data/` | What each source says about each word, where its tone was checked, and how much of each sentence turns up in real Lao text |
+| `NEEDS_REVIEW.md` | What only you or a Lao speaker can settle |
 | `tools/` | The scripts behind the `.bat` files. They need only Python |
 | `tests/` | `npm test` checks the course, rules and tools. `npm run test:ui` plays the app. `npm run test:offline` tests offline use, updates and cut-off downloads in Chromium and WebKit |
 | `DECISIONS.md` | Choices and reasons |
