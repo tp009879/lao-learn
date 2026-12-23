@@ -90,7 +90,7 @@ function letterSheet(x) {
     h('p.hint', cls ? `${cls} class. ` : `${x.len === 'long' ? 'Long' : 'Short'} vowel. `, x.final ? `At the end of a word: ${x.final}.` : '', x.cls && [' Called ', h('span', { lang: 'lo' }, x.say), '.']),
     soundButtons(x.say, { size: 'wide' }),
     h('p', rich(x.note || x.hint || '')),
-    x.closed && h('p', 'Before a final letter it is written ', h('span.in-lao.strong', { lang: 'lo' }, x.closed), x.closedWord ? ', as in:' : '.'),
+    x.closed && h('p', 'Before a final letter it is written ', h('span.keep', h('span.in-lao.strong', { lang: 'lo' }, x.closed), x.closedWord ? ',' : '.'), x.closedWord && ' as in:'),
     x.closedWord && wordLine(x.closedWord),
     wordLine(w)), { label: `Letter ${x.lo}` });
   if (app.state.settings.autoplay) app.audio.play(x.say);

@@ -180,8 +180,9 @@ button.in-lao { text-decoration: underline dotted; text-decoration-thickness: 2p
 .stop-label b { font-size: 17px; font-weight: 600; display: block; }
 .stop-label em { display: inline-block; font: 700 14px/1 var(--head); margin-top: 6px; padding: 6px 11px 5px; border-radius: 11px; background: var(--coral-btn); color: #fff; }
 .stop-label.left { right: 62px; text-align: right; } .stop-label.right { left: 62px; }
-.guide { position: absolute; top: -42px; width: 72px; } .guide.right { left: 47px; } .guide.left { right: 47px; }
-.guide .xang { width: 72px; height: 72px; display: block; }
+/* as big as fits between the stop and the edge of the screen */
+.guide { --g: min(72px, calc(50vw - var(--a, 0px) - 48px)); position: absolute; top: calc(-6px - var(--g) / 2); width: var(--g); } .guide.right { left: 47px; } .guide.left { right: 47px; }
+.guide .xang { width: var(--g); height: var(--g); display: block; }
 .bank-pic { position: absolute; } .bank-pic.right { left: calc(50% + 142px); } .bank-pic.left { right: calc(50% + 142px); }
 .bank-pic .pic { width: 42px; height: 42px; }
 .sea { text-align: center; padding: 30px 24px 20px; position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; }
@@ -400,7 +401,7 @@ select { min-height: 48px; border: 2px solid var(--line); border-radius: 18px; b
 .badge-pic { width: 66px; height: 66px; display: grid; place-items: center; background: var(--line); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: 82px; height: 82px; } .badge-pic .pic { width: 34px; height: 34px; filter: grayscale(1); opacity: .45; } .got .badge-pic, .badge-pic.got { background: radial-gradient(circle, #fffbea 26%, #ffd76e 50%, #f5b32e 74%); } .got .pic, .badge-pic.got .pic { filter: none; opacity: 1; } .badge-pic.big { width: 150px; height: 150px; } .badge-pic.big .pic { width: 64px; height: 64px; }
 
 /* Settings */
-.switch { width: 100%; min-height: 58px; display: flex; align-items: center; gap: 12px; text-align: left; } .knob { width: 54px; height: 32px; border-radius: 16px; background: var(--edge); position: relative; transition: background .18s; flex: none; } [data-theme=dark] .knob { background: #44568f; } .knob::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .18s var(--spring); } .switch[aria-checked=true] .knob { background: var(--jade-btn); } .switch[aria-checked=true] .knob::after { transform: translateX(22px); }
+.switch { width: 100%; min-height: 58px; padding: 6px 0; display: flex; align-items: center; gap: 12px; text-align: left; } .knob { width: 54px; height: 32px; border-radius: 16px; background: var(--edge); position: relative; transition: background .18s; flex: none; } [data-theme=dark] .knob { background: #44568f; } .knob::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .18s var(--spring); } .switch[aria-checked=true] .knob { background: var(--jade-btn); } .switch[aria-checked=true] .knob::after { transform: translateX(22px); }
 .choice { margin: 6px 0 12px; } .choice legend { font-size: 18px; margin-bottom: 7px; padding: 0; } .font-demo { font-size: 34px; text-align: center; }
 .sound-status { background: var(--bg); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; display: grid; gap: 10px; font-size: 16px; } .sound-status .meter { height: 12px; flex: none; }
 .fix-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid var(--line); padding: 6px 0; } .fix-list small { display: block; color: var(--sub); }

@@ -56,6 +56,8 @@ Found by reading and playing all lessons (audit 1):
 - [x] E30. In the first lesson "Find the picture" has only three pictures, and the third one sat alone on the left. It is now in the middle
 - [x] E31. In a grammar tip a full stop could land alone at the start of a line, after a Lao word. Punctuation now stays with its word, and a short phrase such as ສາມສິບຫ້າ (35) is no longer split over two lines
 - [x] E32. The "That page isn't here" page stayed bright on a phone set to dark
+- [x] E33. With large text, Xang next to the lesson that is up next was cut in half by the edge of the screen. Xang now gets smaller to fit
+- [x] E34. With large text, the switches in Settings touched each other. They now have space between them
 
 ## 3. Tools for the audits
 
@@ -225,3 +227,4 @@ Three in a row have to find nothing new.
 | 1 | 2026-12-23 | 24 problems (E1 to E24) in all 72 lessons and quizzes, every word and sentence in every kind of exercise, 24 kinds of exercises right and wrong, and every button on every screen | All fixed |
 | 2 | 2026-12-23 | iPhone SE, light. Automatic checks: nothing. Reading all 72 lessons and quizzes: 5 problems (E25 to E29) | All fixed |
 | 3 | 2026-12-23 | iPhone 14, dark. Automatic checks: nothing. All 72 lessons and quizzes read, all pictures looked at: no wrong answers or repeats, 3 small layout problems (E30 to E32) | All fixed |
+| 4 | 2026-12-23 | Large text, light. All 72 lessons and quizzes read, all pictures looked at: no wrong answers or repeats, 2 small layout problems (E33, E34) | All fixed |
