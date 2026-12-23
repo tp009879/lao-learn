@@ -2,7 +2,7 @@
 // (SOUND=none|some|all runs just one of those; RUNS sets how many times)
 // and checks that each exercise can be answered, and that wrong answers are refused.
 import { load, Report } from './load.mjs';
-import { wordsOf, normEn } from '../app/js/course.js';
+import { wordsOf, normEn, stripMarks } from '../app/js/course.js';
 import { Generator, check, solution, reshuffle, rng, AUDIO_TYPES, enTiles } from '../app/js/engine.js';
 
 const RUNS = Number(process.env.RUNS || 30);
@@ -33,7 +33,7 @@ function verify(t, ex, where, audio) {
       t.ok(w.id === ex.word, `${where}: answer points at the word`);
       for (const o of ex.options) if (o !== w) t.ok(!c.tooSimilar(w, o), `${where}: ${o.lo} could also be right for ${w.lo}`);
       if (ex.type === 'pic') t.ok(new Set(ex.options.map((o) => o.pic)).size === ex.options.length, `${where}: pictures differ`);
-      if (ex.type === 'listen') t.ok(new Set(ex.options.map((o) => o.rom)).size === ex.options.length, `${where}: listen options sound different (${ex.options.map((o) => o.rom)})`);
+      if (ex.type === 'listen') t.ok(ex.options.every((o) => o === w || stripMarks(o.rom) !== stripMarks(w.rom)), `${where}: listen options differ in more than the tone (${ex.options.map((o) => o.rom)})`);
       break;
     }
     case 'build': {
@@ -100,13 +100,14 @@ for (const [name, audio] of Object.entries(SOUND)) {
         t.ok(types.size >= 5, `${id} mixes at least 5 kinds of exercise (${[...types]})`);
         t.ok(types.has('convo'), `${id} has a conversation`);
         // no question twice, no sentence too often, and never the same one twice in a row
-        const keys = scored.filter((e) => e.type !== 'pairs').map((e) => [e.type, e.dir, e.word, e.sentence, e.talk, e.at, e.set, e.target].join('/'));
+        const keys = scored.filter((e) => e.type !== 'pairs').map((e) => (e.type === 'speak' ? `speak ${e.lo}` : [e.type, e.dir, e.word, e.sentence, e.talk, e.at, e.set, e.target].join('/')));
         t.ok(new Set(keys).size === keys.length, `${id} asks the same question twice (${keys.filter((k, i) => keys.indexOf(k) !== i)})`);
         const about = scored.map((e) => e.sentence || e.word || (e.talk && `${e.talk}.${e.at}`));
         for (const s of L.sentences) t.ok(about.filter((x) => x === s).length <= 3, `${id} uses ${s} more than three times`);
         about.forEach((x, i) => t.ok(!x || x !== about[i + 1] || scored[i].type === 'convo', `${id} asks about ${x} twice in a row`));
         if (name === 'all') {
-          t.ok(L.sentences.every((s) => about.includes(s)) || L.sentences.length > 5, `${id} uses all its sentences`);
+          const inTalk = L.talks.flatMap((k) => c.talks.get(k).lines.map((l) => l.lo));
+          for (const s of L.sentences) t.ok(about.includes(s) || inTalk.includes(c.sentences.get(s).lo) || L.sentences.length > 5, `${id} leaves out ${s}`);
           t.ok(scored.filter((e) => e.type === 'speak').length === 3, `${id} has you say three things out loud (${scored.filter((e) => e.type === 'speak').length})`);
         }
         // nothing asked about a word before its card
@@ -130,7 +131,13 @@ for (const [name, audio] of Object.entries(SOUND)) {
       const list = g.practice(ids, id, 12);
       t.ok(list.length === 12, `practice has 12 questions (${list.length})`);
       list.forEach((e) => verify(t, e, `practice after ${id}`, name));
-      t.ok(g.practice(ids.slice(0, 1), id, 5).length === 5, 'practice works with one word');
+      const one = g.practice(ids.slice(0, 1), id, 8);
+      t.ok(one.length === 8 && one[0].focus.includes(ids[0]), 'practice works with one word');
+      for (const l of [list, one]) {
+        const keys = l.map((e) => (e.type === 'speak' ? `speak ${e.lo}` : [e.type, e.dir, e.word, e.sentence, e.words].join('/')));
+        t.ok(new Set(keys).size === keys.length, `practice after ${id} asks nothing twice (${keys.filter((k, i) => keys.indexOf(k) !== i)})`);
+        l.forEach((e, i) => t.ok(!i || !e.sentence || e.sentence !== l[i - 1].sentence, `practice after ${id} uses a sentence twice in a row`));
+      }
       // speaking is never graded, so every word needs another question too, or it would stay due for ever
       for (let n = 1; n <= 12; n++) {
         const due = c.taughtBy(id).slice(-n).map((w) => w.id);

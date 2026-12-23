@@ -122,6 +122,9 @@ export class Session {
     this.body.className = `ex ex-${ex.type}`;
     const el = VIEWS[ex.type].call(this, ex);
     this.body.replaceChildren(el);
+    // on a small screen the start of a conversation makes room for the answers
+    const said = $$('.chat .say:not(.waiting)', el);
+    while (said.length > 1 && this.body.scrollHeight > this.body.clientHeight + 4) said.shift().remove();
     this.body.scrollTop = 0;
     this.body.focus({ preventScroll: true });
     if (this.steps) keep(this);

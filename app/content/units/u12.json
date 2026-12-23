@@ -95,7 +95,7 @@
       {"who": "A", "lo": "ໄປ ຊື່ໆ / ຂ້າມ ຖະໜົນ ແລ້ວ ລ້ຽວ ຂວາ", "en": "Go straight, cross the street, then turn right."},
       {"who": "B", "lo": "ຂ້ອຍ ບໍ່ ເຂົ້າໃຈ / ເວົ້າ ຊ້າໆ ແດ່", "en": "I don't understand. Please speak slowly.", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ມັກ ຟັງ ເພງ", "en": "I like listening to music."}, {"lo": "ເອົາ ສອງ ໃບ", "en": "Two tickets."}]},
       {"who": "A", "lo": "ໄປ ຊື່ໆ / ລ້ຽວ ຂວາ / ຕະຫຼາດ ຢູ່ ຂ້າງ ວັດ", "en": "Go straight. Turn right. The market is next to the temple."},
-      {"who": "B", "lo": "ເຂົ້າໃຈ ແລ້ວ / ຍ່າງ ໄປ ໄກ ບໍ ?", "en": "I understand now. Is it far to walk?", "ask": true, "wrong": [{"lo": "ບໍ່ ເປັນ ຄູ / ເປັນ ນັກຮຽນ", "en": "Not a teacher, a student."}, {"lo": "ຂ້ອຍ ບໍ່ ມັກ ວັດ", "en": "I don't like temples."}]},
+      {"who": "B", "lo": "ເຂົ້າໃຈ ແລ້ວ / ຍ່າງ ໄປ ໄກ ບໍ ?", "en": "I understand now. Is it far to walk?", "ask": true, "wrong": [{"lo": "ຂ້ອຍ ເປັນ ຄູ", "en": "I'm a teacher."}, {"lo": "ຂ້ອຍ ບໍ່ ມັກ ວັດ", "en": "I don't like temples."}]},
       {"who": "A", "lo": "ບໍ່ ໄກ / ສິບ ນາທີ", "en": "Not far. Ten minutes."},
       {"who": "B", "lo": "ຂອບໃຈຫຼາຍໆ", "en": "Thank you very much."}
     ]},

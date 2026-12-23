@@ -3,6 +3,7 @@
 // picture of every screen, so a person can read and look at them.
 //   npm run audit                      all units, iPhone 14
 //   UNITS=3-4  SIZE=se|14|max  LOOK=dark|light  TEXT=large  ENGINE is always Chromium
+//   EVERY=1                            not lessons, but every word and sentence in every kind of exercise
 //   OUT=folder                         where the questions (.txt) and pictures (.jpg) go
 import { createRequire } from 'node:module';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
@@ -105,6 +106,32 @@ const helpers = () => {
       return { problems, result: text(res) };
     },
     async next() { const s = app.session; const ex = s.ex; if ($('.foot.result')) { go().click(); await until(() => s.ex !== ex || s.finished, 'the next one'); } },
+    /** Every question that can be asked about a unit, right and wrong answers included. */
+    async every(u) {
+      const { Generator } = await import(document.querySelector('script[type=module]').src.replace(/main\.js.*/, 'engine.js'));
+      const c = app.course; const unit = c.unit(u); const quiz = `${u}-q`; const pool = c.taughtBy(quiz); const sp = c.sentencesBy(quiz); const g = new Generator(c, { audio: (x) => app.audio.has(x) });
+      const list = [
+        ...unit.words.flatMap((w) => [{ type: 'card', word: w.id, focus: [] }, g.pic(w, pool), g.listen(w, pool), g.pick(w, pool, 'en'), g.pick(w, pool, 'lo'), g.speak(w)]),
+        ...unit.sentences.flatMap((s) => [g.toEnglish(s, sp), g.build(s, pool), g.blank(s, pool), g.listenS(s, sp), g.pickS(s, sp), g.speak(s, true)]),
+        ...unit.talks.flatMap((k) => k.lines.flatMap((l, i) => (l.ask ? [g.convo(k, i), g.speakLine(k, i)] : []))),
+      ].filter(Boolean);
+      L.startLesson(`${u}-1`); await until(() => app.session, 'the lesson'); const s = app.session;
+      const found = []; let scrolls = 0; let most = 0; let mostAt = '';
+      for (const ex of list) {
+        app.state.hearts = { n: 5, at: app.now() }; s.queue = [ex]; s.next(); app.audio.stop();
+        const add = (when) => {
+          const el = $('.ex'); const over = el.scrollHeight - el.clientHeight;
+          if (over > 4 && !when) { scrolls++; if (over > most) { most = over; mostAt = describe(ex).split('\n').slice(0, 2).join(''); } }
+          for (const x of layout()) found.push(`${ex.type}${when} ${ex.sentence || ex.word || ex.talk}: ${x}`);
+        };
+        add('');
+        if (ex.type === 'card' || ex.type === 'speak') continue;
+        s.queue = [ex, ex]; // so the lesson does not end
+        if (ex.tiles) for (const x of $$('.bank .tile')) x.click(); else $$('.opt')[(ex.answer + 1) % ex.options.length].click();
+        add(', all tiles used'); go().click(); await until(() => $('.foot.result'), 'the result'); add(', answered');
+      }
+      return { found: [...new Set(found)], n: list.length, scrolls, most, mostAt };
+    },
     async end() { go().click(); await until(() => !$('.player'), 'the path'); settle(); return { path: layout() }; },
   };
 };
@@ -123,6 +150,13 @@ const worker = async () => {
     if (process.env.TEXT === 'large') await page.evaluate(() => { const { app, save } = window.__lao; app.state.settings.size = 'large'; save(); }).then(() => page.reload()).then(() => page.waitForSelector('body.up'));
     if (u > 1) await page.evaluate((n) => { const { app, G, save } = window.__lao; G.skipTo(app.state, app.course, n, Date.now()); save(); app.refresh(); }, u);
     await page.evaluate(helpers);
+    if (process.env.EVERY) {
+      const r = await page.evaluate((x) => window.__audit.every(x), u); screens += r.n; asked[u] = r.n; spoken[u] = 0;
+      for (const x of r.found) t.ok(false, `unit ${u} ${x}`);
+      for (let i = r.found.length; i < r.n; i++) t.ok(true);
+      console.log(`  unit ${u}: ${r.n} questions, ${r.scrolls} do not fit without scrolling${r.most ? `, at most ${r.most}px (${r.mostAt})` : ''}`);
+      await ctx.close(); continue;
+    }
     for (const id of course.unit(u).lessonIds) {
       const shot = async (k) => { screens++; await page.screenshot({ path: path.join(out, `${id}-${String(k).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 70 }); };
       const bad = (list, what) => { for (const x of list) { t.ok(false, `${id} ${what}: ${x}`); lines.push(`      !! ${x}`); } t.ok(true); };
