@@ -70,10 +70,11 @@ main:focus, .sheet:focus { outline: none; }
 button.lw { padding: 0 3px 3px; margin: 0 -3px; position: relative; min-width: 38px; }
 button.lw::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 0; border-bottom: 2px dotted var(--line); }
 button.lw:active, button.lw.on { background: var(--blue-soft); }
-.lw .lo { font-size: 24px; white-space: nowrap; } .lw .rom { font-size: 14px; line-height: 1.25; white-space: nowrap; }
+.lw .lo { font-size: 24px; white-space: nowrap; padding-bottom: .1em; /* room for the vowels that hang under a letter */ } .lw .rom { font-size: 14px; line-height: 1.25; white-space: nowrap; }
 .is-s .lw .lo, .lo.is-s { font-size: 21px; } .is-s .lw .rom { font-size: 13px; }
 .is-l .lw .lo, .lo.is-l { font-size: 30px; } .is-l .lw .rom { font-size: 16px; }
 .is-xl .lw .lo { font-size: 42px; } .is-xl .lw .rom { font-size: 21px; }
+.lw .lo.low, .word-lo.low { padding-bottom: .24em; } /* a vowel under a letter that already has something under it */
 .lao-gap { width: 14px; }
 .blank .lo { border-bottom: 3px solid var(--blue); min-width: 64px; color: var(--blue-ink); }
 .in-lao { font-size: 1.06em; color: var(--blue-ink); line-height: 1.4; }
@@ -231,7 +232,7 @@ textarea { width: 100%; border: 2px solid var(--line); border-radius: 16px; back
 .word-card { display: grid; gap: 10px; padding-bottom: 6px; }
 .word-top { display: flex; gap: 18px; align-items: center; }
 .word-top .pic.big { width: 78px; height: 78px; }
-.word-lo { font-size: 38px; line-height: 1.45; } .word-rom { font-size: 20px; } .word-en { font: 700 22px/1.25 var(--head); }
+.word-lo { font-size: 38px; line-height: 1.45; padding-bottom: .05em; } .word-rom { font-size: 20px; } .word-en { font: 700 22px/1.25 var(--head); }
 .word-card .snd.wide { justify-content: flex-start; margin: 4px 0; }
 .word-alt { color: var(--sub); }
 .word-tones { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -270,7 +271,7 @@ input:focus, textarea:focus, select:focus { outline: 3px solid var(--blue); outl
 .foot.result > * { max-width: 560px; width: 100%; margin: 0 auto; }
 .foot.right { background: var(--jade-soft); color: var(--jade-ink); } .foot.right .btn { --b: var(--jade-btn); --e: var(--jade-edge); }
 .foot.wrong { background: var(--coral-soft); color: var(--coral-ink); } .foot.wrong .btn { --b: var(--coral-btn); --e: var(--coral-edge); }
-.result-in { display: grid; gap: 8px; max-height: 38dvh; overflow-y: auto; }
+.result-in { display: grid; gap: 8px; max-height: 46dvh; overflow-y: auto; }
 .result-head { display: flex; align-items: center; gap: 12px; } .result-head > div { flex: 1; } .result-head h2 { font-size: 23px; } .result-head p { font-size: 15px; }
 .result-head .round { color: inherit; }
 .result-lao { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--ink); } .result .rom { color: inherit; opacity: .85; }
@@ -296,7 +297,7 @@ input:focus, textarea:focus, select:focus { outline: 3px solid var(--blue); outl
 .opt.sel { background: var(--blue-soft); border-color: var(--blue); box-shadow: 0 4px 0 var(--blue); }
 .opt.yes { background: var(--jade-soft); border-color: var(--jade); box-shadow: 0 4px 0 var(--jade); }
 .opt.no { background: var(--coral-soft); border-color: var(--coral); box-shadow: 0 4px 0 var(--coral); animation: shake .4s; }
-.big-opt { align-items: flex-start; text-align: left; } .opt .lw .lo { font-size: 24px; white-space: normal; line-height: 1.45; } .opt .rom { white-space: normal; font-size: 15px; }
+.big-opt { align-items: flex-start; text-align: left; } .opt .lw .lo { font-size: 24px; white-space: normal; line-height: 1.45; } .opt .rom { white-space: normal; font-size: 15px; } .opt .big-opt .rom { margin-bottom: -2px; }
 .opts.lao .opt { -webkit-touch-callout: none; }
 .opts.pics { grid-template-columns: 1fr 1fr; }
 .opts.pics .opt:nth-child(3):last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
@@ -316,7 +317,7 @@ input:focus, textarea:focus, select:focus { outline: 3px solid var(--blue); outl
 .bank { display: flex; flex-wrap: wrap; gap: 11px 9px; justify-content: center; }
 .slot { display: inline-block; border-radius: 16px; } .slot.empty { background: var(--line); }
 .tile { padding: 7px 14px; min-height: 48px; border-radius: 16px; font-size: 19px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; -webkit-touch-callout: none; }
-.tile .lo { font-size: 23px; line-height: 1.4; } .tile .rom { font-size: 13px; line-height: 1.15; }
+.tile .lo { font-size: 23px; line-height: 1.4; margin-top: -2px; } .tile .rom { font-size: 13px; line-height: 1.15; margin: 5.5px 0 -3px; } /* the vowels under a letter hang low */
 .answer .tile { min-height: calc(var(--row) - 12px); }
 .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
 .pair { min-height: 66px; padding: 6px 10px; font-size: 17px; line-height: 1.25; display: grid; place-items: center; text-align: center; -webkit-touch-callout: none; }

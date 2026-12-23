@@ -10,6 +10,9 @@ const STRENGTH = ['Not met yet', 'New', 'Growing', 'Strong'];
 /** Pronunciation text. Hidden everywhere at once by the Settings switch. */
 export const rom = (text, cls = '') => h('span.rom', { class: cls, lang: 'lo-Latn' }, text);
 
+/** Words like ຫຼຸດ hang lower than all others, so what comes under them needs more room. */
+export const low = (text) => (/\u0ebc[\u0eb8\u0eb9]/.test(text) ? 'low' : '');
+
 /**
  * A line of Lao.
  * size: s, m, l, xl. tap: 'full' opens the word, 'sound' only plays it (used while
@@ -26,7 +29,7 @@ export function laoLine(lo, { size = 'm', tap = 'full', gapAt = -1, fill = null,
       return;
     }
     if (i === gapAt) {
-      last = h('span.lw.blank', h('span.lo', fill ? fill.lo : '\u00a0\u00a0\u00a0\u00a0\u00a0'), showRom && rom(fill ? fill.rom : '\u00a0'));
+      last = h('span.lw.blank', h('span.lo', { class: fill ? low(fill.lo) : '' }, fill ? fill.lo : '\u00a0\u00a0\u00a0\u00a0\u00a0'), showRom && rom(fill ? fill.rom : '\u00a0'));
       line.append(last);
       return;
     }
@@ -38,7 +41,7 @@ export function laoLine(lo, { size = 'm', tap = 'full', gapAt = -1, fill = null,
 }
 
 function wordBit(text, w, tap, showRom = true) {
-  const inner = [h('span.lo', { lang: 'lo' }, text), showRom && rom(w?.rom || '')];
+  const inner = [h('span.lo', { lang: 'lo', class: low(text) }, text), showRom && rom(w?.rom || '')];
   if (tap === 'none') return h('span.lw', inner);
   return h('button.lw', {
     onclick: (e) => {
@@ -140,7 +143,7 @@ export function openWord(w) {
     h('div.word-top',
       w.pic && pic(w.pic, 'big'),
       h('div',
-        h('p.word-lo', { lang: 'lo' }, w.lo),
+        h('p.word-lo', { lang: 'lo', class: low(w.lo) }, w.lo),
         w.rom && rom(w.rom, 'word-rom'),
         h('p.word-en', w.en))),
     app.audio.has(w.lo) ? soundButtons(w.lo, { size: 'wide' }) : h('p.hint', 'No sound clip for this word yet.'),

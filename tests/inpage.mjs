@@ -8,6 +8,15 @@ export const helpers = () => {
   const settle = () => { for (const an of document.getAnimations()) { try { an.finish(); } catch { an.cancel(); } } };
   const shown = (el) => { const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility !== 'hidden'; };
   const text = (el) => (el.innerText || '').replace(/\s+/g, ' ').trim();
+  /** Where the drawn letters of an element really start and end: Lao vowels hang lower, and tone marks stand higher, than its box suggests. */
+  const pen = document.createElement('canvas').getContext('2d'); const inks = new Map();
+  const ink = (el) => {
+    const cs = getComputedStyle(el); const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const word = el.textContent; const key = font + word;
+    let m = inks.get(key); if (!m) { pen.font = font; m = pen.measureText(word); inks.set(key, m); }
+    const range = document.createRange(); range.selectNodeContents(el); const lines = [...range.getClientRects()];
+    const at = (r) => r.top + m.fontBoundingBoxAscent * (r.height / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent));
+    return { top: at(lines[0]) - m.actualBoundingBoxAscent, bottom: at(lines.at(-1)) + m.actualBoundingBoxDescent, left: lines[0].left, right: lines[0].right };
+  };
   /** What is wrong with the way this screen looks? */
   const FIXED = '.foot, .player-top, #tabs, .statbar, #notice, .toast';
   const layout = () => {
@@ -38,6 +47,11 @@ export const helpers = () => {
       // bars stay put while the page scrolls under them
       if (w > 3 && hh > 0.45 * Math.min(p.height, q.height) && !x.contains(y) && !y.contains(x) && x.closest(FIXED) === y.closest(FIXED)) // the lines of Lao are tall, so their edges may touch
         if (text(x) && text(y)) bad.push(`text on top of other text: ${text(x).slice(0, 24)} / ${text(y).slice(0, 24)} (${Math.round(hh)}px)`);
+    }
+    for (const el of $$('.lo + .rom, .glyph + .rom, .word-rom', root)) { // a low vowel may not touch the pronunciation under it
+      const over = el.previousElementSibling; if (!over || !shown(el) || !shown(over) || !over.textContent.trim() || !el.textContent.trim()) continue;
+      const x = ink(over); const y = ink(el);
+      if (y.left < x.right && y.right > x.left && y.top - x.bottom < 1 && y.bottom > x.bottom) bad.push(`the pronunciation touches the Lao above it (${(y.top - x.bottom).toFixed(1)}px): ${text(over)}`);
     }
     for (const el of $$('.in-lao', root)) if (/^[.,:;!?)]/.test(el.nextSibling?.textContent || '') && !el.parentElement.matches('.keep')) bad.push(`a full stop or comma can land on the next line: ${text(el)}`);
     const leak = $$('.licenses', root).length ? null : text(root).match(/undefined|\bnull\b|\bNaN\b|\[object|\b(false|true)+\b/); if (leak) bad.push(`code in the text: ${leak[0]}`);
@@ -76,8 +90,10 @@ export const helpers = () => {
     return bad;
   };
   const go = () => $('.foot .btn.go');
+  /** After a recording, the buttons to rate yourself have to be in sight without scrolling. */
+  const ratingSeen = () => ($('.rate .btn').getBoundingClientRect().bottom > Math.max($('.foot').getBoundingClientRect().top, $('.ex').getBoundingClientRect().bottom) + 1 ? ['the rating buttons are below the edge of the screen'] : []);
   window.__audit = {
-    layout, deadButtons, text, played: () => played,
+    layout, ratingSeen, deadButtons, text, played: () => played,
     async begin(id) { app.state.hearts = { n: 5, at: app.now() }; L.startLesson(id); if (id.endsWith('q')) (await until(() => $('.sheet .btn'), 'the quiz intro')).click(); await until(() => app.session, 'the lesson'); settle(); return { tip: !!$('.tip-intro'), title: app.session.title }; },
     tipText: () => $$('.tip').map(text), skipTip: () => go().click(),
     look() { const s = app.session; if (!s || s.finished) return { over: true, text: text($('.ex')), layout: layout(), xp: app.state.xp }; const ex = s.ex; settle(); const el = $('.ex'); return { ex: JSON.parse(JSON.stringify(ex, (k, v) => (k === 'n' || k === 'unit' ? undefined : v))), about: ex.type === 'card' ? `card | ${text(el)}` : describe(ex), scroll: el.scrollHeight - el.clientHeight, layout: layout() }; },
@@ -86,7 +102,7 @@ export const helpers = () => {
       if (ex.type === 'card') { go().click(); await until(() => s.ex !== ex || s.finished, 'the next one'); return { problems: [] }; }
       const right = L.solution(); const problems = [];
       if (ex.type === 'pairs') { for (const p of $$('.pair[data-side=lo]')) { p.click(); $(`.pair[data-side=en][data-id="${p.dataset.id}"]`).click(); } } else if (ex.type === 'speak') {
-        $('.mic').click(); await until(() => $('.mic.live'), 'recording'); await wait(100); $('.mic').click(); await until(() => $('.rate:not([hidden])'), 'the rating'); settle(); problems.push(...layout()); $('[data-rate=good]').click(); await until(() => s.ex !== ex || s.finished, 'the next one'); return { problems };
+        $('.mic').click(); await until(() => $('.mic.live'), 'recording'); await wait(100); $('.mic').click(); await until(() => $('.rate:not([hidden])'), 'the rating'); settle(); problems.push(...ratingSeen(), ...layout()); $('[data-rate=good]').click(); await until(() => s.ex !== ex || s.finished, 'the next one'); return { problems };
       } else if (Array.isArray(right)) { const tile = (x) => $$('.bank .tile').find((y) => y.dataset.t === x); if (wrongly) (tile(ex.tiles.find((x) => !right.includes(x))) || $('.bank .tile')).click(); else for (const x of right) tile(x).click(); problems.push(...layout()); go().click(); } else { const o = $$('.opt'); o[wrongly ? (right + 1) % o.length : right].click(); go().click(); }
       const res = await until(() => $('.foot.result'), 'the result'); if (res.classList.contains('right') === !!wrongly) problems.push(wrongly ? 'a wrong answer was accepted' : 'the right answer was refused');
       problems.push(...layout());

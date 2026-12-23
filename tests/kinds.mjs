@@ -55,7 +55,7 @@ for (const [name, type] of kinds) {
   if (type === 'card') continue;
   if (type === 'speak') {
     await page.click('.mic'); await page.waitForSelector('.mic.live'); await shot(`${id} ${name} 2 recording`); await check(`${name}, recording`); await page.waitForTimeout(150);
-    await page.click('.mic'); await page.waitForSelector('.rate:not([hidden])'); await check(`${name}, rating`); await shot(`${id} ${name} 3 rating`); continue;
+    await page.click('.mic'); await page.waitForSelector('.rate:not([hidden])'); await page.waitForTimeout(80); for (const x of await page.evaluate(() => window.__audit.ratingSeen())) t.ok(false, `${name}, rating: ${x}`); await shot(`${id} ${name} 3 rating`); await check(`${name}, rating`); continue;
   }
   if (type === 'pairs') {
     await page.evaluate(() => { const lo = document.querySelector('.pair[data-side=lo]'); lo.click(); [...document.querySelectorAll('.pair[data-side=en]')].find((x) => x.dataset.id !== lo.dataset.id).click(); });

@@ -11,7 +11,7 @@ export class Report {
   end() {
     if (!this.bad.size) { console.log(`PASS ${this.name}: ${this.n.toLocaleString('en')} checks`); return; }
     console.log(`FAIL ${this.name}: ${this.bad.size} different problems in ${this.n.toLocaleString('en')} checks`);
-    for (const [m, k] of [...this.bad].slice(0, 80)) console.log(`  ${k} x ${m}`);
+    for (const [m, k] of [...this.bad].slice(0, 400)) console.log(`  ${k} x ${m}`);
     process.exitCode = 1;
   }
 }

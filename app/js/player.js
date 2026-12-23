@@ -1,7 +1,7 @@
 // Runs a session: shows one exercise at a time, checks it, and brings missed ones back.
 import { h, $, $$, svg, icon, pic, sheet, closeSheet, sheetOpen, toast, reduced } from './dom.js';
 import { app, save } from './store.js';
-import { laoLine, soundButtons, say, rom, rich, toneShape, toneName, suggestFix, openWord } from './lao.js';
+import { laoLine, soundButtons, say, rom, low, rich, toneShape, toneName, suggestFix, openWord } from './lao.js';
 import { check, solution, reshuffle } from './engine.js';
 import { displayLao, wordsOf } from './course.js';
 import { sfx } from './sfx.js';
@@ -295,7 +295,7 @@ function holdToPeek(el, lo) {
   el.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
-const loRom = (w, size = 'm') => h('span.lw.big-opt', h('span.lo', { lang: 'lo', class: `is-${size}` }, displayLao(w.lo)), rom(w.rom || app.course.romOf(w.lo)));
+const loRom = (w, size = 'm') => h('span.lw.big-opt', h('span.lo', { lang: 'lo', class: `is-${size} ${low(w.lo)}` }, displayLao(w.lo)), rom(w.rom || app.course.romOf(w.lo)));
 
 function bigSound(lo) {
   const b = h('button.big-snd', { 'aria-label': 'Play', onclick: () => say(lo, b) }, icon('sound'));
@@ -476,13 +476,14 @@ const VIEWS = {
     const canRecord = Recorder.supported;
     let on = false; let limit = null;
     const look = () => { rec.classList.toggle('live', on); rec.setAttribute('aria-pressed', String(on)); rec.setAttribute('aria-label', on ? 'Stop recording' : 'Record'); rec.replaceChildren(icon(on ? 'stop' : 'mic')); };
+    const askRating = () => { rate.hidden = false; this.body.scrollTop = this.body.scrollHeight; }; // with a long sentence the buttons start below the edge
     const stop = async () => {
       clearTimeout(limit); on = false; look();
       const blob = await this.recorder.stop();
       if (!blob) { note.textContent = 'Nothing was recorded. Tap the microphone to try again.'; return; }
-      this.mine = blob; mine.disabled = false; rate.hidden = false;
+      this.mine = blob; mine.disabled = false;
       this.spoke++;
-      note.textContent = 'Listen to yourself, then to the clip.';
+      note.textContent = 'Listen to yourself, then to the clip.'; askRating();
       await this.playMine();
       if (this.ex === ex && !this.busy) app.audio.play(ex.lo);
     };
@@ -499,7 +500,7 @@ const VIEWS = {
       } catch {
         this.recorder?.release();
         note.textContent = 'The microphone is not available. Say it out loud with the clip, then rate yourself.';
-        rec.disabled = true; rate.hidden = false;
+        rec.disabled = true; askRating();
       }
     });
     if (!canRecord) { rec.disabled = true; rate.hidden = false; note.textContent = 'This browser cannot record. Say it out loud with the clip, then rate yourself.'; }
