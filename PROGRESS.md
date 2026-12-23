@@ -1,43 +1,185 @@
 # Progress
 
-Everything in the request is built. See `MORNING.md` for how to use it.
+Goal: a complete, working course for speaking Lao. Every box is ticked only after the thing was run and looked at.
+Things that can't be done here (a real iPhone, a Lao speaker, your own icon files) are in `NEEDS_REVIEW.md`.
 
-## Units (played start to finish in the real app, with and without sound)
+How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run audit`.
 
-- [x] 1. Greetings
-- [x] 2. About Me
-- [x] 3. Family
-- [x] 4. Numbers and Money
-- [x] 5. Food and Drink
-- [x] 6. Kitchen
-- [x] 7. Taking Orders
-- [x] 8. Time and Days
-- [x] 9. Home and Daily Life
-- [x] 10. Getting Around
-- [x] 11. Feelings and Small Talk
-- [x] 12. Real Conversations
+## 1. Broken or wrong
 
-## Also done
+- [ ] B1. Pictures that show the wrong thing: ice for sugar, a Japanese shrine for Vientiane, a Hindu temple for a Lao one, a baby bottle for "bottle". Look at every picture
+- [ ] B2. The guides are out of date: they still say the audio script never ran against Azure
 
-- [x] Alphabet, Tones, Review, Words, Profile, Settings, Drive mode
-- [x] Offline support, backup, Home Screen icon and name
-- [x] Audio script, tested against a stand-in server only
-- [x] Review sheets, corrections from paper and from the phone, unverified list
-- [x] Automated tests and screenshots at iPhone size
-- [x] Whole app saved on the phone, with progress, resume, "Ready to use offline", an Update button and an Offline panel in Settings
-- [x] Guide for adding it to the Home Screen, and a check of the notch and home bar
-- [x] Offline, update and cut-off download tests in Chromium and WebKit
-- [x] Online through Cloudflare, built from GitHub after every push, with a check for keys
-- [x] Autosave: a lesson that is cut off carries on at the same question
+## 2. The Lao
 
-## Next
+- [ ] C1. Every word has script, pronunciation, English, tone and a dictionary source. 17 course words have only lessons or websites as a source
+- [ ] C2. Look for a second source for the 16 words that have one
+- [ ] C3. Compare all example sentences and conversation lines with real Lao text, and log the ones that can't be backed up
+- [ ] C4. Words that are taught but never used in a sentence or conversation
+- [ ] C5. A test that keeps all of this true
 
-- [ ] Add the real icons, and redraw Xang from `icon.svg`
-- [x] Run the audio script on the Windows PC: all 2,148 clips are made and online
-- [ ] Try it on a real iPhone
-- [ ] Have a Lao speaker check the review sheets
-- [x] Read the Freelang notice (decision: not used, see `DECISIONS.md`)
+## 3. Tools for the audits
 
-## Pick up here
+- [ ] D1. An audit that plays every lesson at iPhone size with the real clips and looks for wrong answers, repeats, dead buttons and layout problems, and writes down every question for reading
 
-Run `npm test`, `npm run test:ui` and `npm run test:offline`. All should pass before and after any change. Edit course files in `app/content/`, then commit and push: Cloudflare builds and publishes the app.
+## 4. Units and lessons (words, sentences, answers, sound and look checked)
+
+
+### Unit 1. Greetings
+
+- [ ] 1-1 Hello! (5 words, 3 sentences, 1 conversation)
+- [ ] 1-2 Yes, no, good (4 words, 4 sentences, 1 conversation)
+- [ ] 1-3 Good manners (4 words, 3 sentences, 2 conversations)
+- [ ] 1-4 Goodbye (5 words, 4 sentences, 1 conversation)
+- [ ] 1-5 Nice to meet you (7 words, 4 sentences, 1 conversation)
+- [ ] 1-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 2. About Me
+
+- [ ] 2-1 My name is… (3 words, 3 sentences, 1 conversation)
+- [ ] 2-2 Where are you from? (6 words, 4 sentences, 1 conversation)
+- [ ] 2-3 People and places (5 words, 5 sentences, 1 conversation)
+- [ ] 2-4 Age and work (5 words, 4 sentences, 1 conversation)
+- [ ] 2-5 School and language (7 words, 5 sentences, 1 conversation)
+- [ ] 2-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 3. Family
+
+- [ ] 3-1 Mom and Dad (5 words, 4 sentences, 1 conversation)
+- [ ] 3-2 Brothers and sisters (5 words, 3 sentences, 1 conversation)
+- [ ] 3-3 Talking to elders (6 words, 3 sentences, 1 conversation)
+- [ ] 3-4 Husband, wife, kids (6 words, 4 sentences, 1 conversation)
+- [ ] 3-5 People I love (4 words, 4 sentences, 1 conversation)
+- [ ] 3-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 4. Numbers and Money
+
+- [ ] 4-1 One to five (6 words, 3 sentences, 1 conversation)
+- [ ] 4-2 Six to ten (5 words, 4 sentences, 1 conversation)
+- [ ] 4-3 Big numbers (5 words, 6 sentences, 1 conversation)
+- [ ] 4-4 How much is it? (5 words, 4 sentences, 1 conversation)
+- [ ] 4-5 Buying and bargaining (6 words, 4 sentences, 1 conversation)
+- [ ] 4-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 5. Food and Drink
+
+- [ ] 5-1 Rice and water (5 words, 3 sentences, 1 conversation)
+- [ ] 5-2 Meat, fish, vegetables (6 words, 4 sentences, 1 conversation)
+- [ ] 5-3 Hungry or full? (4 words, 4 sentences, 1 conversation)
+- [ ] 5-4 How does it taste? (6 words, 4 sentences, 1 conversation)
+- [ ] 5-5 Favorite dishes (5 words, 4 sentences, 1 conversation)
+- [ ] 5-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 6. Kitchen
+
+- [ ] 6-1 On the counter (6 words, 4 sentences, 1 conversation)
+- [ ] 6-2 Hot! Careful! (5 words, 4 sentences, 1 conversation)
+- [ ] 6-3 Add some flavor (6 words, 4 sentences, 1 conversation)
+- [ ] 6-4 Shopping list (4 words, 3 sentences, 1 conversation)
+- [ ] 6-5 Let's cook (6 words, 4 sentences, 1 conversation)
+- [ ] 6-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 7. Taking Orders
+
+- [ ] 7-1 Welcome, have a seat (5 words, 4 sentences, 1 conversation)
+- [ ] 7-2 How many? (7 words, 4 sentences, 2 conversations)
+- [ ] 7-3 Anything else? (5 words, 4 sentences, 1 conversation)
+- [ ] 7-4 For here or to go? (4 words, 3 sentences, 1 conversation)
+- [ ] 7-5 The bill (4 words, 4 sentences, 2 conversations)
+- [ ] 7-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 8. Time and Days
+
+- [ ] 8-1 Today and tomorrow (5 words, 4 sentences, 1 conversation)
+- [ ] 8-2 Monday to Thursday (5 words, 3 sentences, 1 conversation)
+- [ ] 8-3 Weekend and weeks (5 words, 3 sentences, 1 conversation)
+- [ ] 8-4 What time is it? (5 words, 4 sentences, 1 conversation)
+- [ ] 8-5 Morning to night (6 words, 3 sentences, 1 conversation)
+- [ ] 8-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 9. Home and Daily Life
+
+- [ ] 9-1 Around the house (6 words, 3 sentences, 1 conversation)
+- [ ] 9-2 Morning routine (5 words, 4 sentences, 1 conversation)
+- [ ] 9-3 Chores (5 words, 3 sentences, 1 conversation)
+- [ ] 9-4 Open, close, watch (5 words, 4 sentences, 1 conversation)
+- [ ] 9-5 A quiet evening (5 words, 4 sentences, 1 conversation)
+- [ ] 9-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 10. Getting Around
+
+- [ ] 10-1 Left, right, straight (5 words, 5 sentences, 1 conversation)
+- [ ] 10-2 Near or far? (5 words, 4 sentences, 1 conversation)
+- [ ] 10-3 Around town (6 words, 4 sentences, 1 conversation)
+- [ ] 10-4 How will you go? (7 words, 3 sentences, 1 conversation)
+- [ ] 10-5 Tickets and streets (4 words, 4 sentences, 1 conversation)
+- [ ] 10-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 11. Feelings and Small Talk
+
+- [ ] 11-1 How do you feel? (6 words, 4 sentences, 1 conversation)
+- [ ] 11-2 Not feeling well (5 words, 4 sentences, 1 conversation)
+- [ ] 11-3 Weather (5 words, 4 sentences, 1 conversation)
+- [ ] 11-4 Having fun (6 words, 4 sentences, 1 conversation)
+- [ ] 11-5 Say something nice (5 words, 4 sentences, 1 conversation)
+- [ ] 11-q Unit quiz
+- [ ] Grammar tips
+
+### Unit 12. Real Conversations
+
+- [ ] 12-1 At the market (5 words, 4 sentences, 1 conversation)
+- [ ] 12-2 At the restaurant (4 words, 3 sentences, 1 conversation)
+- [ ] 12-3 Meeting the family (6 words, 3 sentences, 1 conversation)
+- [ ] 12-4 Lost in town (4 words, 3 sentences, 1 conversation)
+- [ ] 12-5 Making plans (3 words, 3 sentences, 1 conversation)
+- [ ] 12-q Unit quiz
+- [ ] Grammar tips
+
+## 5. Exercises
+
+- [ ] New word card
+- [ ] Find the picture
+- [ ] Choose the meaning, choose the Lao
+- [ ] Which word do you hear, what are they saying
+- [ ] Which tone, by ear and by spelling
+- [ ] Match the pairs
+- [ ] Fill in the blank
+- [ ] Write in Lao, write in English
+- [ ] Conversations
+- [ ] Say it out loud
+- [ ] Letters: read, find, hear
+
+## 6. Screens
+
+- [ ] Welcome and first start
+- [ ] Learn: path, stops, lesson cards, locked stops, skip test
+- [ ] Lesson end, quiz failed, out of hearts, carry on
+- [ ] Streak, daily goal and hearts cards
+- [ ] Review, with "Your misses" and Speaking
+- [ ] Alphabet: consonants, vowels, tone marks, reading
+- [ ] Tones
+- [ ] Words, word card, suggest a fix
+- [ ] Drive mode
+- [ ] You: level, week, badges
+- [ ] Settings: learning, sound, look, offline, fixes, backup, erase
+- [ ] Install guide, update notice, page not found
+- [ ] Dark colors, large text, small iPhone, sideways
+
+## 7. Audits
+
+Three in a row have to find nothing new.
+
+- [ ] Audit log
+
+| Audit | Date | Found | Result |
+|---|---|---|---|
