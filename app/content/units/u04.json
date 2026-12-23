@@ -35,7 +35,7 @@
     {"id": "phan", "lo": "ພັນ", "rom": "phán", "en": "thousand", "alt": ["1000", "1,000"], "pos": "num", "pic": "bar-chart", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
     {"id": "thaodai", "lo": "ເທົ່າໃດ", "rom": "thao-dǎi", "en": "how much", "pos": "q", "pic": "thinking-face", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Preply"]},
     {"id": "laakhaa", "lo": "ລາຄາ", "rom": "láa-kháa", "en": "price", "alt": ["cost"], "pos": "noun", "pic": "label", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
-    {"id": "kiip", "lo": "ກີບ", "rom": "kìip", "en": "kip", "pos": "noun", "pic": "dollar-banknote", "note": "The money used in Laos.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
+    {"id": "kiip", "lo": "ກີບ", "rom": "kìip", "en": "kip", "pos": "noun", "pic": "kip-note", "note": "The money used in Laos.", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
     {"id": "ngoen", "lo": "ເງິນ", "rom": "ngə́n", "en": "money", "alt": ["silver"], "pos": "noun", "pic": "money-bag", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
     {"id": "an", "lo": "ອັນ", "rom": "ǎn", "en": "thing (for counting)", "alt": ["piece", "one", "item"], "pos": "class", "pic": "package", "picHint": true, "note": "ອັນນີ້ is \"this one\".", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
     {"id": "phaeaeng", "lo": "ແພງ", "rom": "phɛ́ɛng", "en": "expensive", "pos": "adj", "pic": "money-with-wings", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},

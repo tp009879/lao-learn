@@ -7,8 +7,8 @@ How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run au
 
 ## 1. Broken or wrong
 
-- [ ] B1. Pictures that show the wrong thing: ice for sugar, a Japanese shrine for Vientiane, a Hindu temple for a Lao one, a baby bottle for "bottle". Look at every picture
-- [ ] B2. The guides are out of date: they still say the audio script never ran against Azure
+- [x] B1. Pictures that show the wrong thing: ice for sugar, a Japanese shrine for Vientiane, a Hindu temple for a Lao one, a baby bottle for "bottle". Look at every picture
+- [x] B2. The guides are out of date: they still say the audio script never ran against Azure
 
 ## 2. The Lao
 

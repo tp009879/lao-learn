@@ -37,7 +37,7 @@
     {"id": "mia", "lo": "ເມຍ", "rom": "mía", "en": "wife", "pos": "noun", "pic": "woman-with-veil", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
     {"id": "luuksaai", "lo": "ລູກຊາຍ", "rom": "lûuk-sáai", "en": "son", "pos": "noun", "pic": "boy", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
     {"id": "luuksaao", "lo": "ລູກສາວ", "rom": "lûuk-sǎao", "en": "daughter", "pos": "noun", "pic": "girl", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Omniglot"]},
-    {"id": "taeaengngaan", "lo": "ແຕ່ງງານ", "rom": "tɛɛng-ngáan", "en": "marry", "alt": ["married", "get married"], "pos": "verb", "pic": "wedding", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
+    {"id": "taeaengngaan", "lo": "ແຕ່ງງານ", "rom": "tɛɛng-ngáan", "en": "marry", "alt": ["married", "get married"], "pos": "verb", "pic": "ring", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
     {"id": "lae", "lo": "ແລະ", "rom": "lɛ", "en": "and", "pos": "conj", "pic": "plus", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "khawawpkhua", "lo": "ຄອບຄົວ", "rom": "khɔ̂ɔp-khúa", "en": "family", "pos": "noun", "pic": "house-with-garden", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
     {"id": "hak", "lo": "ຮັກ", "rom": "hak", "en": "love", "pos": "verb", "pic": "red-heart", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},

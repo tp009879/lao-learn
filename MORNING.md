@@ -6,8 +6,7 @@ Lao Learn has all 12 units, the Alphabet and Tones sections, review, drive mode 
 
 1. **The icons and Xang are my own drawings.** Your repo held only a README, so I had no `icon.svg` to copy. Put your `icons` folder inside the project folder and double-click `prepare-app.bat`. That replaces the app icons, but not Xang inside the app.
 2. **No Lao speaker has checked the Lao.** Most single words agree with two sources. I wrote the 226 example sentences and 63 conversations myself, so please have someone look at them.
-3. **The audio script has never run against Azure.** I tested it with a stand-in server, including slow-downs, errors and stopping half way. Try one unit first.
-4. **It has never run on a real iPhone.** What to try there is listed under "What only your iPhone can show".
+3. **It has never run on a real iPhone.** What to try there is listed under "What only your iPhone can show".
 
 ## Put it on your iPhone
 
@@ -44,17 +43,13 @@ Always start from the icon. Safari and the Home Screen app keep separate progres
 
 This is done. You only need it again if the Lao text changes. Keep the key in `.env` only. Anything typed into `.env.example` gets uploaded.
 
-You can do this at any time. Lessons work without sound.
-
 1. Get the project onto your PC with GitHub Desktop: File, Clone repository, `lao-learn`.
 2. Install Python from python.org if you don't have it.
 3. In the project folder, make a copy of `.env.example` and name the copy `.env`. Open it in Notepad and fill in your key and region. The region is the short name, like `southeastasia`. Git ignores this file, and the build stops if your key ever ends up in the app.
-4. Open a terminal in the folder (right-click, Open in Terminal) and run `.\make-audio.bat --only 1`. This makes unit 1 only, 137 clips.
-5. Double-click `start-app.bat`, open http://localhost:8000 and listen to a few words.
-6. If they sound right, double-click `make-audio.bat` for all 2,148 clips.
-7. In GitHub Desktop, tap Commit to main, then Push. A few minutes later the app on your phone offers an update, and the listening and speaking exercises switch on.
+4. In GitHub Desktop, choose Repository, Open in Command Prompt, and run `.\make-audio.bat`. It makes only the clips that are missing.
+5. In GitHub Desktop, tap Commit to main, then Push. A few minutes later the app on your phone offers an update.
 
-The clips use about 23,000 letters plus some markup, well under the free plan's 500,000 a month. The free plan is slow, so allow up to 2 hours. You can close the window at any time and run it again: finished clips are kept.
+The clips use about 23,000 letters plus some markup, well under the free plan's 500,000 a month. The free plan can be slow, up to 2 hours for all of them. You can close the window at any time and run it again: finished clips are kept.
 
 ## Fixing the Lao
 

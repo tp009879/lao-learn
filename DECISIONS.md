@@ -74,7 +74,8 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 - One small build step in plain Python copies `app/` to `dist/`, lists every file with its fingerprint, and checks for keys, stray files and missing clips. Only `dist/` goes online.
 - The page has a rule (Content-Security-Policy) that makes the browser refuse anything from another website.
 - Fonts: Noto Sans Lao Looped for Lao (letters with loops are easier for beginners; Settings has a modern style too), Baloo 2 for headings, Andika for text and pronunciation. All under the Open Font License.
-- Pictures: Microsoft Fluent Emoji (MIT license), plus a Lao flag and a stove I drew. They look the same on every phone.
+- Pictures: Microsoft Fluent Emoji (MIT license), plus nine I drew where the emoji was wrong for Laos or missing: the flag, a stove, That Luang, a Lao temple, a market stall, a kip note, a sugar bowl, an oil bottle and a table. They look the same on every phone.
+- **Vague pictures are never a question.** Words like "or", "very" and "total" show a picture on their card, but "Find the picture" skips them.
 - Progress is kept in the browser on the phone. Safari and the Home Screen app keep separate copies, so start from the icon. Backups can move progress between them.
 - Drive mode joins its clips into one long track, because an iPhone stops timers when the screen locks.
 

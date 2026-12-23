@@ -8,9 +8,8 @@ import { saved } from './saved.js';
 import * as G from './game.js';
 
 // Things you might see on the bank, two per unit.
-// pics: palm-tree lotus water-buffalo houses hindu-temple canoe sheaf-of-rice duck butterfly sailboat hibiscus rooster fishing-pole mango coconut peacock deciduous-tree person-rowing-boat herb tropical-fish
 const BANK = [['palm-tree', 'lotus'], ['houses', 'butterfly'], ['rooster', 'palm-tree'], ['sailboat', 'coconut'], ['mango', 'sheaf-of-rice'], ['fishing-pole', 'herb'],
-  ['lotus', 'palm-tree'], ['duck', 'hibiscus'], ['water-buffalo', 'houses'], ['canoe', 'deciduous-tree'], ['peacock', 'hibiscus'], ['hindu-temple', 'lotus']];
+  ['lotus', 'palm-tree'], ['duck', 'hibiscus'], ['water-buffalo', 'houses'], ['canoe', 'deciduous-tree'], ['peacock', 'hibiscus'], ['lao-temple', 'lotus']];
 
 const STEP = 112; // height of one stop
 const SWAY = [0, 0.78, 1, 0.35, -0.6, -0.9]; // how far each stop sits from the middle

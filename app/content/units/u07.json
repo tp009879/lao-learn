@@ -18,14 +18,14 @@
   ],
   "words": [
     {"id": "nang", "lo": "ນັ່ງ", "rom": "nang", "en": "sit", "alt": ["sit down"], "pos": "verb", "pic": "chair", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
-    {"id": "to", "lo": "ໂຕະ", "rom": "tó", "en": "table", "pos": "noun", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
+    {"id": "to", "lo": "ໂຕະ", "rom": "tó", "en": "table", "pos": "noun", "pic": "table", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
     {"id": "meenuu", "lo": "ເມນູ", "rom": "mée-núu", "en": "menu", "pos": "noun", "pic": "clipboard", "status": "confirmed", "src": ["Android Lao UI", "Wiktionary"]},
     {"id": "sang", "lo": "ສັ່ງ", "rom": "sang", "en": "order", "pos": "verb", "pic": "memo", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Ling"]},
     {"id": "hap", "lo": "ຮັບ", "rom": "hap", "en": "receive", "alt": ["take", "would like", "accept"], "pos": "verb", "pic": "bellhop-bell", "picHint": true, "note": "A server's polite \"would you like\": ຮັບຫຍັງດີ?", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
     {"id": "ao", "lo": "ເອົາ", "rom": "ǎo", "en": "take", "alt": ["have", "want", "get"], "pos": "verb", "pic": "clapping-hands", "picHint": true, "note": "The normal way to say \"I'll have…\" when ordering.", "status": "confirmed", "src": ["NIU Spoken Lao", "Wiktionary"]},
     {"id": "thuai", "lo": "ຖ້ວຍ", "rom": "thùai", "en": "bowl", "pos": "noun", "pic": "bowl-with-spoon", "status": "confirmed", "src": ["MOPT dictionary", "Unicode CLDR"]},
     {"id": "jawawk", "lo": "ຈອກ", "rom": "jɔ̀ɔk", "en": "glass", "alt": ["cup"], "pos": "noun", "pic": "cup-with-straw", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR"]},
-    {"id": "kaeaeo", "lo": "ແກ້ວ", "rom": "kɛ̂ɛo", "en": "bottle", "alt": ["glass"], "pos": "noun", "pic": "baby-bottle", "picHint": true, "note": "In Laos ແກ້ວ is usually a bottle. ຈອກ is what you drink from.", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
+    {"id": "kaeaeo", "lo": "ແກ້ວ", "rom": "kɛ̂ɛo", "en": "bottle", "alt": ["glass"], "pos": "noun", "pic": "bottle", "note": "In Laos ແກ້ວ is usually a bottle. ຈອກ is what you drink from.", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
     {"id": "bia", "lo": "ເບຍ", "rom": "bǐa", "en": "beer", "pos": "noun", "pic": "beer-mug", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]},
     {"id": "khawaw", "lo": "ຂໍ", "rom": "khɔ̌ɔ", "en": "ask for", "alt": ["may I have", "request"], "pos": "verb", "pic": "raised-hand", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary"]},
     {"id": "daeae", "lo": "ແດ່", "rom": "dɛɛ", "en": "please (in requests)", "alt": ["please", "some"], "pos": "part", "pic": "folded-hands", "picHint": true, "note": "Goes at the end of a request.", "status": "confirmed", "src": ["MOPT dictionary", "NIU Spoken Lao"]},
@@ -40,7 +40,7 @@
     {"id": "hai", "lo": "ໃຫ້", "rom": "hài", "en": "give", "alt": ["for"], "pos": "verb", "pic": "wrapped-gift", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "Android Lao UI"]},
     {"id": "thangmot", "lo": "ທັງໝົດ", "rom": "tháng-mót", "en": "total", "alt": ["all", "altogether", "everything"], "pos": "adv", "pic": "input-numbers", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Unicode CLDR", "Android Lao UI"]},
     {"id": "laingoen", "lo": "ໄລ່ເງິນ", "rom": "lai-ngə́n", "en": "work out the bill", "alt": ["the bill", "calculate the bill"], "pos": "verb", "pic": "receipt", "picHint": true, "status": "confirmed", "src": ["MOPT dictionary", "Ling"]},
-    {"id": "jaai", "lo": "ຈ່າຍ", "rom": "jaai", "en": "pay", "alt": ["spend"], "pos": "verb", "pic": "dollar-banknote", "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
+    {"id": "jaai", "lo": "ຈ່າຍ", "rom": "jaai", "en": "pay", "alt": ["spend"], "pos": "verb", "pic": "money-with-wings", "picHint": true, "status": "confirmed", "src": ["Wiktionary", "MOPT dictionary", "Android Lao UI"]},
     {"id": "bat", "lo": "ບັດ", "rom": "bát", "en": "card", "pos": "noun", "pic": "credit-card", "status": "confirmed", "src": ["Wiktionary", "Unicode CLDR"]}
   ],
   "sentences": [
