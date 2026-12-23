@@ -89,7 +89,7 @@ export class Generator {
 
   pic(word, pool) {
     if (!word.pic || word.picHint) return null;
-    const d = this.decoys(word, pool, 3, (w) => w.pic && !w.picHint && w.pic !== word.pic)
+    const d = this.decoys(word, pool, 3, (w) => w.pic && !w.picHint && !this.c.lookAlike(word, w))
       .filter((w, i, a) => a.findIndex((z) => z.pic === w.pic) === i);
     if (d.length < 2) return null;
     return { type: 'pic', word: word.id, focus: [word.id], ...this.place(word, d) };

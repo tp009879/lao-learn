@@ -50,6 +50,9 @@ Found by reading and playing all lessons (audit 1):
 - [x] E24. The yellow hand could hardly be seen on its gold badge
 - [x] E25. The very first lesson offered two words that are only taught in lesson 4. Now only taught words are offered, and a test checks every lesson
 - [x] E26. Seven sentences were marked wrong when the time, the place or "Auntie" came last, which is just as good. Both are accepted now
+- [x] E27. A raised finger stood for "twenty" and a bar chart for "thousand". They now have number tiles like the other numbers. "Take" had clapping hands and now has shopping bags
+- [x] E28. In a question with a word missing at the end, the question mark sat on the empty line
+- [x] E29. In "Find the picture" two pictures could both be right, such as a fork and a plate with a fork, or coffee and tea. 42 groups of lookalikes are now kept apart
 
 ## 3. Tools for the audits
 
@@ -217,4 +220,4 @@ Three in a row have to find nothing new.
 | Audit | Date | Found | Result |
 |---|---|---|---|
 | 1 | 2026-12-23 | 24 problems (E1 to E24) in all 72 lessons and quizzes, every word and sentence in every kind of exercise, 24 kinds of exercises right and wrong, and every button on every screen | All fixed |
-| 2 | 2026-12-23 | iPhone SE, light. Automatic checks: nothing. Reading all 72 lessons and quizzes: 2 problems (E25, E26) | Fixed |
+| 2 | 2026-12-23 | iPhone SE, light. Automatic checks: nothing. Reading all 72 lessons and quizzes: 5 problems (E25 to E29) | All fixed |

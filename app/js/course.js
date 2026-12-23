@@ -103,7 +103,7 @@ export class Course {
         for (const w of l.wrong || []) w.lo = swap(w.lo);
       }
     }
-    for (const g of this.meta.similar || []) {
+    for (const g of [...(this.meta.similar || []), ...(this.meta.lookalikes || [])]) {
       const i = g.indexOf(from);
       if (i >= 0) g[i] = to;
     }
@@ -144,6 +144,9 @@ export class Course {
     for (const g of this.glosses(b)) if (ga.has(g)) return true;
     return false;
   }
+
+  /** True if the picture of one word could also stand for the other, such as a fork and a plate with a fork. */
+  lookAlike(a, b) { return a.pic === b.pic || (this.meta.lookalikes || []).some((g) => g.includes(a.lo) && g.includes(b.lo)); }
 
   /** Every accepted English version of a sentence, tidied for comparison. */
   sentEn(s) {

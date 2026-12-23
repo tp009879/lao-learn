@@ -20,7 +20,11 @@ export function laoLine(lo, { size = 'm', tap = 'full', gapAt = -1, fill = null,
   let last = null;
   tokensOf(lo).forEach((t, i) => {
     if (t === '/') { line.append(h('span.lao-gap', { 'aria-hidden': 'true' })); return; }
-    if (PUNCT.has(t)) { last?.querySelector('.lo')?.append(t); return; }
+    if (PUNCT.has(t)) {
+      if (last?.matches('.blank') && !fill) line.append(h('span.lw', h('span.lo', t), showRom && rom('\u00a0'))); // after the line, not on it
+      else last?.querySelector('.lo')?.append(t);
+      return;
+    }
     if (i === gapAt) {
       last = h('span.lw.blank', h('span.lo', fill ? fill.lo : '\u00a0\u00a0\u00a0\u00a0\u00a0'), showRom && rom(fill ? fill.rom : '\u00a0'));
       line.append(last);

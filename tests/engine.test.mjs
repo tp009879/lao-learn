@@ -32,6 +32,7 @@ function verify(t, ex, where, audio) {
       const w = ex.options[ex.answer];
       t.ok(w.id === ex.word, `${where}: answer points at the word`);
       for (const o of ex.options) if (o !== w) t.ok(!c.tooSimilar(w, o), `${where}: ${o.lo} could also be right for ${w.lo}`);
+      if (ex.type === 'pic') for (const o of ex.options) if (o !== w) t.ok(!c.lookAlike(w, o), `${where}: the picture of ${o.en} could also stand for ${w.en}`);
       if (ex.type === 'pic') t.ok(new Set(ex.options.map((o) => o.pic)).size === ex.options.length, `${where}: pictures differ`);
       if (ex.type === 'listen') t.ok(ex.options.every((o) => o === w || stripMarks(o.rom) !== stripMarks(w.rom)), `${where}: listen options differ in more than the tone (${ex.options.map((o) => o.rom)})`);
       break;
