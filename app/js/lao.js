@@ -54,12 +54,19 @@ function wordBit(text, w, tap, showRom = true) {
 export function rich(text) {
   const out = []; let at = 0;
   for (const m of text.matchAll(LAO)) {
-    if (m.index > at) out.push(text.slice(at, m.index));
-    for (const part of split(m[0])) {
-      const w = app.course.lookup(part) || app.course.extra?.get(part);
-      out.push(w ? h('button.in-lao', { lang: 'lo', onclick: () => openWord(w) }, part) : h('span.in-lao', { lang: 'lo' }, part));
-    }
+    // a quote mark or bracket before the Lao, and a full stop or comma after it, stay on the same line as the Lao
+    const open = text.slice(at, m.index).match(/(?:^|\s)(["(]+)$/)?.[1] || '';
+    if (m.index - open.length > at) out.push(text.slice(at, m.index - open.length));
     at = m.index + m[0].length;
+    const close = text.slice(at).match(/^[.,:;!?")]+/)?.[0] || '';
+    const els = split(m[0]).map((part) => {
+      const w = app.course.lookup(part) || app.course.extra?.get(part);
+      return w ? h('button.in-lao', { lang: 'lo', onclick: () => openWord(w) }, part) : h('span.in-lao', { lang: 'lo' }, part);
+    });
+    // a short phrase stays in one piece, a long one may go on to the next line
+    if (m[0].length <= 14 || els.length < 2) out.push(h('span.keep', open, els, close));
+    else out.push(h('span.keep', open, els[0]), ...els.slice(1, -1), h('span.keep', els.at(-1), close));
+    at += close.length;
   }
   if (at < text.length) out.push(text.slice(at));
   return out;

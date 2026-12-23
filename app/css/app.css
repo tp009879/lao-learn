@@ -298,6 +298,7 @@ input:focus, textarea:focus, select:focus { outline: 3px solid var(--blue); outl
 .big-opt { align-items: flex-start; text-align: left; } .opt .lw .lo { font-size: 24px; white-space: normal; line-height: 1.45; } .opt .rom { white-space: normal; font-size: 15px; }
 .opts.lao .opt { -webkit-touch-callout: none; }
 .opts.pics { grid-template-columns: 1fr 1fr; }
+.opts.pics .opt:nth-child(3):last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
 .opts.pics .opt { flex-direction: column; justify-content: center; min-height: 150px; padding: 14px; gap: 6px; }
 .opt-pic { width: 88px; height: 88px; } .opt-after { font: 600 16px/1.2 var(--head); visibility: hidden; text-align: center; } .was-right .opt-after, .was-wrong .opt-after { visibility: visible; }
 .opts.glyphs { grid-template-columns: 1fr 1fr; } .opts.glyphs .opt { justify-content: center; min-height: 104px; text-align: center; } .opts.glyphs.small .opt { min-height: 76px; }
@@ -334,7 +335,7 @@ input:focus, textarea:focus, select:focus { outline: 3px solid var(--blue); outl
 .newword-card .pic.huge { width: 132px; height: 132px; margin-bottom: 4px; } .newword-en { font: 700 26px/1.2 var(--head); }
 .newword-card .lao-line { justify-content: center; } .word-note { color: var(--sub); max-width: 34ch; }
 .word-card .word-note { max-width: none; color: var(--ink); }
-.tips { display: grid; gap: 12px; } .tip { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 14px 16px; } .sheet .tip { background: var(--bg); } .tip h2 { font-size: 19px; margin-bottom: 4px; }
+.keep { white-space: nowrap; } .keep .in-lao { white-space: normal; } .tips { display: grid; gap: 12px; } .tip { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 14px 16px; } .sheet .tip { background: var(--bg); } .tip h2 { font-size: 19px; margin-bottom: 4px; }
 .tip-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .tip-head .xang { width: 92px; height: 92px; flex: none; }
 .speak { display: grid; justify-items: center; gap: 18px; } .speak-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; width: 100%; } .speak-row .btn { padding: 8px; --card: var(--blue-soft); }

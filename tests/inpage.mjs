@@ -35,6 +35,7 @@ export const helpers = () => {
       if (w > 3 && hh > 0.45 * Math.min(p.height, q.height) && !x.contains(y) && !y.contains(x) && x.closest(FIXED) === y.closest(FIXED)) // the lines of Lao are tall, so their edges may touch
         if (text(x) && text(y)) bad.push(`text on top of other text: ${text(x).slice(0, 24)} / ${text(y).slice(0, 24)} (${Math.round(hh)}px)`);
     }
+    for (const el of $$('.in-lao', root)) if (/^[.,:;!?)]/.test(el.nextSibling?.textContent || '') && !el.parentElement.matches('.keep')) bad.push(`a full stop or comma can land on the next line: ${text(el)}`);
     const leak = $$('.licenses', root).length ? null : text(root).match(/undefined|\bnull\b|\bNaN\b|\[object|\b(false|true)+\b/); if (leak) bad.push(`code in the text: ${leak[0]}`);
     for (const el of $$('button, a[href], input, select', root)) if (shown(el)) {
       const r = el.getBoundingClientRect(); const name = text(el) || el.getAttribute('aria-label') || (el.labels?.[0] && text(el.labels[0])) || el.textContent || ''; // rows far off the screen are not drawn yet, so they have no innerText

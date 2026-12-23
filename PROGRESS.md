@@ -53,6 +53,9 @@ Found by reading and playing all lessons (audit 1):
 - [x] E27. A raised finger stood for "twenty" and a bar chart for "thousand". They now have number tiles like the other numbers. "Take" had clapping hands and now has shopping bags
 - [x] E28. In a question with a word missing at the end, the question mark sat on the empty line
 - [x] E29. In "Find the picture" two pictures could both be right, such as a fork and a plate with a fork, or coffee and tea. 42 groups of lookalikes are now kept apart
+- [x] E30. In the first lesson "Find the picture" has only three pictures, and the third one sat alone on the left. It is now in the middle
+- [x] E31. In a grammar tip a full stop could land alone at the start of a line, after a Lao word. Punctuation now stays with its word, and a short phrase such as ສາມສິບຫ້າ (35) is no longer split over two lines
+- [x] E32. The "That page isn't here" page stayed bright on a phone set to dark
 
 ## 3. Tools for the audits
 
@@ -221,3 +224,4 @@ Three in a row have to find nothing new.
 |---|---|---|---|
 | 1 | 2026-12-23 | 24 problems (E1 to E24) in all 72 lessons and quizzes, every word and sentence in every kind of exercise, 24 kinds of exercises right and wrong, and every button on every screen | All fixed |
 | 2 | 2026-12-23 | iPhone SE, light. Automatic checks: nothing. Reading all 72 lessons and quizzes: 5 problems (E25 to E29) | All fixed |
+| 3 | 2026-12-23 | iPhone 14, dark. Automatic checks: nothing. All 72 lessons and quizzes read, all pictures looked at: no wrong answers or repeats, 3 small layout problems (E30 to E32) | All fixed |
