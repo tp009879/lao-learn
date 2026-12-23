@@ -72,8 +72,9 @@ def rename(c, old, new):
                 l['lo'] = swap(l['lo'])
                 for w in l.get('wrong', []):
                     w['lo'] = swap(w['lo'])
-    for g in c.meta['similar'] + c.meta['lookalikes'] + c.meta['standIns'] + [c.meta['neverSpare']]:
+    for g in c.meta['similar'] + c.meta['lookalikes'] + c.meta['standIns'] + [c.meta['neverSpare'], c.meta['people']]:
         g[:] = [new if x == old else x for x in g]
+    c.meta['alsoEnglish'] = {new if k == old else k: v for k, v in c.meta['alsoEnglish'].items()}
 
 
 def same_word(c, lo):

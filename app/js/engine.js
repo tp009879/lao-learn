@@ -1,7 +1,7 @@
 // Turns course data into exercises, and checks answers.
 // No DOM and no storage, so the tests can run every lesson thousands of times.
 
-import { tokensOf, wordsOf, PUNCT, normEn, lessonNo, stripMarks } from './course.js';
+import { tokensOf, wordsOf, PUNCT, normEn, stem, lessonNo, stripMarks } from './course.js';
 
 export function rng(seed) {
   let a = (seed >>> 0) || 1;
@@ -146,16 +146,12 @@ export class Generator {
   toEnglish(s, pool) {
     const answer = enTiles(s.en);
     if (answer.length < 2) return null;
-    const used = new Set([s.en, ...(s.alt || [])].flatMap((x) => normEn(x).split(' ')));
-    for (const t of wordsOf(s.lo)) {
-      const w = this.c.lookup(t);
-      if (w) for (const g of [w.en, ...(w.alt || [])]) normEn(g).split(' ').forEach((x) => used.add(x));
-    }
+    const used = this.c.englishFor(s);
     const extra = [];
     for (const o of shuffle(pool, this.r)) {
       for (const t of enTiles(o.en)) {
         const k = normEn(t);
-        if (!used.has(k) && !SMALL_WORDS.has(k) && k.length > 1) { used.add(k); extra.push(t); }
+        if (!used.has(stem(k)) && !SMALL_WORDS.has(k) && k.length > 1) { used.add(stem(k)); extra.push(t); }
       }
       if (extra.length >= 8) break;
     }
@@ -179,7 +175,8 @@ export class Generator {
     if (!spots.length || wordsOf(s.lo).length < 2) return null;
     const ranked = shuffle(spots, this.r).sort((a, b) => prefer.includes(b.w.id) - prefer.includes(a.w.id));
     for (const { i, w } of ranked) {
-      const other = (x) => !toks.includes(x.lo) && x.pos !== 'part' && !this.c.fitsToo(x, s);
+      const other = (x) => !toks.includes(x.lo) && x.pos !== 'part' && !this.c.fitsToo(x, s)
+        && !(w.lo === 'ເຈົ້າ' && this.c.people.has(x.lo)); // "aunt" can be "you"
       let d = this.decoys(w, pool, 2, (x) => other(x) && x.pos !== 'phrase');
       if (d.length < 2) d = this.decoys(w, pool, 2, other); // the first lesson has only a few words
       if (d.length < 2) continue;

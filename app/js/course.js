@@ -62,6 +62,8 @@ export class Course {
     this.similar = together(this.meta.similar);
     // words that can take each other's place, or be added next to each other, and leave a sentence right
     this.standIns = together(this.meta.standIns);
+    // family words and the like, which Lao speakers use in place of "you"
+    this.people = new Set(this.meta.people || []);
   }
 
   unit(id) { return this.units.find((u) => u.id === id); }
@@ -99,10 +101,12 @@ export class Course {
         for (const w of l.wrong || []) w.lo = swap(w.lo);
       }
     }
-    for (const g of [...(this.meta.similar || []), ...(this.meta.lookalikes || []), ...(this.meta.standIns || []), this.meta.neverSpare || []]) {
+    for (const g of [...(this.meta.similar || []), ...(this.meta.lookalikes || []), ...(this.meta.standIns || []), this.meta.neverSpare || [], this.meta.people || []]) {
       const i = g.indexOf(from);
       if (i >= 0) g[i] = to;
     }
+    const also = this.meta.alsoEnglish;
+    if (also && from in also) { also[to] = also[from]; delete also[from]; }
   }
 
   lookup(token) {
@@ -155,10 +159,29 @@ export class Course {
   canBeSpare(w, s) {
     const words = wordsOf(s.lo);
     if (w.pos === 'part' || words.includes(w.lo) || (this.meta.neverSpare || []).includes(w.lo) || this.fitsToo(w, s)) return false;
+    if (this.people.has(w.lo)) {
+      // "Have you eaten yet?" has no word for "you", so "older sister" would make a good question too
+      return words.includes('ເຈົ້າ') || words.some((x) => this.people.has(x))
+        || (words.includes('ຂ້ອຍ') && !plainEn(s).includes(' you ') && !words.some((x) => x === 'ແດ່' || x === 'ເດີ'));
+    }
     const partner = { ຂ້ອຍ: 'ເຈົ້າ', ເຈົ້າ: 'ຂ້ອຍ', ນີ້: 'ນັ້ນ', ນັ້ນ: 'ນີ້' }[w.lo];
     if (!partner) return true;
     // "I" is only wrong for sure where "you" is said, and "this" where "that" is said; an order can always name who should do it
     return words.includes(partner) && !words.some((x) => x === 'ແດ່' || x === 'ເດີ');
+  }
+
+  /** The stems of every English word that could be part of a right answer to a sentence. */
+  englishFor(s) {
+    const out = new Set([s.en, ...(s.alt || [])].flatMap((x) => normEn(x).split(' ')));
+    const also = this.meta.alsoEnglish || {};
+    for (const t of wordsOf(s.lo)) {
+      for (const lo of [t, ...(this.similar.get(t) || [])]) {
+        const w = this.lookup(lo);
+        for (const g of w ? [w.en, ...(w.alt || [])] : []) for (const x of normEn(g).split(' ')) out.add(x);
+      }
+      for (const x of (also[t] || '').split(' ')) out.add(x);
+    }
+    return new Set([...out].map(stem));
   }
 
   /** True if the picture of one word could also stand for the other, such as a fork and a plate with a fork. */
@@ -236,6 +259,14 @@ function together(groups = []) {
 /** All the English of a sentence in plain words: "I'm" holds "I", and "your" is about "you". */
 function plainEn(s) {
   return [s.en, ...(s.alt || [])].map((x) => ` ${normEn(x).replace(/'(m|re|ll|ve|s|d)\b/g, ' ').replace(/\byour\b/g, 'you').replace(/\b(my|me)\b/g, 'i')} `).join('|');
+}
+
+/** "eaten", "eating" and "eats" all count as "eat". Rough, but the same word always gives the same stem. */
+export function stem(x) {
+  let s = x.replace(/'s$/, '');
+  if (s.length < 5) return s.length === 4 ? s.replace(/([^s])s$/, '$1').replace(/e$/, '') : s;
+  s = s.replace(/(ing|ed|en|es|ly)$/, '').replace(/([^s])s$/, '$1');
+  return s.replace(/([^aeiouls])\1$/, '$1').replace(/e$/, '');
 }
 
 export function normEn(s) {

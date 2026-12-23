@@ -13,19 +13,31 @@ const seenTypes = new Map();
 const list = (o) => new Set(Object.entries(o).flatMap(([id, words]) => words.split(' ').map((w) => `${id} ${w}`)));
 // ... if they were spare tiles
 const ALSO_RIGHT = list({
-  's01-03': 'ເຈົ້າ', 's01-04': 'ນີ້ ນັ້ນ', 's01-09': 'ເຈົ້າ', 's01-11': 'ດຽວນີ້', 's01-16': 'ເຈົ້າ', 's02-05': 'ປະເທດ',
+  's01-03': 'ເຈົ້າ', 's01-04': 'ນີ້ ນັ້ນ', 's01-09': 'ເຈົ້າ', 's01-11': 'ດຽວນີ້', 's01-16': 'ເຈົ້າ', 's01-18': 'ຮູ້ຈັກ', 's02-05': 'ປະເທດ',
   's02-16': 'ຢູ່', 's02-17': 'ຢູ່', 's02-18': 'ໄດ້', 's03-20': 'ປະເທດ', 's04-01': 'ແລະ', 's04-02': 'ແລະ',
   's04-14': 'ລາຄາ ແມ່ນ', 's04-15': 'ແມ່ນ', 's04-16': 'ແມ່ນ ນີ້', 's04-18': 'ລາຄາ', 's04-19': 'ລາຄາ ເຈົ້າ', 's04-21': 'ລາຄາ',
-  's05-01': 'ເຈົ້າ ຍັງ', 's05-03': 'ກິນ', 's05-07': 'ລາຄາ', 's05-12': 'ນີ້ ນັ້ນ', 's05-15': 'ຂອງ', 's05-18': 'ອັນ',
+  's05-01': 'ເຈົ້າ ຍັງ', 's05-03': 'ກິນ', 's05-07': 'ລາຄາ', 's05-12': 'ນີ້ ນັ້ນ', 's05-14': 'ກິນ', 's05-15': 'ຂອງ ກິນ ດື່ມ', 's05-18': 'ອັນ',
   's06-04': 'ເຈົ້າ', 's06-06': 'ນີ້', 's06-09': 'ຢາກ ເອົາ ເຈົ້າ', 's06-14': 'ເອົາ',
   's07-01': 'ກ່ອນ ເຈົ້າ', 's07-02': 'ເຈົ້າ ຢາກ ກິນ ດື່ມ', 's07-05': 'ເຈົ້າ ກິນ', 's07-06': 'ກິນ ຊື້ ສັ່ງ ຂໍ', 's07-07': 'ເອົາ ກິນ ດື່ມ',
   's07-08': 'ມາ ຂໍ ຊື້ ດື່ມ', 's07-09': 'ມີ ກິນ ດື່ມ ເຈົ້າ ອີກ', 's07-11': 'ດື່ມ ກິນ ມີ ເຈົ້າ', 's07-12': 'ຢາກ ເອົາ ເຈົ້າ', 's07-13': 'ເຈົ້າ',
-  's07-14': 'ກ່ອນ ຊ່ວຍ', 's07-15': 'ມາ ຂໍ ຊ່ວຍ', 's07-16': 'ແມ່ນ ລາຄາ', 's07-17': 'ໃຫ້ ຊ່ວຍ', 's07-18': 'ແມ່ນ ໜຶ່ງ', 's07-19': 'ຂ້ອຍ ຂໍ', 's07-20': 'ຂ້ອຍ ຂໍ',
+  's07-14': 'ກ່ອນ ຊ່ວຍ ນາທີ', 's07-15': 'ມາ ຂໍ ຊ່ວຍ', 's07-16': 'ແມ່ນ ລາຄາ', 's07-17': 'ໃຫ້ ຊ່ວຍ', 's07-18': 'ແມ່ນ ໜຶ່ງ', 's07-19': 'ຂ້ອຍ ຂໍ ເງິນ', 's07-20': 'ຂ້ອຍ ຂໍ',
   's08-01': 'ຢູ່', 's08-03': 'ໄດ້', 's08-04': 'ປະເທດ', 's08-08': 'ມື້', 's08-10': 'ປະເທດ', 's08-11': 'ແມ່ນ ເວລາ', 's08-13': 'ກ່ອນ ຊ່ວຍ', 's08-17': 'ວ່າງ',
   's09-06': 'ເຈົ້າ', 's09-07': 'ໄປ ເວລາ', 's09-11': 'ໃຫ້ ເຈົ້າ ຊ່ວຍ', 's09-12': 'ໃຫ້ ເຈົ້າ ຊ່ວຍ',
   's10-01': 'ໄປ', 's10-02': 'ໄປ', 's10-03': 'ຍ່າງ ຂັບ', 's10-15': 'ລົດ ເອົາ', 's10-16': 'ເວລາ', 's10-20': 'ຂ້ອຍ',
   's11-05': 'ມີ', 's11-07': 'ເຈົ້າ', 's11-10': 'ຢູ່', 's11-17': 'ດີ',
   's12-01': 'ນຳ ເຈົ້າ', 's12-04': 'ເຈົ້າ ຂໍ', 's12-05': 'ດີ', 's12-15': 'ຢາກ', 's12-16': 'ດຽວນີ້',
+});
+// These say "you" in English, or ask for something, but have no Lao word for "you". A family word fits there: "Older sister, have you eaten yet?"
+const NO_YOU = new Set(('s01-16 s01-18 s04-19 s05-01 s06-04 s06-09 s07-01 s07-02 s07-05 s07-07 s07-09 s07-11 s07-12 s07-13 s07-14 s07-15 s07-17 s07-20 s07-21 '
+  + 's08-13 s09-06 s09-11 s09-12 s09-18 s11-03 s11-07 s11-24 s12-01 s12-02 s12-03 s12-04 s12-11 s12-15').split(' '));
+const CALLED = 'ພໍ່ ແມ່ ອ້າຍ ເອື້ອຍ ນ້ອງຊາຍ ນ້ອງສາວ ປູ່ ຍ່າ ພໍ່ເຖົ້າ ແມ່ເຖົ້າ ລຸງ ປ້າ ຜົວ ເມຍ ລູກ ລູກຊາຍ ລູກສາວ ໝູ່ ຄູ'.split(' ');
+// English words that would also make a right translation
+const ALSO_SAYS = list({
+  's01-01': 'fine well good', 's01-02': 'well good', 's01-04': 'nice', 's01-05': 'nice', 's01-06': 'nice fine', 's01-12': 'heading', 's01-18': 'nice happy',
+  's02-07': 'heading', 's02-21': 'lives', 's05-11': 'eat eaten', 's05-12': 'good nice', 's05-13': 'good nice', 's05-14': 'eating', 's06-04': 'clean', 's06-05': 'watch', 's06-17': 'clean',
+  's05-01': 'food', 's06-09': 'like', 's06-16': 'food', 's07-01': 'take', 's07-12': 'like', 's07-02': 'want order', 's07-06': 'take order want', 's07-09': 'want', 's07-11': 'want', 's07-17': 'total', 's08-03': 'heading', 's08-08': 'heading', 's08-19': 'heading',
+  's09-02': 'home', 's09-06': 'washed clean', 's09-08': 'clean', 's09-10': 'seat', 's10-03': 'walk', 's10-09': 'home', 's10-13': 'take drive', 's10-14': 'take drive', 's10-18': 'careful',
+  's11-01': 'glad', 's11-02': 'sorry', 's11-06': 'good fine', 's11-07': 'eaten eat', 's11-13': 'good', 's11-19': 'nice good', 's11-20': 'nice', 's12-04': 'come', 's12-10': 'like', 's12-15': 'come',
 });
 // ... if they were options for the blank
 const ALSO_FITS = list({
@@ -58,6 +70,7 @@ function verify(t, ex, where, audio) {
       t.ok(w.id === ex.word, `${where}: answer points at the word`);
       for (const o of ex.options) if (o !== w) t.ok(!c.tooSimilar(w, o), `${where}: ${o.lo} could also be right for ${w.lo}`);
       if (ex.type === 'blank') for (const o of ex.options) t.ok(!ALSO_FITS.has(`${ex.sentence} ${o.lo}`), `${where}: ${o.lo} also fits in the blank`);
+      if (ex.type === 'blank' && w.lo === 'ເຈົ້າ') for (const o of ex.options) t.ok(!CALLED.includes(o.lo), `${where}: ${o.lo} can stand for "you" in the blank`);
       if (ex.type === 'pic') for (const o of ex.options) if (o !== w) t.ok(!c.lookAlike(w, o), `${where}: the picture of ${o.en} could also stand for ${w.en}`);
       if (ex.type === 'pic') t.ok(new Set(ex.options.map((o) => o.pic)).size === ex.options.length, `${where}: pictures differ`);
       if (ex.type === 'listen') t.ok(ex.options.every((o) => o === w || stripMarks(o.rom) !== stripMarks(w.rom)), `${where}: listen options differ in more than the tone (${ex.options.map((o) => o.rom)})`);
@@ -68,6 +81,7 @@ function verify(t, ex, where, audio) {
       for (const w of right) { const i = left.indexOf(w); t.ok(i >= 0, `${where}: tile ${w} is there`); left.splice(i, 1); }
       t.ok(left.length >= 1 || ex.sentence === 's01-03', `${where}: build has extra tiles`); // the first lesson has too few words for one of its sentences
       for (const x of left) t.ok(!ALSO_RIGHT.has(`${ex.sentence} ${x}`), `${where}: with the spare tile ${x} there is a second right answer`);
+      if (NO_YOU.has(ex.sentence)) for (const x of left) t.ok(!CALLED.includes(x), `${where}: ${x} can stand for "you"`);
       t.ok(!check(c, ex, right.slice(0, -1)).ok, `${where}: unfinished sentence refused`);
       if (left.length) {
         t.ok(!check(c, ex, [...right, left[0]]).ok, `${where}: extra word refused`);
@@ -90,6 +104,8 @@ function verify(t, ex, where, audio) {
       for (const w of right) { const i = left.indexOf(w); t.ok(i >= 0, `${where}: English tile ${w} is there`); left.splice(i, 1); }
       t.ok(!check(c, ex, right.slice(0, -1)).ok || c.sentences.get(ex.sentence).alt?.some((a) => normEn(a) === normEn(right.slice(0, -1).join(' '))), `${where}: unfinished translation refused`);
       if (left.length) t.ok(!check(c, ex, [...right, left[0]]).ok, `${where}: extra English word refused`);
+      t.ok(left.length >= 1, `${where}: English tiles have an extra one`);
+      for (const x of left) t.ok(!ALSO_SAYS.has(`${ex.sentence} ${normEn(x)}`), `${where}: with the spare tile ${x} there is a second right answer`);
       break;
     }
     case 'pairs':

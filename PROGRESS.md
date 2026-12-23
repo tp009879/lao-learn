@@ -70,6 +70,7 @@ Found by reading and playing all lessons (audit 1):
 - [x] E44. With large text, the play button of Drive mode was squashed into an egg shape
 - [x] E45. With large text, the word list broke the pronunciation into ragged pieces next to the word, and the search hint was cut off
 - [x] E46. Some spare tiles and blank options also made a right sentence, but were marked wrong: "Can I go with you?" with a spare "you", "How much is this?" with a spare "price", "Coffee or tea?" with "drink". Fixed for every sentence, and a list of these words written by hand is now part of the tests
+- [x] E47. More spare tiles that also made a right sentence: "Have you eaten yet?" with "older sister" (in Lao, a family word can mean "you"), "Glad to meet you too" with "know", and English ones such as "Can I go with you?" with "come" or "Please have a seat" with "take". Fixed in both directions for every sentence, and written by hand into the tests
 
 ## 3. Tools for the audits
 
@@ -244,3 +245,4 @@ Three in a row have to find nothing new.
 | 6 | 2026-12-23 | iPhone SE, dark, pages looked at in full size, and 51 rare screens for the first time. All 72 lessons and quizzes read: no wrong answers or repeats, 8 small problems (E37 to E42, E44, E45) | All fixed |
 | 7 | 2026-12-23 | iPhone 14, light. All 72 lessons and quizzes read, all pictures and rare screens looked at: nothing wrong in the layout, 1 problem with fairness (E46) | Fixed |
 | 8 | 2026-12-23 | Largest iPhone, light. All 72 lessons and quizzes read, all pictures and rare screens looked at | Nothing (1 in a row) |
+| 9 | 2026-12-23 | Large text, dark. Automatic checks: nothing. All 72 lessons and quizzes read: no wrong answers or repeats, 1 problem with fairness (E47) | Fixed, so the count starts again |

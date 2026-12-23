@@ -128,6 +128,8 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 ## Fair questions
 
 - Lao often drops small words such as "you", "is" and "to". A word that could be added to a sentence, or take another word's place, is never a spare tile or a wrong option for it. The lists are `similar`, `standIns` and `neverSpare` in `app/content/course.json`.
+- Lao speakers often say a family word in place of "you" ("Have you eaten yet, older sister?"). A family word is only a spare tile where the sentence says "you", "I" or another person. The list is `people` in the same file.
+- The same goes for spare English tiles: "come" is never next to "Can I go with you?", because "Can I come with you?" is right too. The list is `alsoEnglish`. Other forms of a word in the answer, such as "eaten" for "eat", are left out by themselves.
 - "I" is only a spare tile where the sentence says "you", and the other way round. The same goes for "this" and "that".
 - Where Lao allows two word orders ("today" first or last), both are accepted.
 - Short phrases such as "good luck" are one tile, because they are learned as a whole.

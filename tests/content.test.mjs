@@ -13,7 +13,7 @@ const LAO = /[\u0E80-\u0EFF]/;
 t.ok(c.units.length === 12, 'there are 12 units');
 const ids = new Set(); const laos = new Set();
 for (const g of c.meta.similar) for (const x of g) t.ok(c.byLao.has(x), `${x}, in a group of similar words, is a word in the app`);
-for (const g of [...c.meta.standIns, c.meta.neverSpare]) for (const x of g) t.ok(c.byLao.has(x), `${x}, in a list of words that also fit, is a word in the app`);
+for (const g of [...c.meta.standIns, c.meta.neverSpare, c.meta.people, Object.keys(c.meta.alsoEnglish)]) for (const x of g) t.ok(c.byLao.has(x), `${x}, in a list of words that also fit, is a word in the app`);
 for (const g of c.meta.lookalikes) for (const x of g) t.ok(c.byLao.get(x)?.pic && !c.byLao.get(x).picHint, `${x}, in a group of lookalikes, has a picture that is used in questions`);
 for (const u of c.units) {
   const at = `unit ${u.id}`;
