@@ -237,7 +237,7 @@ Found by reading and playing all lessons (audit 1):
 
 Three in a row have to find nothing new.
 
-- [ ] Audit log
+- [ ] Audit log (stopped at 2 clean audits in a row, at the owner's request)
 
 | Audit | Date | Found | Result |
 |---|---|---|---|
@@ -253,3 +253,4 @@ Three in a row have to find nothing new.
 | 10 | 2026-12-23 | iPhone 14, dark. Automatic checks: nothing. All 72 lessons and quizzes read, all pictures and rare screens looked at: no wrong answers, repeats or layout problems, 1 thing that was slow (E51) | Fixed, so the count starts again |
 | 11 | 2026-12-23 | iPhone SE, light. Automatic checks: nothing. All 72 lessons and quizzes read, all pictures looked at | Nothing new (1 in a row) |
 | 12 | 2026-12-23 | Large text, light. Automatic checks: nothing. All 72 lessons and quizzes read, all pictures looked at | Nothing new (2 in a row) |
+| 13 | 2026-12-23 | Largest iPhone, dark. Automatic checks: nothing. The pictures were not looked at | Stopped here because the owner asked to finish. 2 clean audits in a row, not 3 |
