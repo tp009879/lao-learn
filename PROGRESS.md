@@ -251,3 +251,4 @@ Three in a row have to find nothing new.
 | 8 | 2026-12-23 | Largest iPhone, light. All 72 lessons and quizzes read, all pictures and rare screens looked at | Nothing (1 in a row) |
 | 9 | 2026-12-23 | Large text, dark. Automatic checks: nothing. All 72 lessons and quizzes read: no wrong answers or repeats, 1 problem with fairness (E47). All pictures looked at: 3 small layout problems (E48 to E50) | All fixed, so the count starts again |
 | 10 | 2026-12-23 | iPhone 14, dark. Automatic checks: nothing. All 72 lessons and quizzes read, all pictures and rare screens looked at: no wrong answers, repeats or layout problems, 1 thing that was slow (E51) | Fixed, so the count starts again |
+| 11 | 2026-12-23 | iPhone SE, light. Automatic checks: nothing. All 72 lessons and quizzes read, all pictures looked at | Nothing new (1 in a row) |
