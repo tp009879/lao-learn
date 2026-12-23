@@ -9,6 +9,31 @@ const RUNS = Number(process.env.RUNS || 30);
 const c = await load();
 const seenTypes = new Map();
 
+// Written by hand, sentence by sentence: with these words there would be a second right answer.
+const list = (o) => new Set(Object.entries(o).flatMap(([id, words]) => words.split(' ').map((w) => `${id} ${w}`)));
+// ... if they were spare tiles
+const ALSO_RIGHT = list({
+  's01-03': 'ເຈົ້າ', 's01-04': 'ນີ້ ນັ້ນ', 's01-09': 'ເຈົ້າ', 's01-11': 'ດຽວນີ້', 's01-16': 'ເຈົ້າ', 's02-05': 'ປະເທດ',
+  's02-16': 'ຢູ່', 's02-17': 'ຢູ່', 's02-18': 'ໄດ້', 's03-20': 'ປະເທດ', 's04-01': 'ແລະ', 's04-02': 'ແລະ',
+  's04-14': 'ລາຄາ ແມ່ນ', 's04-15': 'ແມ່ນ', 's04-16': 'ແມ່ນ ນີ້', 's04-18': 'ລາຄາ', 's04-19': 'ລາຄາ ເຈົ້າ', 's04-21': 'ລາຄາ',
+  's05-01': 'ເຈົ້າ ຍັງ', 's05-03': 'ກິນ', 's05-07': 'ລາຄາ', 's05-12': 'ນີ້ ນັ້ນ', 's05-15': 'ຂອງ', 's05-18': 'ອັນ',
+  's06-04': 'ເຈົ້າ', 's06-06': 'ນີ້', 's06-09': 'ຢາກ ເອົາ ເຈົ້າ', 's06-14': 'ເອົາ',
+  's07-01': 'ກ່ອນ ເຈົ້າ', 's07-02': 'ເຈົ້າ ຢາກ ກິນ ດື່ມ', 's07-05': 'ເຈົ້າ ກິນ', 's07-06': 'ກິນ ຊື້ ສັ່ງ ຂໍ', 's07-07': 'ເອົາ ກິນ ດື່ມ',
+  's07-08': 'ມາ ຂໍ ຊື້ ດື່ມ', 's07-09': 'ມີ ກິນ ດື່ມ ເຈົ້າ ອີກ', 's07-11': 'ດື່ມ ກິນ ມີ ເຈົ້າ', 's07-12': 'ຢາກ ເອົາ ເຈົ້າ', 's07-13': 'ເຈົ້າ',
+  's07-14': 'ກ່ອນ ຊ່ວຍ', 's07-15': 'ມາ ຂໍ ຊ່ວຍ', 's07-16': 'ແມ່ນ ລາຄາ', 's07-17': 'ໃຫ້ ຊ່ວຍ', 's07-18': 'ແມ່ນ ໜຶ່ງ', 's07-19': 'ຂ້ອຍ ຂໍ', 's07-20': 'ຂ້ອຍ ຂໍ',
+  's08-01': 'ຢູ່', 's08-03': 'ໄດ້', 's08-04': 'ປະເທດ', 's08-08': 'ມື້', 's08-10': 'ປະເທດ', 's08-11': 'ແມ່ນ ເວລາ', 's08-13': 'ກ່ອນ ຊ່ວຍ', 's08-17': 'ວ່າງ',
+  's09-06': 'ເຈົ້າ', 's09-07': 'ໄປ ເວລາ', 's09-11': 'ໃຫ້ ເຈົ້າ ຊ່ວຍ', 's09-12': 'ໃຫ້ ເຈົ້າ ຊ່ວຍ',
+  's10-01': 'ໄປ', 's10-02': 'ໄປ', 's10-03': 'ຍ່າງ ຂັບ', 's10-15': 'ລົດ ເອົາ', 's10-16': 'ເວລາ', 's10-20': 'ຂ້ອຍ',
+  's11-05': 'ມີ', 's11-07': 'ເຈົ້າ', 's11-10': 'ຢູ່', 's11-17': 'ດີ',
+  's12-01': 'ນຳ ເຈົ້າ', 's12-04': 'ເຈົ້າ ຂໍ', 's12-05': 'ດີ', 's12-15': 'ຢາກ', 's12-16': 'ດຽວນີ້',
+});
+// ... if they were options for the blank
+const ALSO_FITS = list({
+  's05-03': 'ກິນ', 's07-02': 'ກິນ ດື່ມ ຊື້ ເອົາ', 's07-05': 'ກິນ ຊື້ ຂໍ', 's07-06': 'ກິນ ຊື້ ສັ່ງ ຂໍ', 's07-07': 'ເອົາ ກິນ ດື່ມ ຊື້',
+  's07-08': 'ຂໍ ຊື້ ດື່ມ ສັ່ງ', 's07-09': 'ມີ ກິນ ດື່ມ ຊື້ ສັ່ງ ອີກ', 's07-11': 'ດື່ມ ກິນ ມີ ຊື້ ສັ່ງ', 's07-12': 'ເອົາ ຢາກ', 's06-09': 'ເອົາ ຢາກ',
+  's10-01': 'ໄປ', 's10-02': 'ໄປ', 's10-03': 'ຍ່າງ ຂັບ', 's10-15': 'ເອົາ ຂັບ', 's11-05': 'ມີ', 's11-17': 'ດີ', 's03-18': 'ມັກ', 's02-13': 'ເທົ່າໃດ',
+});
+
 function verify(t, ex, where, audio) {
   seenTypes.set(ex.type, (seenTypes.get(ex.type) || 0) + 1);
   if (AUDIO_TYPES.has(ex.type)) {
@@ -32,6 +57,7 @@ function verify(t, ex, where, audio) {
       const w = ex.options[ex.answer];
       t.ok(w.id === ex.word, `${where}: answer points at the word`);
       for (const o of ex.options) if (o !== w) t.ok(!c.tooSimilar(w, o), `${where}: ${o.lo} could also be right for ${w.lo}`);
+      if (ex.type === 'blank') for (const o of ex.options) t.ok(!ALSO_FITS.has(`${ex.sentence} ${o.lo}`), `${where}: ${o.lo} also fits in the blank`);
       if (ex.type === 'pic') for (const o of ex.options) if (o !== w) t.ok(!c.lookAlike(w, o), `${where}: the picture of ${o.en} could also stand for ${w.en}`);
       if (ex.type === 'pic') t.ok(new Set(ex.options.map((o) => o.pic)).size === ex.options.length, `${where}: pictures differ`);
       if (ex.type === 'listen') t.ok(ex.options.every((o) => o === w || stripMarks(o.rom) !== stripMarks(w.rom)), `${where}: listen options differ in more than the tone (${ex.options.map((o) => o.rom)})`);
@@ -40,10 +66,13 @@ function verify(t, ex, where, audio) {
     case 'build': {
       const left = ex.tiles.slice();
       for (const w of right) { const i = left.indexOf(w); t.ok(i >= 0, `${where}: tile ${w} is there`); left.splice(i, 1); }
-      t.ok(left.length >= 1, `${where}: build has extra tiles`);
+      t.ok(left.length >= 1 || ex.sentence === 's01-03', `${where}: build has extra tiles`); // the first lesson has too few words for one of its sentences
+      for (const x of left) t.ok(!ALSO_RIGHT.has(`${ex.sentence} ${x}`), `${where}: with the spare tile ${x} there is a second right answer`);
       t.ok(!check(c, ex, right.slice(0, -1)).ok, `${where}: unfinished sentence refused`);
-      t.ok(!check(c, ex, [...right, left[0]]).ok, `${where}: extra word refused`);
-      t.ok(!check(c, ex, [...right.slice(0, -1), left[0]]).ok, `${where}: wrong word refused`);
+      if (left.length) {
+        t.ok(!check(c, ex, [...right, left[0]]).ok, `${where}: extra word refused`);
+        t.ok(!check(c, ex, [...right.slice(0, -1), left[0]]).ok, `${where}: wrong word refused`);
+      }
       const s = c.sentences.get(ex.sentence);
       const okOrders = new Set([s.lo, ...(s.orders || [])].map((x) => wordsOf(x).join(' ')));
       const rev = right.slice().reverse();

@@ -136,7 +136,7 @@ export class Generator {
     if (answer.length < 2) return null;
     const here = answer.map((t) => this.c.lookup(t));
     const extra = shuffle(pool, this.r).filter((w) =>
-      w.pos !== 'part' && !answer.includes(w.lo) && !here.some((h) => h && this.c.tooSimilar(h, w)));
+      this.c.canBeSpare(w, s) && !here.some((h) => h && this.c.tooSimilar(h, w)));
     const n = answer.length <= 3 ? 2 : 3;
     const tiles = shuffle([...answer, ...extra.slice(0, n).map((w) => w.lo)], this.r);
     return { type: 'build', sentence: s.id, focus: this.focus(s), tiles, slots: answer.length };
@@ -179,7 +179,7 @@ export class Generator {
     if (!spots.length || wordsOf(s.lo).length < 2) return null;
     const ranked = shuffle(spots, this.r).sort((a, b) => prefer.includes(b.w.id) - prefer.includes(a.w.id));
     for (const { i, w } of ranked) {
-      const other = (x) => !toks.includes(x.lo) && x.pos !== 'part';
+      const other = (x) => !toks.includes(x.lo) && x.pos !== 'part' && !this.c.fitsToo(x, s);
       let d = this.decoys(w, pool, 2, (x) => other(x) && x.pos !== 'phrase');
       if (d.length < 2) d = this.decoys(w, pool, 2, other); // the first lesson has only a few words
       if (d.length < 2) continue;

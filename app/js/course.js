@@ -59,13 +59,9 @@ export class Course {
       this.order.push(...u.lessonIds);
     }
     // groups of words that could both be right; never offered against each other
-    this.similar = new Map();
-    for (const group of this.meta.similar || []) {
-      for (const a of group) {
-        if (!this.similar.has(a)) this.similar.set(a, new Set());
-        for (const b of group) if (a !== b) this.similar.get(a).add(b);
-      }
-    }
+    this.similar = together(this.meta.similar);
+    // words that can take each other's place, or be added next to each other, and leave a sentence right
+    this.standIns = together(this.meta.standIns);
   }
 
   unit(id) { return this.units.find((u) => u.id === id); }
@@ -103,7 +99,7 @@ export class Course {
         for (const w of l.wrong || []) w.lo = swap(w.lo);
       }
     }
-    for (const g of [...(this.meta.similar || []), ...(this.meta.lookalikes || [])]) {
+    for (const g of [...(this.meta.similar || []), ...(this.meta.lookalikes || []), ...(this.meta.standIns || []), this.meta.neverSpare || []]) {
       const i = g.indexOf(from);
       if (i >= 0) g[i] = to;
     }
@@ -143,6 +139,26 @@ export class Course {
     const ga = this.glosses(a);
     for (const g of this.glosses(b)) if (ga.has(g)) return true;
     return false;
+  }
+
+  /** True if a wrong option could also be right in this sentence, or if its own English is in the question. */
+  fitsToo(w, s) {
+    if (wordsOf(s.lo).some((x) => this.standIns.get(x)?.has(w.lo))) return true;
+    const en = plainEn(s);
+    return [...this.glosses(w)].some((g) => en.includes(` ${g.replace(/ to$/, '')} `));
+  }
+
+  /**
+   * True if a word may lie next to a sentence as a spare tile. It may not when adding it still makes a good
+   * sentence: "Can I go with you?" needs no word for "you", but it can have one.
+   */
+  canBeSpare(w, s) {
+    const words = wordsOf(s.lo);
+    if (w.pos === 'part' || words.includes(w.lo) || (this.meta.neverSpare || []).includes(w.lo) || this.fitsToo(w, s)) return false;
+    const partner = { ຂ້ອຍ: 'ເຈົ້າ', ເຈົ້າ: 'ຂ້ອຍ', ນີ້: 'ນັ້ນ', ນັ້ນ: 'ນີ້' }[w.lo];
+    if (!partner) return true;
+    // "I" is only wrong for sure where "you" is said, and "this" where "that" is said; an order can always name who should do it
+    return words.includes(partner) && !words.some((x) => x === 'ແດ່' || x === 'ເດີ');
   }
 
   /** True if the picture of one word could also stand for the other, such as a fork and a plate with a fork. */
@@ -205,6 +221,23 @@ export class Course {
 export const lessonNo = (id) => Number(id.split('-')[1]);
 
 /** Loose comparison for English answers. */
+/** For each word, the words it shares a group with. */
+function together(groups = []) {
+  const out = new Map();
+  for (const group of groups) {
+    for (const a of group) {
+      if (!out.has(a)) out.set(a, new Set());
+      for (const b of group) if (a !== b) out.get(a).add(b);
+    }
+  }
+  return out;
+}
+
+/** All the English of a sentence in plain words: "I'm" holds "I", and "your" is about "you". */
+function plainEn(s) {
+  return [s.en, ...(s.alt || [])].map((x) => ` ${normEn(x).replace(/'(m|re|ll|ve|s|d)\b/g, ' ').replace(/\byour\b/g, 'you').replace(/\b(my|me)\b/g, 'i')} `).join('|');
+}
+
 export function normEn(s) {
   return s.toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:()"“”…/]/g, '')
     .replace(/-/g, ' ').replace(/\s+/g, ' ').trim();

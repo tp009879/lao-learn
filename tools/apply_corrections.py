@@ -72,7 +72,7 @@ def rename(c, old, new):
                 l['lo'] = swap(l['lo'])
                 for w in l.get('wrong', []):
                     w['lo'] = swap(w['lo'])
-    for g in c.meta['similar'] + c.meta['lookalikes']:
+    for g in c.meta['similar'] + c.meta['lookalikes'] + c.meta['standIns'] + [c.meta['neverSpare']]:
         g[:] = [new if x == old else x for x in g]
 
 

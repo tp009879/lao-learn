@@ -125,6 +125,15 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 - The script starts at full speed and drops to 20 clips a minute if Azure asks it to.
 - `app/audio/manifest.json` lists the clips that exist. The app turns on an audio exercise only when its clip is listed.
 
+## Fair questions
+
+- Lao often drops small words such as "you", "is" and "to". A word that could be added to a sentence, or take another word's place, is never a spare tile or a wrong option for it. The lists are `similar`, `standIns` and `neverSpare` in `app/content/course.json`.
+- "I" is only a spare tile where the sentence says "you", and the other way round. The same goes for "this" and "that".
+- Where Lao allows two word orders ("today" first or last), both are accepted.
+- Short phrases such as "good luck" are one tile, because they are learned as a whole.
+- Pictures that could stand for two words, such as a fork for "eat" and "fork", never meet in one question.
+- "I'm fine, thank you" in the very first lesson has no spare tile, because the lesson has too few words for a fair one.
+
 ## Corrections
 
 - In the app, a fix to a sentence is used right away only if all its words are in the course. Otherwise it is kept as a note for the PC tool.
