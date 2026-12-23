@@ -17,8 +17,9 @@ const TYPES = { '.js': 'text/javascript', '.json': 'application/json', '.css': '
 /** Build a copy of the project in a temporary folder, after changing it. Returns the finished folder. */
 export function buildCopy({ sound = null, change = () => {} } = {}) {
   const dir = mkdtempSync(path.join(tmpdir(), 'lao-build-'));
-  for (const f of ['app', 'tools', 'LICENSES', 'icons']) if (existsSync(path.join(ROOT, f))) cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });
-  if (sound) {
+  for (const f of ['app', 'tools', 'LICENSES', 'icons']) if (existsSync(path.join(ROOT, f))) cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true, filter: (p) => sound === 'real' || !/[\\/]audio[\\/]c[\\/]/.test(p) });
+  if (!sound) writeFileSync(path.join(dir, 'app/audio/manifest.json'), '{"lo":{},"en":{}}\n');
+  if (sound && sound !== 'real') {
     // short silent clips, each one different, so every file has its own fingerprint
     const manifest = { lo: {}, en: {} };
     const clips = path.join(dir, 'app/audio/c');
@@ -38,7 +39,7 @@ export function buildCopy({ sound = null, change = () => {} } = {}) {
   return { dist: path.join(dir, 'dist'), dir, version: JSON.parse(readFileSync(path.join(dir, 'dist/precache.json'), 'utf8')).version, remove: () => rmSync(dir, { recursive: true, force: true }) };
 }
 
-/** sound: null, or { lo: [...texts], en: [...texts] } to serve short silent clips for them. dist: another finished folder. */
+/** sound: null for none, 'real' for the clips in the project, or { lo: [...texts], en: [...texts] } to serve short silent clips for them. dist: another finished folder. */
 export async function serve({ sound = null, dist, port = 0 } = {}) {
   let copy = null;
   if (!dist) { copy = buildCopy({ sound }); dist = copy.dist; } // its own copy, so test runs can't get in each other's way

@@ -33,7 +33,7 @@ Everything in the request is built. See `MORNING.md` for how to use it.
 ## Next
 
 - [ ] Add the real icons, and redraw Xang from `icon.svg`
-- [ ] Run the audio script on the Windows PC
+- [x] Run the audio script on the Windows PC: all 2,148 clips are made and online
 - [ ] Try it on a real iPhone
 - [ ] Have a Lao speaker check the review sheets
 - [x] Read the Freelang notice (decision: not used, see `DECISIONS.md`)

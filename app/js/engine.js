@@ -369,7 +369,8 @@ export class Generator {
         () => (s && this.blank(s, wide, [w.id])) || this.pick(w, wide, 'en'),
         () => (s && this.build(s, wide)) || this.pick(w, wide, 'en'),
         () => (s && this.toEnglish(s, wideS)) || this.pick(w, wide, 'lo'),
-        () => (s && this.speak(s, true)) || this.speak(w) || this.pick(w, wide, 'en'),
+        // speaking is never graded, so a word's first question has to be another kind, or it would stay due
+        () => (i >= words.length && ((s && this.speak(s, true)) || this.speak(w))) || this.pick(w, wide, 'en'),
       ][turn]();
       if (e) out.push(e);
       if (i === Math.min(4, words.length) && words.length >= 4) {

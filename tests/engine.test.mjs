@@ -121,6 +121,12 @@ for (const [name, audio] of Object.entries(SOUND)) {
       t.ok(list.length === 12, `practice has 12 questions (${list.length})`);
       list.forEach((e) => verify(t, e, `practice after ${id}`, name));
       t.ok(g.practice(ids.slice(0, 1), id, 5).length === 5, 'practice works with one word');
+      // speaking is never graded, so every word needs another question too, or it would stay due for ever
+      for (let n = 1; n <= 12; n++) {
+        const due = c.taughtBy(id).slice(-n).map((w) => w.id);
+        const asked = new Set(g.practice(due, id, Math.max(8, Math.min(14, due.length + 4))).flatMap((e) => (e.type === 'speak' ? [] : e.type === 'pairs' ? e.words : e.focus)));
+        t.ok(due.every((x) => asked.has(x)), 'practice asks every word that is due');
+      }
     }
     g.tonePractice(10).forEach((e) => verify(t, e, 'tones', name));
     for (const [kind, items] of [['consonants', c.alphabet.consonants], ['vowels', c.alphabet.vowels], ['reading', c.alphabet.reading]]) {

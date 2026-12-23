@@ -352,9 +352,10 @@ const tests = {
   },
 
   async review(t) {
+   for (const site of [quiet, loud]) {
     const words = course.unit(1).words;
     const srs = Object.fromEntries(words.slice(0, 8).map((w) => [w.id, { box: 1, due: T0 - 1, seen: 1, miss: 0 }]));
-    const { page, state, play } = await open(t, { state: { onboarded: true, srs, done: { '1-1': { n: 1, best: 1, at: T0 }, '1-2': { n: 1, best: 1, at: T0 } } }, query: `&at=${T0}` });
+    const { page, ctx, state, play } = await open(t, { site, state: { onboarded: true, srs, done: { '1-1': { n: 1, best: 1, at: T0 }, '1-2': { n: 1, best: 1, at: T0 } } }, query: `&at=${T0}` });
     t.ok(await page.locator('[data-tab=review] .pip').isVisible(), 'the Review tab shows that words are ready');
     await go(page, 'review');
     t.ok((await page.textContent('.hero h2')) === '8 words ready', 'words that are due are counted');
@@ -365,6 +366,8 @@ const tests = {
     t.ok(ids.some((id) => log.words[id]) && ids.some((id) => !log.words[id]), 'some were right and some wrong');
     t.ok(ids.every((id) => !log.words[id] || (s.srs[id].box === 2 && s.srs[id].due > T0 + 2 * DAY)), 'words you knew come back in three days');
     t.ok(ids.every((id) => log.words[id] || (s.srs[id].box === 0 && s.srs[id].due <= T0 + 60000)), 'missed words come back right away');
+    await ctx.close();
+   }
   },
 
   async letters(t) {

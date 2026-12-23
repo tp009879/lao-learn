@@ -1,6 +1,6 @@
 # Start here
 
-Lao Learn has all 12 units, the Alphabet and Tones sections, review, drive mode and every screen you asked for. It works fully offline and is online through Cloudflare. It has no sound yet, because you make the clips on your PC (step 4 below).
+Lao Learn has all 12 units, the Alphabet and Tones sections, review, drive mode and every screen you asked for. It works fully offline and is online through Cloudflare. All 2,148 sound clips are made and online.
 
 ## Things to know first
 
@@ -28,7 +28,7 @@ Keep the same address, because progress on each phone is tied to it. Anyone who 
 1. Open the address in **Safari**. The app shows these steps too.
 2. Tap Share. If you can't see it, tap the three dots first.
 3. Tap Add to Home Screen. Leave "Open as Web App" on if you see it, then tap Add.
-4. Open Lao Learn from its icon, stay online, and wait for **"Ready to use offline"**. Without sound that takes seconds. With all clips it is more to download, so use Wi-Fi.
+4. Open Lao Learn from its icon, stay online, and wait for **"Ready to use offline"**. With all the clips that is about 30 MB, so use Wi-Fi.
 
 Always start from the icon. Safari and the Home Screen app keep separate progress and separate copies of the files. To move progress, use Save backup in one and Open backup in the other.
 
@@ -41,6 +41,8 @@ Always start from the icon. Safari and the Home Screen app keep separate progres
 - iPhone can clear the files of apps that go unused for a long time. The app asks it not to, but iPhone decides. Save a backup now and then.
 
 ### 4. Make the sound clips (Windows)
+
+This is done. You only need it again if the Lao text changes. Keep the key in `.env` only. Anything typed into `.env.example` gets uploaded.
 
 You can do this at any time. Lessons work without sound.
 
