@@ -1,5 +1,5 @@
 // Starts the app and moves between screens.
-import { h, $, icon, sheet, closeSheet, toast } from './dom.js';
+import { h, $, icon, sheet, closeSheet, toast, loadPics } from './dom.js';
 import { app, loadState, save } from './store.js';
 import { loadCourse } from './course.js';
 import { AudioBox } from './audio.js';
@@ -104,7 +104,8 @@ async function boot() {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', app.applySettings);
   app.audio = new AudioBox();
   app.offline = new Offline();
-  await Promise.all([app.reloadCourse(), app.audio.load()]);
+  // the pictures too, but a slow connection may not hold up the first screen
+  await Promise.all([app.reloadCourse(), app.audio.load(), Promise.race([loadPics(), new Promise((r) => setTimeout(r, 300))])]);
   root = $('#screen');
   tabs = $('#tabs');
   for (const [id, label, ic] of TABS) tabs.append(h('button.tab', { 'data-tab': id, onclick: () => app.go(id) }, ic(), h('span', label), id === 'review' && h('i.pip', { hidden: true })));

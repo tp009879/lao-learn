@@ -74,6 +74,7 @@ Found by reading and playing all lessons (audit 1):
 - [x] E48. A vowel that hangs under a letter touched the pronunciation below it, worst in ຫຼຸດ ("lower"). There is more room now, and every screen test measures the drawn letters of every Lao word
 - [x] E49. With large text, the end of a very long answer was hidden behind the "Got it" button until you scrolled. The panel can grow taller now
 - [x] E50. With large text, after recording a long sentence, the buttons to rate yourself were cut off at the bottom. The app now moves them into sight, and a test checks it
+- [x] E51. Pictures popped in a moment after the card (0.12 seconds with a slow processor), because the phone read the whole picture file again for every card. The app reads it once now, and pictures are there in the first frame
 
 ## 3. Tools for the audits
 
@@ -249,3 +250,4 @@ Three in a row have to find nothing new.
 | 7 | 2026-12-23 | iPhone 14, light. All 72 lessons and quizzes read, all pictures and rare screens looked at: nothing wrong in the layout, 1 problem with fairness (E46) | Fixed |
 | 8 | 2026-12-23 | Largest iPhone, light. All 72 lessons and quizzes read, all pictures and rare screens looked at | Nothing (1 in a row) |
 | 9 | 2026-12-23 | Large text, dark. Automatic checks: nothing. All 72 lessons and quizzes read: no wrong answers or repeats, 1 problem with fairness (E47). All pictures looked at: 3 small layout problems (E48 to E50) | All fixed, so the count starts again |
+| 10 | 2026-12-23 | iPhone 14, dark. Automatic checks: nothing. All 72 lessons and quizzes read, all pictures and rare screens looked at: no wrong answers, repeats or layout problems, 1 thing that was slow (E51) | Fixed, so the count starts again |

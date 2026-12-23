@@ -351,7 +351,7 @@ const tests = {
     let s = { onboarded: true, xp: 0 };
     const day = async (n, play = true) => {
       const p = await open(t, { state: s, query: `&at=${T0 + n * DAY}` });
-      const news = await p.page.locator('.sheet h2').first().textContent({ timeout: 120 }).catch(() => '');
+      const news = await p.page.evaluate(() => document.querySelector('.sheet h2')?.textContent || ''); // it opens together with the first screen
       if (play) { await p.page.evaluate(() => { const L = window.__lao; L.G.addXp(L.app.state, 10, L.app.now()); L.save(); }); }
       s = await p.state();
       await p.ctx.close();

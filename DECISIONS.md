@@ -78,6 +78,7 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 - Checked on five sizes: iPhone SE, 14, the largest, a zoomed iPhone (320 px wide) and a phone on its side, in light and dark colors.
 - On a small iPhone things sit closer together, so 24 of 25 questions fit without scrolling.
 - With the phone on its side, the button and the answer move next to the exercise.
+- Vowels that hang under a letter get their own space, so they never touch the pronunciation. ຫຼຸດ ("lower"), which hangs the lowest, gets the most.
 - Five nearly black pictures are lightened on dark colors.
 - The "Unverified" filter in Words only shows up when there are unverified words.
 
@@ -97,6 +98,7 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 - The page has a rule (Content-Security-Policy) that makes the browser refuse anything from another website.
 - Fonts: Noto Sans Lao Looped for Lao (letters with loops are easier for beginners; Settings has a modern style too), Baloo 2 for headings, Andika for text and pronunciation. All under the Open Font License.
 - Pictures: Microsoft Fluent Emoji (MIT license), plus nine I drew where the emoji was wrong for Laos or missing: the flag, a stove, That Luang, a Lao temple, a market stall, a kip note, a sugar bowl, an oil bottle and a table. They look the same on every phone.
+- All pictures are in one file, and the app reads it once when it starts, so a picture is there the moment a card opens. If the file is not there within 0.3 seconds, the first screen shows anyway.
 - **Vague pictures are never a question.** Words like "or", "very" and "total" show a picture on their card, but "Find the picture" skips them.
 - Progress is kept in the browser on the phone. Safari and the Home Screen app keep separate copies, so start from the icon. Backups can move progress between them.
 - Drive mode joins its clips into one long track, because an iPhone stops timers when the screen locks.

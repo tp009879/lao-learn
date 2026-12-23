@@ -57,6 +57,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; touch-action:
 main:focus, .sheet:focus { outline: none; }
 [hidden] { display: none !important; }
 .ico { width: 24px; height: 24px; flex: none; display: block; }
+.all-pics { position: absolute; width: 0; height: 0; overflow: hidden; }
 .pic { width: 40px; height: 40px; flex: none; display: block; }
 .blue { color: var(--blue-ink); } .gold { color: var(--gold); } .coral { color: var(--coral); } .jade { color: var(--jade); }
 

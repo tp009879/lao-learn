@@ -33,6 +33,9 @@ export const helpers = () => {
     for (const el of $$('.round, .mic, .drive-play, .stop:not(.quiz)', root)) if (shown(el)) { const r = el.getBoundingClientRect(); if (Math.abs(r.width - r.height) > 2) bad.push(`a round button is squashed (${Math.round(r.width)} x ${Math.round(r.height)}): ${el.className}`); }
     for (const el of $$('.switch', root)) if (shown(el)) { const t = el.nextElementSibling; const last = [...el.querySelectorAll('small, b')].at(-1); if (t?.matches('.switch') && last && t.querySelector('b, span').getBoundingClientRect().top - last.getBoundingClientRect().bottom < 6) bad.push(`no space under: ${text(el)}`); }
     const leaves = $$('*', root).filter((el) => shown(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+    if (document.querySelector('.all-pics')) for (const u of $$('.pic use', root)) { // pictures have to be there at once, not a moment later
+      const ref = u.getAttribute('href'); if (ref.startsWith('#') && shown(u.parentElement) && !u.getBBox().width) bad.push(`a picture is missing: ${ref}`);
+    }
     const box = new Map();
     for (const el of leaves) {
       const cs = getComputedStyle(el); const range = document.createRange(); range.selectNodeContents(el); const r = range.getBoundingClientRect(); box.set(el, r);

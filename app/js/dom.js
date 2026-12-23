@@ -38,10 +38,25 @@ export function svg(markup, cls = '') {
   return el;
 }
 
+/**
+ * Reads img/pics.svg into the page, once. Pictures are then there the moment a card opens. Pointing at the file
+ * instead makes the phone read all of it again for each new card, which takes a tenth of a second on an old one.
+ */
+let picsFile = './img/pics.svg';
+export async function loadPics() {
+  try {
+    const r = await fetch(picsFile); if (!r.ok) return;
+    const all = new DOMParser().parseFromString(await r.text(), 'image/svg+xml').documentElement;
+    if (all.localName !== 'svg' || !all.querySelector('symbol') || all.querySelector('parsererror')) return;
+    all.setAttribute('class', 'all-pics'); all.setAttribute('aria-hidden', 'true');
+    document.documentElement.append(document.importNode(all, true));
+    picsFile = '';
+  } catch { /* then every picture points at the file, as before */ }
+}
 /** A picture from img/pics.svg. */
 const INKY = new Set(['musical-notes', 'bust-in-silhouette', 'busts-in-silhouette', 'speaking-head', 'new-moon']); // nearly black, so they are lightened on dark colors
 export const pic = (name, cls = '', label = '') => svg(
-  `<svg class="pic${INKY.has(name) ? ' inky' : ''}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><use href="./img/pics.svg#p-${name}"/></svg>`, cls);
+  `<svg class="pic${INKY.has(name) ? ' inky' : ''}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><use href="${picsFile}#p-${name}"/></svg>`, cls);
 
 const S = 'fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS = {
