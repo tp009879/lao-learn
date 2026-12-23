@@ -53,7 +53,7 @@
     {"id": "s03-06", "lo": "ເຈົ້າ ມີ ນ້ອງຊາຍ ບໍ ?", "en": "Do you have a younger brother?", "alt": ["Do you have a little brother?", "Do you have younger brothers?"]},
     {"id": "s03-07", "lo": "ຂ້ອຍ ບໍ່ ມີ ອ້າຍ", "en": "I don't have an older brother.", "alt": ["I do not have an older brother", "I don't have a big brother", "I don't have an elder brother", "I have no older brother"]},
     {"id": "s03-08", "lo": "ສະບາຍດີ / ລຸງ", "en": "Hello, Uncle.", "alt": ["Hi uncle"]},
-    {"id": "s03-09", "lo": "ປ້າ ສະບາຍດີ ບໍ ?", "en": "How are you, Auntie?", "alt": ["How are you aunt?", "Is auntie well?", "Are you well auntie?", "How is auntie?", "How is aunt?"]},
+    {"id": "s03-09", "lo": "ປ້າ ສະບາຍດີ ບໍ ?", "en": "How are you, Auntie?", "alt": ["How are you aunt?", "Is auntie well?", "Are you well auntie?", "How is auntie?", "How is aunt?"], "orders": ["ສະບາຍດີ ບໍ ປ້າ"]},
     {"id": "s03-10", "lo": "ປູ່ ຂອງ ຂ້ອຍ ຢູ່ ປະເທດ ລາວ", "en": "My grandfather lives in Laos.", "alt": ["My grandpa lives in Laos", "My grandfather is in Laos", "My grandpa is in Laos"]},
     {"id": "s03-11", "lo": "ເຈົ້າ ແຕ່ງງານ ແລ້ວ ບໍ ?", "en": "Are you married?", "alt": ["Are you married yet?", "Are you married already?", "Have you married?"]},
     {"id": "s03-12", "lo": "ຂ້ອຍ ແຕ່ງງານ ແລ້ວ", "en": "I'm married.", "alt": ["I am married", "I'm already married", "I am already married"]},

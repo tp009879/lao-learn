@@ -14,6 +14,7 @@ Things that could not be settled from here, and why. Nothing in this list stops 
 - **63 lines that were not found in real Lao text**, listed below. Each uses confirmed words and a common pattern, but at least two words in it were never found side by side.
 - **ທັງໝົດຮ້ອຍຊາວພັນກີບ (120,000 kip).** "Hundred twenty thousand" is said this way, but ແສນ (100,000) also exists. Which do people use at the counter?
 - **Three tones** come from the spelling rules only: ໝາກເລັ່ນ (tomato), ເມນູ (menu), ຕຸກຕຸກ (tuk-tuk).
+- **Other word orders.** Where a time or place can go first or last, the app accepts both. Not accepted, because no source settles it: ປາປີ້ງ for ປີ້ງປາ (grilled fish), ຈັກໂມງລົດເມມາ for ລົດເມມາຈັກໂມງ (what time does the bus come), ເທົ່າໃດອັນນີ້ for ອັນນີ້ເທົ່າໃດ (how much is this). Would you say these too?
 - **The names of the consonants** (ກໍ ໄກ່ and so on). Schools use a few different example words.
 
 | Line | Lao | English | Not found together |

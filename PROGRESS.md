@@ -48,6 +48,8 @@ Found by reading and playing all lessons (audit 1):
 - [x] E22. Dark colors: the music notes, the person, the speaking head and the new moon could not be seen
 - [x] E23. Zoomed iPhone: the week row stuck out of its card, the search box was wider than the list and the Tone marks page was a little too wide
 - [x] E24. The yellow hand could hardly be seen on its gold badge
+- [x] E25. The very first lesson offered two words that are only taught in lesson 4. Now only taught words are offered, and a test checks every lesson
+- [x] E26. Seven sentences were marked wrong when the time, the place or "Auntie" came last, which is just as good. Both are accepted now
 
 ## 3. Tools for the audits
 
@@ -215,3 +217,4 @@ Three in a row have to find nothing new.
 | Audit | Date | Found | Result |
 |---|---|---|---|
 | 1 | 2026-12-23 | 24 problems (E1 to E24) in all 72 lessons and quizzes, every word and sentence in every kind of exercise, 24 kinds of exercises right and wrong, and every button on every screen | All fixed |
+| 2 | 2026-12-23 | iPhone SE, light. Automatic checks: nothing. Reading all 72 lessons and quizzes: 2 problems (E25, E26) | Fixed |

@@ -49,7 +49,7 @@
     {"id": "s11-01", "lo": "ຂ້ອຍ ດີໃຈ ຫຼາຍ", "en": "I'm very happy.", "alt": ["I am very happy", "I'm so happy", "I'm really happy"]},
     {"id": "s11-02", "lo": "ເຈົ້າ ເມື່ອຍ ບໍ ?", "en": "Are you tired?"},
     {"id": "s11-03", "lo": "ຢ່າ ໃຈຮ້າຍ ເດີ", "en": "Don't be angry!", "alt": ["Don't be mad", "Do not be angry"]},
-    {"id": "s11-04", "lo": "ມື້ນີ້ ຂ້ອຍ ເຮັດ ວຽກ ຫຼາຍ / ເມື່ອຍ ແລ້ວ", "en": "I worked a lot today. I'm tired.", "alt": ["Today I worked a lot I'm tired", "I worked a lot today I'm tired now"]},
+    {"id": "s11-04", "lo": "ມື້ນີ້ ຂ້ອຍ ເຮັດ ວຽກ ຫຼາຍ / ເມື່ອຍ ແລ້ວ", "en": "I worked a lot today. I'm tired.", "alt": ["Today I worked a lot I'm tired", "I worked a lot today I'm tired now"], "orders": ["ຂ້ອຍ ເຮັດ ວຽກ ຫຼາຍ ມື້ນີ້ / ເມື່ອຍ ແລ້ວ"]},
     {"id": "s11-05", "lo": "ຂ້ອຍ ເຈັບ ຫົວ", "en": "I have a headache.", "alt": ["My head hurts", "I've got a headache"]},
     {"id": "s11-06", "lo": "ມື້ນີ້ ຂ້ອຍ ບໍ່ສະບາຍ", "en": "I'm not feeling well today.", "alt": ["I'm sick today", "Today I'm sick", "I am sick today", "Today I'm not feeling well", "I'm not well today", "Today I'm not well"], "orders": ["ຂ້ອຍ ບໍ່ສະບາຍ ມື້ນີ້"]},
     {"id": "s11-07", "lo": "ກິນ ຢາ ແລ້ວ ບໍ ?", "en": "Have you taken medicine?", "alt": ["Did you take medicine?", "Have you taken your medicine?", "Did you take your medicine?", "Have you taken medicine yet?"]},
@@ -68,7 +68,7 @@
     {"id": "s11-20", "lo": "ປະເທດ ລາວ ງາມ ແທ້", "en": "Laos is really beautiful.", "alt": ["Laos is so beautiful", "Laos is truly beautiful", "Laos is really pretty"]},
     {"id": "s11-21", "lo": "ຂ້ອຍ ເສຍໃຈ ຫຼາຍ", "en": "I'm very sad.", "alt": ["I am very sad", "I'm so sad", "I'm very sorry", "I'm so sorry"]},
     {"id": "s11-22", "lo": "ຢ່າ ຢ້ານ", "en": "Don't be afraid!", "alt": ["Don't be scared", "Do not be afraid"]},
-    {"id": "s11-23", "lo": "ມື້ນີ້ ແດດ ຮ້ອນ ຫຼາຍ", "en": "The sun is very hot today.", "alt": ["Today the sun is very hot", "The sunshine is very hot today", "The sun is so hot today"]},
+    {"id": "s11-23", "lo": "ມື້ນີ້ ແດດ ຮ້ອນ ຫຼາຍ", "en": "The sun is very hot today.", "alt": ["Today the sun is very hot", "The sunshine is very hot today", "The sun is so hot today"], "orders": ["ແດດ ຮ້ອນ ຫຼາຍ ມື້ນີ້"]},
     {"id": "s11-24", "lo": "ຍິ້ມ ແດ່", "en": "Smile, please!", "alt": ["Please smile", "Give me a smile"]},
     {"id": "s11-25", "lo": "ໝາ ຂອງ ເຈົ້າ ຊື່ ຫຍັງ ?", "en": "What is your dog's name?", "alt": ["What's your dog's name?", "What is your dog called?"]}
   ],

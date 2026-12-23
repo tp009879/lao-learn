@@ -110,6 +110,12 @@ for (const [name, audio] of Object.entries(SOUND)) {
           for (const s of L.sentences) t.ok(about.includes(s) || inTalk.includes(c.sentences.get(s).lo) || L.sentences.length > 5, `${id} leaves out ${s}`);
           t.ok(scored.filter((e) => e.type === 'speak').length === 3, `${id} has you say three things out loud (${scored.filter((e) => e.type === 'speak').length})`);
         }
+        // every word offered as an answer has been taught, in this lesson or before
+        const taught = new Set(c.taughtBy(id).map((w) => w.lo));
+        for (const e of scored) {
+          const offered = ['pic', 'pick', 'listen', 'blank'].includes(e.type) ? e.options.map((o) => o.lo) : e.type === 'build' ? e.tiles : [];
+          for (const x of offered) t.ok(taught.has(x) || !c.byLao.has(x), `${id}: ${e.type} offers ${x}, which has not been taught yet`);
+        }
         // nothing asked about a word before its card
         const met = new Set();
         for (const e of list) {

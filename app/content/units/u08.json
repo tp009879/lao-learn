@@ -55,7 +55,7 @@
     {"id": "s08-08", "lo": "ວັນເສົາ ເຈົ້າ ຊິ ໄປ ໃສ ?", "en": "Where will you go on Saturday?", "alt": ["Where are you going on Saturday?", "On Saturday where will you go?"], "orders": ["ເຈົ້າ ຊິ ໄປ ໃສ ວັນເສົາ"]},
     {"id": "s08-09", "lo": "ວັນອາທິດ ຂ້ອຍ ບໍ່ ເຮັດ ວຽກ", "en": "I don't work on Sunday.", "alt": ["On Sunday I don't work", "I don't work on Sundays", "On Sundays I don't work", "I'm not working on Sunday", "I do not work on Sunday"], "orders": ["ຂ້ອຍ ບໍ່ ເຮັດ ວຽກ ວັນອາທິດ"]},
     {"id": "s08-10", "lo": "ຂ້ອຍ ຢູ່ ລາວ ສອງ ອາທິດ ແລ້ວ", "en": "I've been in Laos for two weeks.", "alt": ["I have been in Laos for two weeks", "I've been in Laos two weeks", "I've been in Laos for two weeks already"]},
-    {"id": "s08-11", "lo": "ດຽວນີ້ ຈັກ ໂມງ ?", "en": "What time is it now?", "alt": ["What time is it?", "What's the time now?", "What is the time now?"]},
+    {"id": "s08-11", "lo": "ດຽວນີ້ ຈັກ ໂມງ ?", "en": "What time is it now?", "alt": ["What time is it?", "What's the time now?", "What is the time now?"], "orders": ["ຈັກ ໂມງ ດຽວນີ້"]},
     {"id": "s08-12", "lo": "ສາມ ໂມງ ເຄິ່ງ", "en": "half past three", "alt": ["3:30", "three thirty", "three-thirty"]},
     {"id": "s08-13", "lo": "ລໍຖ້າ ສິບ ນາທີ ແດ່", "en": "Please wait ten minutes.", "alt": ["Wait ten minutes please", "Please wait 10 minutes", "Please wait for ten minutes"]},
     {"id": "s08-14", "lo": "ຂ້ອຍ ເຮັດ ວຽກ ແປດ ຊົ່ວໂມງ", "en": "I work eight hours.", "alt": ["I work for eight hours", "I worked eight hours", "I work 8 hours"]},
@@ -63,8 +63,8 @@
     {"id": "s08-16", "lo": "ເຈົ້າ ຊິ ມາ ຍາມໃດ ?", "en": "When will you come?", "alt": ["When are you coming?", "When are you going to come?"], "orders": ["ຍາມໃດ ເຈົ້າ ຊິ ມາ"]},
     {"id": "s08-17", "lo": "ມື້ນີ້ ຂ້ອຍ ບໍ່ ມີ ເວລາ", "en": "I don't have time today.", "alt": ["Today I don't have time", "I have no time today", "Today I have no time"], "orders": ["ຂ້ອຍ ບໍ່ ມີ ເວລາ ມື້ນີ້"]},
     {"id": "s08-18", "lo": "ມື້ນີ້ ແມ່ນ ວັນພະຫັດ", "en": "Today is Thursday.", "alt": ["It's Thursday today", "Today's Thursday"]},
-    {"id": "s08-19", "lo": "ຕອນບ່າຍ ມື້ນີ້ ເຈົ້າ ຊິ ໄປ ໃສ ?", "en": "Where are you going this afternoon?", "alt": ["Where will you go this afternoon?"]},
-    {"id": "s08-20", "lo": "ເຈົ້າ ເຮັດ ວຽກ ກາງຄືນ ບໍ ?", "en": "Do you work at night?", "alt": ["Do you work nights?"]}
+    {"id": "s08-19", "lo": "ຕອນບ່າຍ ມື້ນີ້ ເຈົ້າ ຊິ ໄປ ໃສ ?", "en": "Where are you going this afternoon?", "alt": ["Where will you go this afternoon?"], "orders": ["ມື້ນີ້ ຕອນບ່າຍ ເຈົ້າ ຊິ ໄປ ໃສ", "ເຈົ້າ ຊິ ໄປ ໃສ ຕອນບ່າຍ ມື້ນີ້", "ເຈົ້າ ຊິ ໄປ ໃສ ມື້ນີ້ ຕອນບ່າຍ"]},
+    {"id": "s08-20", "lo": "ເຈົ້າ ເຮັດ ວຽກ ກາງຄືນ ບໍ ?", "en": "Do you work at night?", "alt": ["Do you work nights?"], "orders": ["ກາງຄືນ ເຈົ້າ ເຮັດ ວຽກ ບໍ"]}
   ],
   "talks": [
     {"id": "t08-01", "lines": [

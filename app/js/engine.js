@@ -252,7 +252,7 @@ export class Generator {
     // the very first lesson has few words, so the unit's other words help out when there are not enough wrong options
     const wide = pool.length >= 8 ? pool : c.unit(L.unit).words;
     const wideS = sentPool.length >= 4 ? sentPool : c.unit(L.unit).sentences;
-    const either = (f) => () => f(pool) || f(wide);
+    const known = (f) => [(s) => f(s, pool), (s) => f(s, wide)]; // any sentence with only taught words, before one that needs more
     const eitherS = (f) => (s) => f(s, sentPool) || f(s, wideS);
 
     const out = [];
@@ -300,10 +300,10 @@ export class Generator {
     const say = (s) => this.speak(s, true);
     const sayWord = () => push(...shuffle(news, this.r).map((w) => () => fresh(w.pos !== 'part' && this.speak(w))));
     push(() => this.pairs([...shuffle(news, this.r), ...reviewWords]));
-    next((s) => either((p) => this.blank(s, p, L.words))());
+    next(...known((s, p) => this.blank(s, p, L.words)));
     next(say);
     next(eitherS((s, p) => this.toEnglish(s, p)));
-    next((s) => either((p) => this.build(s, p))());
+    next(...known((s, p) => this.build(s, p)));
     for (const t of talks) {
       const asks = t.lines.map((l, i) => (l.ask ? i : -1)).filter((i) => i >= 0);
       for (const at of asks) push(() => this.convo(t, at));
@@ -312,7 +312,7 @@ export class Generator {
     }
     next(eitherS((s, p) => this.listenS(s, p)), eitherS((s, p) => this.pickS(s, p)));
     push(() => this.tone(L.unit));
-    next((s) => either((p) => this.build(s, p))());
+    next(...known((s, p) => this.build(s, p)));
     next(say) || sayWord() || next(eitherS((s, p) => this.toEnglish(s, p)), eitherS((s, p) => this.pickS(s, p)));
 
     // 3. Bring back something older

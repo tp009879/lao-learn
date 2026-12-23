@@ -54,7 +54,7 @@
     {"id": "s09-07", "lo": "ເຈົ້າ ນອນ ຈັກ ໂມງ ?", "en": "What time do you go to bed?", "alt": ["What time do you sleep?", "When do you go to bed?", "What time did you sleep?", "What time did you go to bed?"]},
     {"id": "s09-08", "lo": "ຂ້ອຍ ຊັກ ເຄື່ອງນຸ່ງ ວັນເສົາ", "en": "I wash clothes on Saturday.", "alt": ["On Saturday I wash clothes", "I do laundry on Saturday", "I wash clothes on Saturdays"], "orders": ["ວັນເສົາ ຂ້ອຍ ຊັກ ເຄື່ອງນຸ່ງ"]},
     {"id": "s09-09", "lo": "ຂ້ອຍ ຊິ ອະນາໄມ ຫ້ອງນ້ຳ", "en": "I'm going to clean the bathroom.", "alt": ["I will clean the bathroom", "I'll clean the bathroom", "I am going to clean the bathroom"]},
-    {"id": "s09-10", "lo": "ຢູ່ ນີ້ ມີ ຕັ່ງ ສີ່ ໜ່ວຍ", "en": "There are four chairs here.", "alt": ["Here there are four chairs", "There are 4 chairs here"]},
+    {"id": "s09-10", "lo": "ຢູ່ ນີ້ ມີ ຕັ່ງ ສີ່ ໜ່ວຍ", "en": "There are four chairs here.", "alt": ["Here there are four chairs", "There are 4 chairs here"], "orders": ["ມີ ຕັ່ງ ສີ່ ໜ່ວຍ ຢູ່ ນີ້"]},
     {"id": "s09-11", "lo": "ເປີດ ປະຕູ ແດ່", "en": "Open the door, please.", "alt": ["Please open the door"]},
     {"id": "s09-12", "lo": "ປິດ ໂທລະທັດ ແດ່", "en": "Turn off the TV, please.", "alt": ["Please turn off the TV", "Please turn off the television", "Turn off the television please", "Please turn the TV off"]},
     {"id": "s09-13", "lo": "ຕອນແລງ ຂ້ອຍ ເບິ່ງ ໂທລະທັດ", "en": "In the evening I watch TV.", "alt": ["I watch TV in the evening", "In the evening I watch television", "I watch television in the evening"], "orders": ["ຂ້ອຍ ເບິ່ງ ໂທລະທັດ ຕອນແລງ"]},
