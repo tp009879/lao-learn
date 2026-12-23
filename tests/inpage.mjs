@@ -19,13 +19,14 @@ export const helpers = () => {
       const c = el.closest('.panel, .mark, .tile-stat, .set, .hero, .row, .word-row, .goal, .install, .search-box, .sheet, .end-card'); const q = (c === el ? c.parentElement : c).getBoundingClientRect(); const r = el.getBoundingClientRect();
       if (r.right > q.right + 1 || r.left < q.left - 1) bad.push(`sticks out of its card by ${Math.round(Math.max(r.right - q.right, q.left - r.left))}px: ${el.tagName.toLowerCase()}.${String(el.className.baseVal ?? el.className).split(' ')[0]} in .${c.className.split(' ')[0]}`);
     }
+    if (document.documentElement.dataset.theme === 'dark') for (const el of $$('.pic.inky', root)) if (shown(el) && !el.closest('.unit, .got') && !getComputedStyle(el).filter.includes('invert')) bad.push('a black picture on a dark color');
     for (const el of $$('.guide .xang, .stop, .opt-pic, .xang.huge', root)) if (shown(el)) { const r = el.getBoundingClientRect(); if (r.left < -1 || r.right > wide + 1) bad.push(`a picture is cut off by the edge of the screen: ${el.className.baseVal ?? el.className}`); }
     for (const el of $$('.switch', root)) if (shown(el)) { const t = el.nextElementSibling; const last = [...el.querySelectorAll('small, b')].at(-1); if (t?.matches('.switch') && last && t.querySelector('b, span').getBoundingClientRect().top - last.getBoundingClientRect().bottom < 6) bad.push(`no space under: ${text(el)}`); }
     const leaves = $$('*', root).filter((el) => shown(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
     const box = new Map();
     for (const el of leaves) {
       const cs = getComputedStyle(el); const range = document.createRange(); range.selectNodeContents(el); const r = range.getBoundingClientRect(); box.set(el, r);
-      if ((r.left < -1 || r.right > wide + 1) && !el.closest('.table-scroll')) bad.push(`text sticks out of the screen: ${text(el).slice(0, 40)}`);
+      if (r.left < -1 || r.right > wide + 1) bad.push(`text sticks out of the screen: ${text(el).slice(0, 40)}`);
       if (cs.overflow !== 'visible' && el.scrollWidth > el.clientWidth + 1) bad.push(`text is cut off: ${text(el).slice(0, 40)}`);
       if (parseFloat(cs.fontSize) < 11.5 && !el.closest('svg')) bad.push(`tiny text (${cs.fontSize}): ${text(el).slice(0, 40)}`);
       if (el.matches('[lang=lo]') || el.closest('[lang=lo]')) if (parseFloat(cs.fontSize) < 17) bad.push(`tiny Lao text (${cs.fontSize}): ${text(el)}`);

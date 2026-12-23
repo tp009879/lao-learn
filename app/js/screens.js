@@ -104,9 +104,9 @@ function marks(a) {
   const cell = (id, ex) => h('td', h('button.cell', { onclick: () => openWord(app.course.lookup(ex) || app.course.extra.get(ex)) }, toneShape(id, { w: 40, ht: 26 }), h('span.lo', { lang: 'lo' }, ex)));
   return h('div', h('p.lead', 'Lao has four tone marks. You will see the first two all the time.'),
     h('div.rows', a.marks.map((m) => h('div.mark', h('span.glyph', { lang: 'lo' }, m.lo), h('div', h('b', { lang: 'lo' }, m.name), ' ', rom(m.rom), h('p', m.about), m.example && wordLine(m.example))))),
-    h('h2.band', 'Which tone will it be?'), h('p.lead', 'Find the row for the first letter, then the column for how the word ends or which mark it has.'),
-    h('div.table-scroll', { tabindex: '0', role: 'region', 'aria-label': 'Tone table' }, h('table.tone-table', h('thead', h('tr', h('th', ''), t.columns.map((c) => h('th', { scope: 'col' }, c)))),
-      h('tbody', t.rows.map((r) => h('tr', h('th', { scope: 'row', class: `cls-${r.cls}` }, a.classes[r.cls]), r.tones.map((x, i) => cell(x, r.examples[i]))))))),
+    h('h2.band', 'Which tone will it be?'), h('p.lead', 'Find the column for the first letter, then the row for how the word ends or which mark it has.'),
+    h('table.tone-table', { 'aria-label': 'Tone table' }, h('thead', h('tr', h('td', ''), t.rows.map((r) => h('th', { scope: 'col', class: `cls-${r.cls}` }, a.classes[r.cls])))),
+      h('tbody', t.columns.map((c, i) => h('tr', h('th', { scope: 'row' }, c.split(/(◌.)/).map((x) => (x[0] === '◌' ? h('span.lo', { lang: 'lo' }, x) : x))), t.rows.map((r) => cell(r.tones[i], r.examples[i])))))),
     h('p.lead', t.note));
 }
 function reading(a) {

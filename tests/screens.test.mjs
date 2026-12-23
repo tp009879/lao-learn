@@ -517,7 +517,7 @@ const tests = {
     const states = { onboarded: true, xp: 900, done: { '1-1': { n: 1, best: 1, at: T0 } }, srs: Object.fromEntries(course.unit(1).words.map((w, i) => [w.id, { box: i % 5, due: T0, seen: 2, miss: 1 }])), corrections: [] };
     await Promise.all([[320, 568], [375, 667], [430, 932], [844, 390]].map(async ([width, height]) => {
       const { page, ctx } = await open(t, { site: loud, size: { width, height }, state: states });
-      const wide = () => page.evaluate(() => [...document.querySelectorAll('#screen *, .player *, .sheet *, #tabs *')].filter((el) => { if (el.closest('.table-scroll, svg, .confetti, .bank-pic, .river, .stops')) return false; const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > innerWidth + 1.5 || r.left < -1.5); }).slice(0, 2).map((el) => `${el.className} ${el.textContent.slice(0, 30)}`));
+      const wide = () => page.evaluate(() => [...document.querySelectorAll('#screen *, .player *, .sheet *, #tabs *')].filter((el) => { if (el.closest('svg, .confetti, .bank-pic, .river, .stops')) return false; const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > innerWidth + 1.5 || r.left < -1.5); }).slice(0, 2).map((el) => `${el.className} ${el.textContent.slice(0, 30)}`));
       for (const s of ['learn', 'review', 'alphabet', 'alphabet/vowels', 'alphabet/marks', 'alphabet/reading', 'tones', 'words', 'profile', 'settings', 'drive']) {
         await go(page, s);
         t.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${s} fits ${width} px`);

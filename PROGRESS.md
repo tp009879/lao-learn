@@ -58,6 +58,8 @@ Found by reading and playing all lessons (audit 1):
 - [x] E32. The "That page isn't here" page stayed bright on a phone set to dark
 - [x] E33. With large text, Xang next to the lesson that is up next was cut in half by the edge of the screen. Xang now gets smaller to fit
 - [x] E34. With large text, the switches in Settings touched each other. They now have space between them
+- [x] E35. In the dark, the locked "Having fun" stop on the path looked empty: its black music notes were on a dark circle. They are light now
+- [x] E36. The table "Which tone will it be?" ran off the right side of every iPhone, and nothing said to swipe. It is turned on its side now and fits every screen
 
 ## 3. Tools for the audits
 
@@ -228,3 +230,4 @@ Three in a row have to find nothing new.
 | 2 | 2026-12-23 | iPhone SE, light. Automatic checks: nothing. Reading all 72 lessons and quizzes: 5 problems (E25 to E29) | All fixed |
 | 3 | 2026-12-23 | iPhone 14, dark. Automatic checks: nothing. All 72 lessons and quizzes read, all pictures looked at: no wrong answers or repeats, 3 small layout problems (E30 to E32) | All fixed |
 | 4 | 2026-12-23 | Large text, light. All 72 lessons and quizzes read, all pictures looked at: no wrong answers or repeats, 2 small layout problems (E33, E34) | All fixed |
+| 5 | 2026-12-23 | Largest iPhone, dark. All 72 lessons and quizzes read, all pictures looked at: no wrong answers or repeats, 2 problems with how things look (E35, E36) | All fixed |
