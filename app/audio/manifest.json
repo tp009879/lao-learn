@@ -172,6 +172,10 @@
 "c/aa99d4c73a186dbd-f.mp3",
 "c/1af28c92e1e8f268-m.mp3"
 ],
+"ລາກ່ອນ ເດີ": [
+"c/ca96a867b6f9106e-f.mp3",
+"c/1a936a621b2b7d2c-m.mp3"
+],
 "ຂອບໃຈ ເຈົ້າ": [
 "c/88467a6fd2328e50-f.mp3",
 "c/c8778d994f76a564-m.mp3"
@@ -580,6 +584,18 @@
 "c/4520ab710d8f6198-f.mp3",
 "c/4a2375b348f069e3-m.mp3"
 ],
+"ນີ້ ແມ່ນ ຍ່າ ຂອງ ຂ້ອຍ": [
+"c/24e0462471be0bdd-f.mp3",
+"c/979be14d28985019-m.mp3"
+],
+"ພໍ່ເຖົ້າ ຂອງ ຂ້ອຍ ຢູ່ ລາວ": [
+"c/526c285d5933be88-f.mp3",
+"c/e5480dc5710ac9b8-m.mp3"
+],
+"ແມ່ເຖົ້າ ຂອງ ຂ້ອຍ ສະບາຍດີ": [
+"c/6b82345f73a02efd-f.mp3",
+"c/c3edf24c06d1ab2b-m.mp3"
+],
 "ນີ້ ແມ່ນ ພໍ່ ຂອງ ຂ້ອຍ": [
 "c/b773f11b5a901ec6-f.mp3",
 "c/88bc14a66e343ee2-m.mp3"
@@ -799,6 +815,14 @@
 "ອັນ ນັ້ນ ຖືກ ຫຼາຍ": [
 "c/18b9eccf9f74e7c5-f.mp3",
 "c/5ef562e3c0c7ded2-m.mp3"
+],
+"ສູນ ໜຶ່ງ ສອງ": [
+"c/f0a7746cad4c24b9-f.mp3",
+"c/e29fa72c7d510c54-m.mp3"
+],
+"ເຈົ້າ ຂາຍ ຫຍັງ ?": [
+"c/339f77ee1f644ad5-f.mp3",
+"c/25729d73844c8b27-m.mp3"
 ],
 "ເຈົ້າ ມີ ລູກ ຈັກ ຄົນ ?": [
 "c/cf998fede3d7883a-f.mp3",
@@ -1036,6 +1060,10 @@
 "c/32d481e1aae03ce9-f.mp3",
 "c/b4614599e459cdaa-m.mp3"
 ],
+"ອັນ ນີ້ ສົ້ມ ຫຼາຍ": [
+"c/1ec3f874457b6962-f.mp3",
+"c/39480496bab2fb9e-m.mp3"
+],
 "ກິນ ແລ້ວ / ຂອບໃຈ": [
 "c/9da694678b82f0e5-f.mp3",
 "c/2f5d044b4907e394-m.mp3"
@@ -1268,6 +1296,18 @@
 "c/e12bd85840642ee1-f.mp3",
 "c/3e207d43b3588258-m.mp3"
 ],
+"ໄຟ ຮ້ອນ / ລະວັງ ເດີ": [
+"c/c63fb210aa6c606b-f.mp3",
+"c/2ffeb1c682d0d6c4-m.mp3"
+],
+"ຈືນ ປາ ກ່ອນ": [
+"c/41334403e98e0e27-f.mp3",
+"c/be8beda297b3d37a-m.mp3"
+],
+"ຂ້ອຍ ຕັດ ຊີ້ນງົວ": [
+"c/4f66631609e5be78-f.mp3",
+"c/dbf68dc76ab87fb7-m.mp3"
+],
 "ຈານ ຢູ່ ໃສ ?": [
 "c/c433bfe292b13118-f.mp3",
 "c/b7ae2c60abbbb133-m.mp3"
@@ -1488,6 +1528,14 @@
 "c/0dc7ad784558c50a-f.mp3",
 "c/5d92d1526dfc8ac5-m.mp3"
 ],
+"ນັ່ງ ໂຕະ ນີ້ ໄດ້ ບໍ ?": [
+"c/d9e8eec86c493550-f.mp3",
+"c/cb736895d7416b3c-m.mp3"
+],
+"ຂໍ ນ້ຳ ສອງ ຈອກ ແດ່": [
+"c/a40ff8b6607b2952-f.mp3",
+"c/969ac4de1e8c1160-m.mp3"
+],
 "ສະບາຍດີ / ເຊີນ ນັ່ງ": [
 "c/488c9be70061a511-f.mp3",
 "c/525eee964b4ba7d3-m.mp3"
@@ -1699,6 +1747,18 @@
 "ມື້ນີ້ ຂ້ອຍ ບໍ່ ມີ ເວລາ": [
 "c/6890ff09d807edf7-f.mp3",
 "c/1560c0e82c01043c-m.mp3"
+],
+"ມື້ນີ້ ແມ່ນ ວັນພະຫັດ": [
+"c/58256e70deced252-f.mp3",
+"c/a5fbe8e6f0056849-m.mp3"
+],
+"ຕອນບ່າຍ ມື້ນີ້ ເຈົ້າ ຊິ ໄປ ໃສ ?": [
+"c/917fc52aee97f542-f.mp3",
+"c/df9d60d068541e29-m.mp3"
+],
+"ເຈົ້າ ເຮັດ ວຽກ ກາງຄືນ ບໍ ?": [
+"c/25ac991588808076-f.mp3",
+"c/bde975e5983c91b0-m.mp3"
 ],
 "ມື້ອື່ນ ເຈົ້າ ຊິ ເຮັດ ຫຍັງ ?": [
 "c/e0ff7f28bc404292-f.mp3",
@@ -1939,6 +1999,10 @@
 "ຟັງ ຂ້ອຍ ແດ່": [
 "c/fece3d46b79096eb-f.mp3",
 "c/9f19fdd19d520692-m.mp3"
+],
+"ຫ້ອງ ນີ້ ມີ ສອງ ຕຽງ": [
+"c/7fb9828e8828da3c-f.mp3",
+"c/350e6832a12117b3-m.mp3"
 ],
 "ຂໍໂທດ / ຫ້ອງນ້ຳ ຢູ່ ໃສ ?": [
 "c/639f88cbf02f9574-f.mp3",
@@ -2200,6 +2264,10 @@
 "c/2287bd6c1f4def78-f.mp3",
 "c/04eaa3e37caf24b1-m.mp3"
 ],
+"ຂ້ອຍ ຂີ່ ລົດຈັກ ໄປ ຕະຫຼາດ": [
+"c/77d97e5e2b82e851-f.mp3",
+"c/3d2151045fc9720a-m.mp3"
+],
 "ລ້ຽວ ຊ້າຍ ບໍ ?": [
 "c/48eca0e3e4be3146-f.mp3",
 "c/b785dc139c7d1ef2-m.mp3"
@@ -2447,6 +2515,26 @@
 "ປະເທດ ລາວ ງາມ ແທ້": [
 "c/50cb9b89a89dc968-f.mp3",
 "c/10c6d6766f88c1b3-m.mp3"
+],
+"ຂ້ອຍ ເສຍໃຈ ຫຼາຍ": [
+"c/fc8b8626eb4a3bba-f.mp3",
+"c/4aa92e976297dcb3-m.mp3"
+],
+"ຢ່າ ຢ້ານ": [
+"c/e6144bd7d16666de-f.mp3",
+"c/a60bf270c2c35db8-m.mp3"
+],
+"ມື້ນີ້ ແດດ ຮ້ອນ ຫຼາຍ": [
+"c/95366dcdd1352acf-f.mp3",
+"c/cf99a4c84132dfaa-m.mp3"
+],
+"ຍິ້ມ ແດ່": [
+"c/374e0c47614884d4-f.mp3",
+"c/1d0d78c67ad1faab-m.mp3"
+],
+"ໝາ ຂອງ ເຈົ້າ ຊື່ ຫຍັງ ?": [
+"c/666ffe37c08e6a05-f.mp3",
+"c/1b99a79e584394fa-m.mp3"
 ],
 "ເມື່ອຍ / ຂ້ອຍ ຢາກ ນອນ": [
 "c/67fb0a1c8c4d50cd-f.mp3",
@@ -2823,10 +2911,6 @@
 "ເຂົ້າໃຈ ແລ້ວ / ຍ່າງ ໄປ ໄກ ບໍ ?": [
 "c/1747f77ac88501f3-f.mp3",
 "c/dfcf6e778ff318aa-m.mp3"
-],
-"ບໍ່ ເປັນ ຄູ / ເປັນ ນັກຮຽນ": [
-"c/d1c449fd0a4c4565-f.mp3",
-"c/46d23a2997372ad6-m.mp3"
 ],
 "ຂ້ອຍ ບໍ່ ມັກ ວັດ": [
 "c/fa7f972d4aabce25-f.mp3",
@@ -3269,6 +3353,7 @@
 "Please, go ahead.": "c/d8f1619720df71cd.mp3",
 "I know you.": "c/fb959a99f9a123c3.mp3",
 "Glad to meet you too.": "c/d65d73b4ab8f522c.mp3",
+"Goodbye!": "c/571decd57722177b.mp3",
 "name": "c/5157e1ea0ed90e29.mp3",
 "what": "c/ba8517d72accffdd.mp3",
 "and …? / what about …?": "c/cf245255ae0b75e9.mp3",
@@ -3360,6 +3445,9 @@
 "That's my friend.": "c/f5ec6af58240de24.mp3",
 "Where is your family?": "c/6527d82b98de2a10.mp3",
 "I love you.": "c/361dfc1973d410fd.mp3",
+"This is my grandmother.": "c/9cf4985155081157.mp3",
+"My grandfather is in Laos.": "c/5eabc866e65a731a.mp3",
+"My grandmother is fine.": "c/3b3dafbce37ae7be.mp3",
 "one": "c/99d8e5d95479a94f.mp3",
 "two": "c/26ab6c10f20bf060.mp3",
 "three": "c/d4ee7f916d52e846.mp3",
@@ -3408,6 +3496,8 @@
 "Can you lower the price?": "c/b9ea9a894600afb5.mp3",
 "I'll buy this one.": "c/4e863174908773e1.mp3",
 "That one is very cheap.": "c/3a5c415912705a77.mp3",
+"zero, one, two": "c/5f274779e2298244.mp3",
+"What do you sell?": "c/8c2c962dda5c81b4.mp3",
 "eat": "c/bcd12643475ce76a.mp3",
 "rice": "c/cb706f7b483a45c9.mp3",
 "sticky rice": "c/96f00c99614fc55a.mp3",
@@ -3453,6 +3543,7 @@
 "Do you want to drink coffee?": "c/fd6033807c01e7ab.mp3",
 "This laap is very delicious.": "c/033918e0b229ac87.mp3",
 "I want to eat noodle soup.": "c/9486335746b9c743.mp3",
+"This one is very sour.": "c/9f4821e5d2bbe121.mp3",
 "kitchen": "c/c8824f1cacdcef8a.mp3",
 "knife": "c/b52224deeb84b2c7.mp3",
 "spoon": "c/1e9f7d17a3a8b818.mp3",
@@ -3499,6 +3590,9 @@
 "Wash the vegetables first.": "c/b3241aa9372f4a3e.mp3",
 "Boil two eggs.": "c/736f8211c01a59e8.mp3",
 "I want to eat grilled fish.": "c/fe8ab4d6859497b5.mp3",
+"The fire is hot. Be careful!": "c/f61b53688269820c.mp3",
+"Fry the fish first.": "c/54ae11b88fe180da.mp3",
+"I'm cutting the beef.": "c/5b689dc9ae0035b6.mp3",
 "sit": "c/7fe689b44da520ec.mp3",
 "table": "c/f1ce9cdd20bd39b5.mp3",
 "menu": "c/6d74648c5df877cf.mp3",
@@ -3543,6 +3637,8 @@
 "The bill, please.": "c/0e87aa2b264a09da.mp3",
 "The total is 120,000 kip.": "c/fd819f94216c7a88.mp3",
 "Can I pay by card?": "c/80fe983b0354e381.mp3",
+"Can I sit at this table?": "c/60991db506d8746f.mp3",
+"Two glasses of water, please.": "c/0bbc4285aa62091c.mp3",
 "today": "c/675926528a0e4377.mp3",
 "tomorrow": "c/9434158d78ee5e01.mp3",
 "yesterday": "c/2eab115c4ca766f5.mp3",
@@ -3586,6 +3682,9 @@
 "In the morning I drink coffee.": "c/386904bd284c87a6.mp3",
 "When will you come?": "c/723effb3680e22d5.mp3",
 "I don't have time today.": "c/9f98a8d536e4c106.mp3",
+"Today is Thursday.": "c/bb781a3bc3de5b30.mp3",
+"Where are you going this afternoon?": "c/7cf326d54d311831.mp3",
+"Do you work at night?": "c/c35f027fe80e3863.mp3",
 "house": "c/4f8d6ec1f7a542cf.mp3",
 "room": "c/053cd01231fb9875.mp3",
 "bedroom": "c/2254dab82ddc22a2.mp3",
@@ -3630,6 +3729,7 @@
 "Today I'm resting at home.": "c/6f6f2e9f09c53919.mp3",
 "Please write your name.": "c/05c5c038a8fc5912.mp3",
 "Listen to me, please.": "c/6b069cae108f5115.mp3",
+"This room has two beds.": "c/e5428f1bf34d191c.mp3",
 "left": "c/d754076cccb22be5.mp3",
 "right": "c/3de0249c8b716296.mp3",
 "turn": "c/57c0c05cd2ab1ce1.mp3",
@@ -3677,6 +3777,7 @@
 "Drive carefully!": "c/aa7a9bf0b4a2c782.mp3",
 "What's this street called?": "c/789bdbcdb819f483.mp3",
 "Can I walk to the temple?": "c/e5e2d2877aaf0755.mp3",
+"I ride a motorbike to the market.": "c/324c780ec6074c0f.mp3",
 "happy": "c/316d29cafd807aac.mp3",
 "sad": "c/f97e62db47c0d558.mp3",
 "tired": "c/2432acddd6764ea4.mp3",
@@ -3724,6 +3825,11 @@
 "Your daughter is really cute.": "c/dbce5fea860b1e44.mp3",
 "You're very kind.": "c/00e2f84c907d55fc.mp3",
 "Laos is really beautiful.": "c/12c4370669f5939b.mp3",
+"I'm very sad.": "c/2eef9397e882a76d.mp3",
+"Don't be afraid!": "c/954e89fb25bd4b74.mp3",
+"The sun is very hot today.": "c/7d83d814ab75a020.mp3",
+"Smile, please!": "c/e612db1cb40d5f4a.mp3",
+"What is your dog's name?": "c/b9128b8f81a949c4.mp3",
 "help": "c/a3e2486f073c1cfb.mp3",
 "small": "c/e32fc90036f772ab.mp3",
 "big": "c/afd289c7fc321b2b.mp3",
