@@ -171,6 +171,9 @@ def clock(seconds):
 
 
 def main():
+    # Some programs set this for the whole PC. It makes Python write its connection keys to a file it may not
+    # be allowed to open, and then nothing can connect. This script never needs it.
+    os.environ.pop('SSLKEYLOGFILE', None)
     ap = argparse.ArgumentParser(description='Make the sound clips for Lao Learn.')
     ap.add_argument('--plan', action='store_true', help='show what would be made, without using Azure')
     ap.add_argument('--only', type=int, metavar='UNIT', help='only the clips for one unit')

@@ -44,6 +44,7 @@ try:
         f.write('{"lo":{},"en":{}}')
     env = {k: v for k, v in os.environ.items() if not k.startswith('AZURE') and 'proxy' not in k.lower()}
     env.update(PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
+    env['SSLKEYLOGFILE'] = os.path.join(tmp, 'nowhere', 'virtual_file.log')  # some PCs have this, and it stopped every connection
     runner = os.path.join(P, 'tools', '_run.py')
     with open(runner, 'w') as f:  # same script, pointed at the stand-in server, with no waiting
         f.write(f'import make_audio as m, sys\nm.URL = "http://127.0.0.1:{server.server_port}/{{region}}"\nm.FREE_GAP = 0\nm.time.sleep = lambda s: None\nm.main()\n')
