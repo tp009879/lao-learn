@@ -83,7 +83,7 @@ function unitBlock(u, index, now) {
       art1, rec && h('span.tick', icon('check')), !isOpen && h('span.tick.shut', icon('lock')));
     const label = h('span.stop-label', { class: right ? 'left' : 'right', 'aria-hidden': 'true' },
       h('b', L.quiz ? 'Unit quiz' : L.title), here && h('em', saved(sessionId(L)) ? 'Carry on' : state.done['1-1'] ? 'Up next' : 'Start here'));
-    const li = h('li', { class: `stop-row ${here ? 'is-here' : ''}`, style: { top: `${pts[i][1]}px`, '--x': `${x}px` } }, btn, label);
+    const li = h('li', { class: `stop-row ${here ? 'is-here' : ''}`, style: { top: `${pts[i][1]}px`, '--x': `${x}px`, '--a': `${Math.abs(x)}px` } }, btn, label);
     if (here) li.append(h('span.guide', { class: right ? 'right' : 'left', 'aria-hidden': 'true' }, art('happy')));
     stops.append(li);
   });

@@ -89,6 +89,7 @@ const evidence = [...await table('evidence.csv'), ...await table('evidence-alpha
 const tones = new Map((await table('tones.csv')).map((r) => [r[0], r]));
 const lines = await table('sentences.csv');
 const TONES = { '\u0301': 'high rising', '\u030c': 'low rising', '\u0302': 'high falling', '\u0300': 'low falling' };
+const TONES_BY_ID = { mid: 'mid', high: 'high rising', rise: 'low rising', fall: 'high falling', low: 'low falling' };
 const tonesOf = (rom) => rom.split(/[-\s]/).map((x) => TONES[x.normalize('NFD').match(/[\u0300-\u0302\u030c]/)?.[0]] || 'mid').join(', ');
 const used = new Set([...[...c.sentences.values()], ...[...c.talks.values()].flatMap((k) => k.lines)].flatMap((x) => wordsOf(x.lo)));
 const everyWord = new Map([...c.words.values()].map((w) => [w.lo, w]));
@@ -102,6 +103,11 @@ for (const w of everyWord.values()) {
 }
 for (const w of c.words.values()) t.ok(used.has(w.lo), `${w.lo} (${w.en}) is used in a sentence or conversation`);
 for (const s of c.sentences.values()) t.ok(s.checked || lines.some((r) => r[0] === s.id && r[1].replace(/\s/g, '') === s.lo.replace(/[\s/]/g, '')), `${s.id} is in data/sentences.csv`);
+for (const r of c.alphabet.toneTable.rows) r.examples.forEach((lo, i) => {
+  const w = everyWord.get(lo);
+  t.ok(w && TONES_BY_ID[r.tones[i]] === tonesOf(w.rom), `tone table: ${lo} is a word in the app with the ${r.tones[i]} tone`);
+});
+
 // two different sentences must not share the same Lao
 const seen = new Map();
 for (const s of c.sentences.values()) {

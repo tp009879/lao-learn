@@ -198,7 +198,7 @@ export class Session {
           right.lo && h('div.result-lao', laoLine(right.lo, { size: 'm' }), clip && soundButtons(clip)),
           right.en && h('p.result-en', right.en))),
       this.goButton(ok ? 'Continue' : 'Got it', () => this.advance()));
-    if (clip && ex.type !== 'listen' && ex.type !== 'listenS' && ex.type !== 'tone') speakLater(clip);
+    if (clip && ex.type !== 'listen' && ex.type !== 'listenS' && ex.type !== 'tone' && ex.mode !== 'hear') speakLater(clip);
   }
 
   rightAnswer(ex) {
@@ -206,7 +206,7 @@ export class Session {
     if (ex.sentence) { const s = c.sentences.get(ex.sentence); return { lo: s.lo, en: s.en, always: true }; }
     if (ex.type === 'convo') { const l = ex.options[ex.answer]; return { lo: l.lo, en: l.en, always: true }; }
     if (ex.type === 'tone' || ex.type === 'toneRead') { const w = ex.options[ex.answer]; return { lo: w.lo, en: `${w.en}. ${toneName(w.tone)} tone.`, always: true }; }
-    if (ex.type === 'glyph') { const x = ex.item; return { lo: '', en: ex.kind === 'reading' ? `${x.lo} is "${x.rom}", ${x.en}.` : `${x.lo} sounds like ${x.sound}.`, always: false }; }
+    if (ex.type === 'glyph') { const x = ex.item; return ex.kind === 'reading' ? { lo: x.lo, en: x.en, always: true } : { lo: '', en: x.sound === '(silent)' ? `${x.lo} is silent.` : `${x.lo} sounds like ${x.sound}.`, always: true }; }
     if (ex.word) { const w = c.words.get(ex.word); return { lo: w.lo, en: w.en, always: true }; }
     return {};
   }
@@ -475,8 +475,9 @@ const VIEWS = {
       h('div', [['again', 'Try again later'], ['ok', 'Close enough'], ['good', 'Sounds right']].map(([v, t]) => h('button.btn.soft', { 'data-rate': v, onclick: () => this.rated(v) }, t))));
     const canRecord = Recorder.supported;
     let on = false; let limit = null;
+    const look = () => { rec.classList.toggle('live', on); rec.setAttribute('aria-pressed', String(on)); rec.setAttribute('aria-label', on ? 'Stop recording' : 'Record'); rec.replaceChildren(icon(on ? 'stop' : 'mic')); };
     const stop = async () => {
-      clearTimeout(limit); on = false; rec.classList.remove('live'); rec.setAttribute('aria-pressed', 'false');
+      clearTimeout(limit); on = false; look();
       const blob = await this.recorder.stop();
       if (!blob) { note.textContent = 'Nothing was recorded. Tap the microphone to try again.'; return; }
       this.mine = blob; mine.disabled = false; rate.hidden = false;
@@ -492,7 +493,7 @@ const VIEWS = {
       try {
         this.recorder = new Recorder();
         await this.recorder.start();
-        on = true; rec.classList.add('live'); rec.setAttribute('aria-pressed', 'true');
+        on = true; look();
         note.textContent = 'Recording. Tap to stop.';
         limit = setTimeout(stop, 12000);
       } catch {
@@ -519,7 +520,7 @@ const VIEWS = {
       return h('div', prompt(reading ? 'Which word do you hear?' : 'Which letter do you hear?'), bigSound(says),
         choices(this, ex, (o) => h('span.glyph', { lang: 'lo' }, o.lo), reading ? 'glyphs words' : 'glyphs'));
     }
-    return h('div', prompt(reading ? 'How do you read this?' : 'What sound does it make?', h('p.glyph.huge', { lang: 'lo' }, x.lo)),
+    return h('div', prompt(reading ? 'How do you read this?' : 'What sound does it make?', h('p.glyph.huge', { lang: 'lo', style: { 'font-size': `min(92px, calc((100vw - 56px) / ${(x.lo.replace(/\p{M}/gu, '').length * 0.68).toFixed(2)}))` } }, x.lo)),
       choices(this, ex, (o) => h('span.ask-rom', label(o)), 'glyphs small'));
   },
 };

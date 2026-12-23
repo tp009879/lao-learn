@@ -7,6 +7,8 @@
     "test": "node tests/content.test.mjs && node tests/game.test.mjs && python3 tests/tools_test.py && sh tests/engine-all.sh",
     "test:ui": "node tests/screens.test.mjs && node tests/ui.test.mjs",
     "test:offline": "node tests/offline.test.mjs",
+    "tour": "node tests/tour.mjs",
+    "kinds": "node tests/kinds.mjs",
     "clips": "node tests/clips.mjs",
     "audit": "node tests/audit.mjs",
     "build": "python3 tools/build.py",

@@ -16,7 +16,7 @@ export async function playThrough({ id, start = 'startLesson', args = [id], miss
   const $ = (s) => document.querySelector(s); const $$ = (s) => [...document.querySelectorAll(s)];
   const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   if (!real) app.state.hearts = { n: 5, at: app.now() };
-  if (carry) { const b = await until(() => $$('.sheet .btn').find((x) => x.textContent === 'Carry on'), 'the offer to carry on'); log.offer = $('.sheet p').textContent; b.click(); } else L[start](...args);
+  if (carry) { const b = await until(() => $$('.sheet .btn').find((x) => x.textContent === 'Carry on'), 'the offer to carry on'); log.offer = $$('.sheet p').map((x) => x.textContent).join(' '); b.click(); } else L[start](...args);
   const quiz = id.endsWith('q') || start === 'startSkip';
   if (quiz && !carry) (await until(() => $('.sheet .btn'), 'quiz intro')).click();
   const s = await until(() => app.session, 'session');
@@ -44,7 +44,10 @@ export async function playThrough({ id, start = 'startLesson', args = [id], miss
       if (missEvery) { const x = $('.pair[data-side=lo]'); const y = $$('.pair[data-side=en]').find((p) => p.dataset.id !== x.dataset.id); x.click(); y.click(); if ($('.paired')) log.problems.push('wrong pair was accepted'); }
       for (const p of $$('.pair[data-side=lo]')) { p.click(); $(`.pair[data-side=en][data-id="${p.dataset.id}"]`).click(); }
     } else if (ex.type === 'speak') {
-      $('.mic').click(); await until(() => $('.mic.live'), 'recording'); await wait(120); $('.mic').click();
+      $('.mic').click();
+      // WebKit on Linux cannot record ("MediaRecorder is unsupported on this platform"). Then the app has to say so and let you rate yourself
+      await until(() => $('.mic.live') || ($('.mic').disabled && $('.rate:not([hidden])')), 'recording');
+      if ($('.mic.live')) { log.recorded = (log.recorded || 0) + 1; await wait(120); $('.mic').click(); } else { log.unrecorded = (log.unrecorded || 0) + 1; if (!/microphone is not available/.test($('.speak').textContent)) log.problems.push('speak: does not say that it cannot record'); }
       (await until(() => $('.rate:not([hidden]) [data-rate=good]'), 'self rating')).click();
       await until(() => s.ex !== ex || s.finished, 'next after speaking');
       continue;

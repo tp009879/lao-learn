@@ -90,11 +90,11 @@ function welcome() {
         app.state.onboarded = true; save(); box.classList.add('out'); setTimeout(() => box.remove(), 250); startLesson('1-1');
       } }, 'Start lesson 1'), h('button.btn.quiet', { onclick: () => { app.state.onboarded = true; save(); box.remove(); render(); } }, 'Look around first')));
   };
-  box.append(art('cheer', 'huge'), h('h1', { html: '<span lang="lo" class="lo">ສະບາຍດີ!</span>' }), h('p.rom.always', 'sa-bǎai-dǐi'),
+  box.append(...[art('cheer', 'huge'), h('h1', { html: '<span lang="lo" class="lo">ສະບາຍດີ!</span>' }), h('p.rom.always', 'sa-bǎai-dǐi'),
     h('p', "That's hello in Lao. I'm Xang, and I'll help you speak everyday Lao, a few minutes at a time."),
     install && h('h2', 'Put me on your Home Screen first'), install && installGuide(), install && h('p.hint', 'Progress made here in Safari does not move over by itself.'),
     noticeInline(),
-    h('div.welcome-foot', h('button.btn', { class: install ? 'quiet' : '', onclick: goalStep }, install ? 'Carry on in Safari' : "Let's go")));
+    h('div.welcome-foot', h('button.btn', { class: install ? 'quiet' : '', onclick: goalStep }, install ? 'Carry on in Safari' : "Let's go"))].filter(Boolean));
   document.body.append(box);
 }
 

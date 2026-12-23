@@ -100,7 +100,7 @@ export function carryOn(id) {
 function orCarryOn(id, start) {
   const o = saved(id);
   if (!o) { start(); return; }
-  const sh = sheet(h('div.ask', art('happy', 'mid'), h('h2', 'Carry on where you stopped?'), h('p', `${o.title}: ${doneSoFar(o)}.`),
+  const sh = sheet(h('div.ask', art('happy', 'mid'), h('h2', 'Carry on where you stopped?'), h('p', h('b', o.title)), h('p', `${doneSoFar(o)}.`),
     h('button.btn', { onclick: () => { sh.close(); carryOn(id); } }, 'Carry on'),
     h('button.btn.quiet', { onclick: () => { sh.close(); forget(id); start(); } }, 'Start over')), { label: 'Carry on where you stopped?' });
 }
@@ -109,7 +109,7 @@ export function offerInterrupted() {
   const id = interrupted();
   if (!id) return false;
   const o = saved(id);
-  const sh = sheet(h('div.ask', art('happy', 'mid'), h('h2', 'Carry on where you stopped?'), h('p', `${o.title}: ${doneSoFar(o)}. Your answers are saved.`),
+  const sh = sheet(h('div.ask', art('happy', 'mid'), h('h2', 'Carry on where you stopped?'), h('p', h('b', o.title)), h('p', `${doneSoFar(o)}. Your answers are saved.`),
     h('button.btn', { onclick: () => { sh.close(true); carryOn(id); } }, 'Carry on'),
     h('button.btn.quiet', { onclick: () => sh.close() }, 'Not now')), { label: 'Carry on where you stopped?', onclose: () => setAside(id) });
   return true;

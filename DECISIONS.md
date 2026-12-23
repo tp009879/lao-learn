@@ -68,6 +68,18 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 - In matching pairs, a slip costs nothing. A heart is lost only from single-answer exercises.
 - Speaking exercises are rated by you. The app never judges your pronunciation.
 - Without audio, listening exercises are swapped for silent ones, and tone exercises ask which spelling matches a meaning.
+- Listening questions in lessons never offer two words that differ only in tone. Telling those apart is what the Tones section is for.
+- More words that could both be right are kept apart: ຮັບ, ເອົາ and ສັ່ງ; ຂໍ and ເອົາ; ດີ and ງາມ; ລາຄາ and ທັງໝົດ; ລົດ, ລົດຈັກ and ລົດເມ.
+- A practice with very few words is filled up to four, or it would keep asking the same thing.
+- In reading practice the wrong answers come from the same step, so the length of a word does not give it away.
+
+## Look and screens
+
+- Checked on five sizes: iPhone SE, 14, the largest, a zoomed iPhone (320 px wide) and a phone on its side, in light and dark colors.
+- On a small iPhone things sit closer together, so 24 of 25 questions fit without scrolling.
+- With the phone on its side, the button and the answer move next to the exercise.
+- Five nearly black pictures are lightened on dark colors.
+- The "Unverified" filter in Words only shows up when there are unverified words.
 
 ## Game rules
 

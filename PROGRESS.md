@@ -3,7 +3,7 @@
 Goal: a complete, working course for speaking Lao. Every box is ticked only after the thing was run and looked at.
 Things that can't be done here (a real iPhone, a Lao speaker, your own icon files) are in `NEEDS_REVIEW.md`.
 
-How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run audit`, `npm run clips`.
+How to check: `npm test`, `npm run test:ui`, `npm run test:offline`, `npm run audit`, `npm run tour`, `npm run kinds`, `npm run clips`.
 
 ## 1. Broken or wrong
 
@@ -36,6 +36,18 @@ Found by reading and playing all lessons (audit 1):
 - [x] E10. With "Reduce motion" on, the top bar flickered at the end of a lesson
 - [x] E11. Very short words such as ດີ were narrow to tap
 - [x] E12. Check all 2,148 sound clips for silence, distortion and wrong length
+- [x] E13. The first screen of the installed app showed "falsefalsefalse" under the greeting
+- [x] E14. One word in the tone table (ຂອບ) did nothing when tapped, because it is only half of a word. It is now ຖືກ
+- [x] E15. Reading practice showed long words too large, so they ran off the screen
+- [x] E16. In reading practice the wrong answers were often much shorter, which gave the answer away
+- [x] E17. After a tone question some words had no pronunciation in the answer
+- [x] E18. The recording button looked the same while recording. It now shows a stop sign
+- [x] E19. A right answer in letter and reading practice did not say what the word means
+- [x] E20. With the phone on its side the answer covered the exercise. It now sits next to it
+- [x] E21. Small things: names on the path touching the edge, the widest vowel, letter names broken over two lines, "How does it taste?:", an "Unverified" filter with nothing in it, sources missing from the credits
+- [x] E22. Dark colors: the music notes, the person, the speaking head and the new moon could not be seen
+- [x] E23. Zoomed iPhone: the week row stuck out of its card, the search box was wider than the list and the Tone marks page was a little too wide
+- [x] E24. The yellow hand could hardly be seen on its gold badge
 
 ## 3. Tools for the audits
 
@@ -166,33 +178,33 @@ Found by reading and playing all lessons (audit 1):
 
 ## 5. Exercises
 
-- [ ] New word card
-- [ ] Find the picture
-- [ ] Choose the meaning, choose the Lao
-- [ ] Which word do you hear, what are they saying
-- [ ] Which tone, by ear and by spelling
-- [ ] Match the pairs
-- [ ] Fill in the blank
-- [ ] Write in Lao, write in English
-- [ ] Conversations
-- [ ] Say it out loud
-- [ ] Letters: read, find, hear
+- [x] New word card
+- [x] Find the picture
+- [x] Choose the meaning, choose the Lao
+- [x] Which word do you hear, what are they saying
+- [x] Which tone, by ear and by spelling
+- [x] Match the pairs
+- [x] Fill in the blank
+- [x] Write in Lao, write in English
+- [x] Conversations
+- [x] Say it out loud
+- [x] Letters: read, find, hear
 
 ## 6. Screens
 
-- [ ] Welcome and first start
-- [ ] Learn: path, stops, lesson cards, locked stops, skip test
-- [ ] Lesson end, quiz failed, out of hearts, carry on
-- [ ] Streak, daily goal and hearts cards
-- [ ] Review, with "Your misses" and Speaking
-- [ ] Alphabet: consonants, vowels, tone marks, reading
-- [ ] Tones
-- [ ] Words, word card, suggest a fix
-- [ ] Drive mode
-- [ ] You: level, week, badges
-- [ ] Settings: learning, sound, look, offline, fixes, backup, erase
-- [ ] Install guide, update notice, page not found
-- [ ] Dark colors, large text, small iPhone, sideways
+- [x] Welcome and first start
+- [x] Learn: path, stops, lesson cards, locked stops, skip test
+- [x] Lesson end, quiz failed, out of hearts, carry on
+- [x] Streak, daily goal and hearts cards
+- [x] Review, with "Your misses" and Speaking
+- [x] Alphabet: consonants, vowels, tone marks, reading
+- [x] Tones
+- [x] Words, word card, suggest a fix
+- [x] Drive mode
+- [x] You: level, week, badges
+- [x] Settings: learning, sound, look, offline, fixes, backup, erase
+- [x] Install guide, update notice, page not found
+- [x] Dark colors, large text, small iPhone, sideways
 
 ## 7. Audits
 
@@ -202,3 +214,4 @@ Three in a row have to find nothing new.
 
 | Audit | Date | Found | Result |
 |---|---|---|---|
+| 1 | 2026-12-23 | 24 problems (E1 to E24) in all 72 lessons and quizzes, every word and sentence in every kind of exercise, 24 kinds of exercises right and wrong, and every button on every screen | All fixed |

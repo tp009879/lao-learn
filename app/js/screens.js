@@ -10,6 +10,7 @@ import { week } from './learn.js';
 import * as G from './game.js';
 
 const head = (title, ...right) => h('header.head', h('h1', title), ...right);
+const unverified = () => [...app.course.words.values()].filter((w) => w.status === 'unverified');
 const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
 
 // ---------- Review ----------
@@ -60,7 +61,7 @@ export function alphabetScreen(part = 'consonants') {
 const learnt = (lo) => app.state.letters[lo] > 0;
 function letterTile(x, cls = '') {
   return h('button.letter', { class: `${cls} ${learnt(x.lo) ? 'known' : ''}`, onclick: () => letterSheet(x) },
-    h('span.glyph', { lang: 'lo' }, x.lo), rom(x.sound, 'always'));
+    h('span.glyph', { lang: 'lo', class: x.lo.replace(/\p{M}/gu, '').length > 3 ? 'long' : '' }, x.lo), rom(x.sound, 'always'));
 }
 function consonants(a) {
   const n = a.consonants.filter((x) => learnt(x.lo)).length;
@@ -143,7 +144,7 @@ export function wordsScreen() {
   const count = h('p.hint', { role: 'status' });
   const input = h('input.search', { type: 'search', placeholder: 'Search Lao, sound or English', 'aria-label': 'Search words', value: wordFilter.q, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search' });
   const select = h('select', { 'aria-label': 'Which words to show' },
-    [['all', 'All words'], ['met', 'Words I have met'], ['due', 'Ready to review'], ['flag', 'Unverified'], ...course.units.map((u) => [`u${u.id}`, `Unit ${u.id}: ${u.title}`])].map(([v, t]) => h('option', { value: v, selected: v === wordFilter.show }, t)));
+    [['all', 'All words'], ['met', 'Words I have met'], ['due', 'Ready to review'], ...(unverified().length ? [['flag', 'Unverified']] : []), ...course.units.map((u) => [`u${u.id}`, `Unit ${u.id}: ${u.title}`])].map(([v, t]) => h('option', { value: v, selected: v === wordFilter.show }, t)));
   const draw = () => {
     const q = wordFilter.q.trim().toLowerCase(); const plain = foldRom(q);
     const now = app.now();
@@ -203,7 +204,7 @@ export function profileScreen() {
       tile(icon('flame', 'coral'), state.streak.count, state.streak.count === 1 ? 'day streak' : 'days in a row'),
       tile(icon('star', 'gold'), state.streak.best, 'longest streak'),
       tile(icon('bolt', 'gold'), state.xp.toLocaleString('en'), 'XP in total'),
-      tile(icon('book', 'blue'), `${met}`, `of ${course.words.size} words met`),
+      tile(icon('book', 'blue'), `${met}`, `of ${course.words.size} words`),
       tile(icon('check', 'jade'), lessons, lessons === 1 ? 'stop finished' : 'stops finished'),
       tile(icon('snow', 'blue'), state.streak.freezes, state.streak.freezes === 1 ? 'streak freeze' : 'streak freezes')),
     h('section.panel', h('h2', `Badges, ${got} of ${G.BADGES.length}`),
@@ -260,7 +261,7 @@ export function settingsScreen() {
       h('button.linkish', { onclick: pasteSheet }, 'Copy or paste a backup as text')),
     h('section.panel', h('h2', 'About'),
       h('p', 'Lao Learn teaches everyday Vientiane Lao. It works offline and sends nothing anywhere.'),
-      h('p', `${app.course.words.size} words, of which ${[...app.course.words.values()].filter((w) => w.status === 'unverified').length} are marked unverified. The example sentences have not been checked by a Lao speaker yet.`),
+      h('p', `${app.course.words.size} words, ${unverified().length ? `of which ${unverified().length} are marked unverified` : 'each one checked in a dictionary and a second source'}. The example sentences have not been checked by a Lao speaker yet.`),
       h('button.linkish', { onclick: creditsSheet }, 'Sources and licenses'),
       h('button.linkish.danger', { onclick: async () => {
         if (await ask({ title: 'Erase all progress?', body: 'XP, streak, badges and review history will be gone. Your fixes to the Lao stay. Save a backup first if you might want them back.', yes: 'Erase everything', no: 'Keep my progress', danger: true, art: art('sad', 'mid') })) { resetState(); toast('Progress erased'); app.go('learn'); }
@@ -308,7 +309,7 @@ function fixesSheet() {
 function creditsSheet() {
   const full = h('button.linkish', { onclick: async () => { full.replaceWith(h('pre.licenses', { tabindex: '0' }, await (await fetch('./licenses.txt')).text())); } }, 'Read the full license texts');
   sheet(h('div.ask.left', h('h2', 'Sources and licenses'),
-    h('p', 'Words were checked against English Wiktionary (CC BY-SA 4.0), the Lao-English dictionary published by the Lao government (through LaoNLP, MIT), Unicode CLDR (Unicode License) and the Lao translation of Android (Apache 2.0).'),
+    h('p', 'Words were checked against English Wiktionary (CC BY-SA 4.0), the Lao-English dictionary published by the Lao government (through LaoNLP, MIT), the SEAlang Lao dictionary, Tatoeba (CC BY 2.0), Unicode CLDR (Unicode License) and the Lao translation of Android (Apache 2.0).'),
     h('p', 'Pictures: Fluent Emoji by Microsoft (MIT).'),
     h('p', 'Letters: Noto Sans Lao Looped and Noto Sans Lao (Google), Baloo 2 (Ek Type), Andika (SIL). All under the SIL Open Font License.'),
     h('p', 'Xang the elephant, the river and the woven borders were drawn for this app.'),

@@ -435,7 +435,8 @@ export class Generator {
       const x = deck[i % deck.length];
       const key = kind === 'reading' ? 'rom' : 'sound';
       const others = [];
-      for (const o of shuffle(all, this.r)) {
+      // reading: words of the same step first, so the length alone does not give it away
+      for (const o of shuffle(all, this.r).sort((a, b) => (b.level === x.level) - (a.level === x.level))) {
         if (others.length === 3) break;
         if (o === x || o[key] === x[key] || o.lo === x.lo || others.some((z) => z[key] === o[key])) continue;
         others.push(o);

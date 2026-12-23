@@ -39,8 +39,9 @@ export function svg(markup, cls = '') {
 }
 
 /** A picture from img/pics.svg. */
+const INKY = new Set(['musical-notes', 'bust-in-silhouette', 'busts-in-silhouette', 'speaking-head', 'new-moon']); // nearly black, so they are lightened on dark colors
 export const pic = (name, cls = '', label = '') => svg(
-  `<svg class="pic" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><use href="./img/pics.svg#p-${name}"/></svg>`, cls);
+  `<svg class="pic${INKY.has(name) ? ' inky' : ''}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><use href="./img/pics.svg#p-${name}"/></svg>`, cls);
 
 const S = 'fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS = {

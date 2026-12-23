@@ -441,7 +441,7 @@
   "toneTable": {
     "columns": ["No mark, long or humming ending", "No mark, short stop", "No mark, long stop", "With ◌່", "With ◌້"],
     "rows": [
-      {"cls": "high", "tones": ["rise", "high", "low", "mid", "low"], "examples": ["ໝາ", "ຫົກ", "ຂອບ", "ໄຂ່", "ຫ້າ"]},
+      {"cls": "high", "tones": ["rise", "high", "low", "mid", "low"], "examples": ["ໝາ", "ຫົກ", "ຖືກ", "ໄຂ່", "ຫ້າ"]},
       {"cls": "mid", "tones": ["rise", "high", "low", "mid", "fall"], "examples": ["ປາ", "ເຈັດ", "ແປດ", "ໄກ່", "ປ້າ"]},
       {"cls": "low", "tones": ["high", "mid", "fall", "mid", "fall"], "examples": ["ມາ", "ຮັກ", "ລູກ", "ແມ່", "ມ້າ"]}
     ],

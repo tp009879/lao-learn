@@ -284,7 +284,7 @@ const tests = {
     t.ok((await state()).hearts.n === before.hearts.n, 'hearts lost before stay lost');
     let log = await play({ id: '1-1', carry: true, stay: true }); clean(t, log, 'second half');
     same(log.begin, half.stopped, 'it comes back on the same question, with the same score');
-    t.ok(/\d+ of \d+ done/.test(log.offer) && log.title === 'Lesson complete', `it says how far you were, and ends normally (${log.offer}, ${log.title})`);
+    t.ok(/^Hello! \d+ of \d+ done/.test(log.offer) && log.title === 'Lesson complete', `it says how far you were, and ends normally (${log.offer}, ${log.title})`);
     let s = await state();
     t.ok(s.done['1-1'].n === 1 && s.xp >= 10 && s.xp <= 12 && s.done['1-1'].best < 1, `points count once, and earlier mistakes still count (${s.xp} XP, ${s.done['1-1'].best})`);
     t.ok(!Object.keys(s.open).length, 'nothing is left over after the end');
@@ -329,7 +329,7 @@ const tests = {
     t.ok((await state()).counts.practice === 1 && Object.keys((await state()).letters).length > 0, 'practices count as usual');
     // tapping the same practice again offers the saved one, for a day
     await play({ start: 'startTones', args: [], stopAt: 3 }); await page.click('.player-top .round'); await page.waitForSelector('.player', { state: 'detached' });
-    await page.evaluate(() => { window.__lao.startTones(); }); t.ok((await page.textContent('.sheet')).includes('Tones: '), 'the same practice offers to carry on'); await page.keyboard.press('Escape');
+    await page.evaluate(() => { window.__lao.startTones(); }); t.ok(/Tones\d+ of \d+ done/.test(await page.textContent('.sheet')), 'the same practice offers to carry on'); await page.keyboard.press('Escape');
     await page.evaluate(() => { const o = window.__lao.app.state.open['tones:all']; o.at -= 2 * 86400000; window.__lao.startTones(); }); await page.waitForSelector('.player');
     t.ok(await page.evaluate(() => !window.__lao.app.session.resumed), 'an old practice is not offered any more'); await page.click('.player-top .round'); await page.waitForSelector('.player', { state: 'detached' });
     // the course changed: the old questions may no longer be right
@@ -483,8 +483,10 @@ const tests = {
     for (const [q, want] of [['sabai', 'ສະບາຍດີ'], ['ຂອບໃຈ', 'ຂອບໃຈ'], ['Water', 'ນ້ຳ'], ['kin', 'ກິນ'], ['khop jai', 'ຂອບໃຈ']]) { await page.fill('.search', q); t.ok((await page.locator('.word-list').textContent()).includes(want), `search finds ${want} for "${q}"`); }
     await page.fill('.search', 'zzzz'); t.ok(await page.locator('.empty').isVisible(), 'an empty search says so');
     await page.fill('.search', '');
-    await page.selectOption('select', 'flag');
-    t.ok(await page.locator('.word-row').count() === [...course.words.values()].filter((w) => w.status === 'unverified').length, 'the unverified words can be listed');
+    const unsure = [...course.words.values()].filter((w) => w.status === 'unverified').length;
+    t.ok(await page.locator('select option[value=flag]').count() === (unsure ? 1 : 0), 'the filter for unverified words is there only when there are any');
+    await page.selectOption('select', 'u3'); t.ok(await page.locator('.word-row').count() === course.unit(3).words.length, 'the words of one unit can be listed');
+    if (unsure) { await page.selectOption('select', 'flag'); t.ok(await page.locator('.word-row').count() === unsure, 'the unverified words can be listed'); }
   },
 
   async welcome(t) {

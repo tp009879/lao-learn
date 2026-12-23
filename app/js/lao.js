@@ -26,7 +26,7 @@ export function laoLine(lo, { size = 'm', tap = 'full', gapAt = -1, fill = null,
       line.append(last);
       return;
     }
-    const w = app.course.lookup(t);
+    const w = app.course.lookup(t) || app.course.extra?.get(t);
     last = wordBit(t, w, tap, showRom);
     line.append(last);
   });
