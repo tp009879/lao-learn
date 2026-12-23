@@ -56,7 +56,7 @@ const tests = {
     let w = await engine.launch(phone);
     await w.open(URL_(site)); await w.started();
     const seen = [];
-    while (seen.length < 4000) { const i = await w.evaluate(info); if (i.phase === 'saving') { seen.push(i.saved / i.total); t.ok(!(await w.evaluate(bar)).includes('Ready to use offline'), 'it does not say ready while saving'); } if (i.phase === 'ready' || i.phase === 'paused') break; await wait(25); }
+    while (seen.length < 4000) { const i = await w.evaluate(() => { const o = window.__lao.app.offline; return { phase: o.phase, saved: o.saved, total: o.total, says: document.getElementById('notice').textContent }; }); if (i.phase === 'saving') { seen.push(i.saved / i.total); t.ok(!i.says.includes('Ready to use offline'), 'it does not say ready while saving'); } if (i.phase === 'ready' || i.phase === 'paused') break; await wait(25); }
     t.ok(seen.length > 0 && seen.every((x, i) => !i || x >= seen[i - 1]) && seen.every((x) => x <= 1), `progress is shown and only goes up (${seen.length} readings)`);
     await w.until(isReady);
     const inPhone = await w.evaluate(savedFiles); const online = published(site.dist);
@@ -90,10 +90,20 @@ const tests = {
       t.ok(await w.evaluate((lo) => window.__lao.app.audio.play(lo), sound.lo[0]), 'a clip plays offline');
     }
     const before = await w.evaluate(progress);
+    // the app is closed in the middle of a lesson, with no network
+    const half = await play(w, { id: '12-3', missEvery: 3, stopAt: 5 });
     await w.close();
     w = await engine.launch(phone);
     await w.open(URL_(site)); await w.started();
-    t.ok(same(await w.evaluate(progress), before) && before.xp > 0, 'progress is still there after closing and opening again');
+    const rest = await play(w, { id: '12-3', carry: true });
+    for (const p of [...half.problems, ...rest.problems]) t.ok(false, `cut-off lesson: ${p}`);
+    t.ok(same(rest.begin, half.stopped) && rest.done, 'a lesson that was cut off carries on at the same question');
+    t.ok(same((await w.evaluate(progress)).done.split(',').filter((x) => !before.done.split(',').includes(x)), ['12-3']), 'and counts as finished');
+    const later = await w.evaluate(progress);
+    await w.close();
+    w = await engine.launch(phone);
+    await w.open(URL_(site)); await w.started();
+    t.ok(same(await w.evaluate(progress), later) && later.xp > before.xp, 'progress is still there after closing and opening again');
     t.ok(await w.until(isReady) && !(await w.evaluate(bar)).includes('Update'), 'and the app is still ready');
     t.ok(!w.errors.length, `errors in the page: ${w.errors.slice(0, 3)}`);
     await w.close(); await site.close(); phone.remove();
@@ -278,6 +288,14 @@ const tests = {
     const direct = await w.evaluate(() => new Promise((ok) => { const a = new Audio('./audio/c/t0-f.mp3'); const end = (x) => ok({ x, d: a.duration, e: a.error?.message }); a.onended = () => end('played'); a.onerror = () => end('error'); setTimeout(() => end('too slow'), 8000); a.play().catch((e) => end(e.name)); }));
     t.ok(direct.x === 'played' && direct.d > 1, `an audio tag plays a saved clip to the end offline (${JSON.stringify(direct)})`);
     t.ok(await w.evaluate(async (lo) => { const a = window.__lao.app.audio; const t0 = performance.now(); const ok = await a.play(lo); const once = performance.now() - t0; const t1 = performance.now(); const slow = await a.play(lo, { rate: 0.65 }); return ok && slow && performance.now() - t1 > once * 1.2; }, few.lo[0]), 'the app plays it at normal and at slow speed offline');
+    // clips that replace each other at any moment: every one reports back, and the last one plays to its end
+    const quick = await w.evaluate(async ([a, b]) => {
+      const { audio } = window.__lao.app; const limit = (p) => Promise.race([p, new Promise((r) => setTimeout(() => r('no answer'), 6000))]); const out = [];
+      for (const gap of [0, 1, 5, 20, 60, 150, 400]) { const one = audio.play(a); await new Promise((r) => setTimeout(r, gap)); const two = audio.play(b); out.push([gap, await limit(one), await limit(two), audio.playing]); }
+      const cut = audio.play(a); audio.stop(); out.push(['stop', await limit(cut), true, audio.playing]);
+      return out;
+    }, few.lo).catch((e) => { if (/^WebKit gave no answer/.test(e.message)) throw e; return [e.message]; });
+    t.ok(quick.every(([, one, two, playing]) => one === false && two === true && playing === false), `clips that replace each other all report back (${JSON.stringify(quick)})`);
     await w.close(); await site.close(); phone.remove();
   },
 

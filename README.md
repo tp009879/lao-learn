@@ -17,10 +17,7 @@ A phone app for learning everyday Lao as spoken in Vientiane. Start with `MORNIN
 
 ## Putting it online
 
-Cloudflare Pages builds and publishes it after every push to `main`:
-
-- Build command: `python3 tools/build.py`
-- Output folder: `dist`
+Cloudflare builds and publishes it after every push to `main`. `wrangler.jsonc` holds the settings: build with `python3 tools/build.py`, publish the `dist` folder.
 
 The build needs only Python and no settings or keys. It stops if a key, a `.env` file or a missing sound clip would be published. To try the finished app on your own computer, double-click `start-app.bat`.
 

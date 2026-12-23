@@ -146,7 +146,7 @@ class Drive extends Base {
   constructor(track) { super(); this.track = track; }
   start() {
     const a = app.audio; const el = a.el;
-    a.turn++;
+    a.turn++; a.now?.(false); // the silence that kept the player awake is done
     if (a.url) URL.revokeObjectURL(a.url);
     a.url = URL.createObjectURL(this.track.blob);
     el.onended = el.onerror = el.onpause = null;

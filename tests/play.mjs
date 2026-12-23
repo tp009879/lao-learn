@@ -4,7 +4,10 @@
 //   missEvery  answer every nth question wrong the first time (1 = always)
 //   real       leave the hearts alone
 //   calm       let each clip finish before going on
-export async function playThrough({ id, start = 'startLesson', args = [id], missEvery = 0, real = false, stay = false, calm = false }) {
+//   stopAt     stop with this many questions answered and leave the lesson open. 'left' stops on the next question,
+//              'answered' stops before tapping Continue (stopHow)
+//   carry      carry on with the saved lesson the app is offering
+export async function playThrough({ id, start = 'startLesson', args = [id], missEvery = 0, real = false, stay = false, calm = false, stopAt = Infinity, stopHow = 'left', carry = false }) {
   id ||= start;
   const L = window.__lao; const { app } = L;
   const log = { id, types: {}, wrongTried: 0, problems: [] };
@@ -13,15 +16,18 @@ export async function playThrough({ id, start = 'startLesson', args = [id], miss
   const $ = (s) => document.querySelector(s); const $$ = (s) => [...document.querySelectorAll(s)];
   const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   if (!real) app.state.hearts = { n: 5, at: app.now() };
-  L[start](...args);
+  if (carry) { const b = await until(() => $$('.sheet .btn').find((x) => x.textContent === 'Carry on'), 'the offer to carry on'); log.offer = $('.sheet p').textContent; b.click(); } else L[start](...args);
   const quiz = id.endsWith('q') || start === 'startSkip';
-  if (quiz) (await until(() => $('.sheet .btn'), 'quiz intro')).click();
+  if (quiz && !carry) (await until(() => $('.sheet .btn'), 'quiz intro')).click();
   const s = await until(() => app.session, 'session');
   const go = () => $('.foot .btn.go');
   if ($('.tip-intro')) { log.tip = true; go().click(); }
   let n = 0; let steps = 0;
+  const look = () => ({ queue: s.queue.length, solved: s.solved, wrong: s.wrong, first: s.first, combo: s.combo, total: s.total, words: s.words.size, ex: s.ex && [s.ex.type, s.ex.word, s.ex.sentence, s.ex.options?.map((o) => o.id || o.lo), s.ex.tiles], bar: $('.meter .bar-fill').style.width });
+  log.begin = look();
   while (!s.finished && steps++ < 80) {
     for (let i = 0; calm && i < 300 && (i < 4 || L.app.audio.playing); i++) await wait(10);
+    if (n >= stopAt && stopHow === 'left' && s.ex.type !== 'card') { log.stopped = look(); return log; }
     const ex = s.ex;
     log.types[ex.type] = (log.types[ex.type] || 0) + 1;
     if (!real) app.state.hearts = { n: 5, at: app.now() }; // hearts have their own tests
@@ -57,6 +63,7 @@ export async function playThrough({ id, start = 'startLesson', args = [id], miss
     if (good === miss) log.problems.push(`${ex.type} ${ex.word || ex.sentence || ex.talk}: ${miss ? 'wrong answer marked right' : 'right answer marked wrong'}`);
     if (miss) { log.wrongTried++; if (!quiz && !s.queue.some((q) => q.again)) log.problems.push(`${ex.type}: missed question does not come back`); }
     if (ex.options && !$('.opt.yes')) log.problems.push(`${ex.type}: right answer is not shown`);
+    if (n >= stopAt && stopHow === 'answered') { log.stopped = look(); return log; }
     go().click();
     await until(() => s.ex !== ex || s.finished, `next after ${ex.type}`);
   }

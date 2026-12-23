@@ -3,6 +3,7 @@ import { h, icon, pic, sheet, toast, reduced } from './dom.js';
 import { app, save, checkBadges } from './store.js';
 import { Session, art } from './player.js';
 import { Generator } from './engine.js';
+import { saved, forget, interrupted, setAside } from './saved.js';
 import { openWord } from './lao.js';
 import { lessonNo } from './course.js';
 import { sfx } from './sfx.js';
@@ -16,55 +17,127 @@ const furthest = () => {
 
 export const PASS = { quiz: { count: 15, wrong: 3 }, skip: { count: 20, wrong: 4 } };
 
+/**
+ * Every kind of session: what it is called, and what happens at the end. Kept apart from the
+ * questions, so a session that was cut off can be put together again from its saved copy.
+ */
+const KINDS = {
+  lesson(id) {
+    const { course, state } = app;
+    const L = course.lessons.get(id);
+    return {
+      id: `lesson:${id}`, mode: 'lesson', title: L.title, fresh: new Set(L.words),
+      onfinish: (r, ses) => {
+        const first = G.finishLesson(state, id, r.accuracy, app.now());
+        const xp = 10 + (r.wrong === 0 ? 5 : r.accuracy >= 0.8 ? 2 : 0);
+        if (r.wrong === 0) state.counts.perfect++;
+        for (const w of L.words) if (!r.words.has(w)) r.words.set(w, true);
+        endScreen(ses, r, { xp, title: r.wrong === 0 ? 'Not one mistake!' : first ? 'Lesson complete' : 'Practiced again', sub: L.title, words: L.words });
+      },
+    };
+  },
+  quiz(id) {
+    const L = app.course.lessons.get(id); const u = app.course.unit(L.unit);
+    return {
+      id: `quiz:${id}`, mode: 'test', title: L.title, maxWrong: PASS.quiz.wrong,
+      onfinish: (r, ses) => {
+        if (r.failed) { failScreen(ses, r, 'Almost there', `You can miss up to ${PASS.quiz.wrong}. Practice the tricky words, then try the quiz again.`); return; }
+        const first = G.finishLesson(app.state, L.id, r.accuracy, app.now());
+        const last = L.unit === app.course.units.length;
+        endScreen(ses, r, { xp: first ? 25 : 12, title: last && first ? 'You finished the river!' : `${u.title}: passed`, sub: last ? 'All 12 units are done. Keep them fresh in Review.' : `Unit ${L.unit + 1} is open.`, big: true });
+      },
+    };
+  },
+  skip(unitId) {
+    return {
+      id: `skip:${unitId}`, mode: 'test', title: `Skip to ${app.course.unit(unitId).title}`, maxWrong: PASS.skip.wrong,
+      onfinish: (r, ses) => {
+        if (r.failed) { failScreen(ses, r, 'Not yet', 'Nothing was lost. The lessons before this will get you there.'); return; }
+        G.skipTo(app.state, app.course, unitId, app.now());
+        endScreen(ses, r, { xp: 25, title: `Welcome to unit ${unitId}`, sub: 'The words you skipped will show up in Review over the next two weeks.', big: true });
+      },
+    };
+  },
+  practice(ids, title) {
+    return {
+      id: `practice:${title}`, title,
+      onfinish: (r, ses) => {
+        app.state.counts.practice++;
+        const heart = app.state.settings.hearts && G.gainHeart(app.state, app.now());
+        endScreen(ses, r, { xp: 10, title: 'Practice done', sub: heart ? 'You got a heart back.' : 'Those words will stick a little longer.', heart, words: ids });
+      },
+    };
+  },
+  tones(setIds) {
+    return {
+      id: `tones:${setIds?.join() || 'all'}`, title: 'Tones',
+      onfinish: (r, ses) => { app.state.counts.tones++; endScreen(ses, r, { xp: 8, title: 'Tones done', sub: 'Little and often works best with tones.' }); },
+    };
+  },
+  letters(kind) {
+    return {
+      id: `letters:${kind}`, title: 'Letters',
+      onfinish: (r, ses) => {
+        for (const e of ses.list) if (!ses.missed.has(e.lo)) app.state.letters[e.lo] = (app.state.letters[e.lo] || 0) + 1;
+        endScreen(ses, r, { xp: 8, title: kind === 'reading' ? 'You can read that' : 'Letters done', sub: 'Each letter you get right earns a dot on the chart.' });
+      },
+    };
+  },
+  speaking: () => ({ id: 'speaking', title: 'Speaking', onfinish: (r, ses) => endScreen(ses, r, { xp: 10, title: 'You said it out loud', sub: 'That is the part most people skip.' }) }),
+};
+const make = (kind, args, list) => new Session({ ...KINDS[kind](...args), kind, args, list });
+
+// ---------- carrying on ----------
+const tooTired = (kind) => { G.settleHearts(app.state, app.now()); return kind === 'lesson' && app.state.settings.hearts && app.state.hearts.n <= 0; };
+export const doneSoFar = (o) => `${Math.min(o.solved, o.total)} of ${o.total} done`;
+export function carryOn(id) {
+  const o = saved(id);
+  if (!o) return;
+  if (tooTired(o.kind)) { noHearts(); return; }
+  make(o.kind, o.args, o.list).continue(o).open();
+}
+/** Ask whether to carry on. Without a saved copy, just start. */
+function orCarryOn(id, start) {
+  const o = saved(id);
+  if (!o) { start(); return; }
+  const sh = sheet(h('div.ask', art('happy', 'mid'), h('h2', 'Carry on where you stopped?'), h('p', `${o.title}: ${doneSoFar(o)}.`),
+    h('button.btn', { onclick: () => { sh.close(); carryOn(id); } }, 'Carry on'),
+    h('button.btn.quiet', { onclick: () => { sh.close(); forget(id); start(); } }, 'Start over')), { label: 'Carry on where you stopped?' });
+}
+/** When the app opens again after it was closed in the middle of something. */
+export function offerInterrupted() {
+  const id = interrupted();
+  if (!id) return false;
+  const o = saved(id);
+  const sh = sheet(h('div.ask', art('happy', 'mid'), h('h2', 'Carry on where you stopped?'), h('p', `${o.title}: ${doneSoFar(o)}. Your answers are saved.`),
+    h('button.btn', { onclick: () => { sh.close(true); carryOn(id); } }, 'Carry on'),
+    h('button.btn.quiet', { onclick: () => sh.close() }, 'Not now')), { label: 'Carry on where you stopped?', onclose: () => setAside(id) });
+  return true;
+}
+
+// ---------- starting ----------
 export function startLesson(id) {
   const { course, state } = app;
   const L = course.lessons.get(id);
   if (L.quiz) { startQuiz(L); return; }
-  G.settleHearts(state, app.now());
-  if (state.settings.hearts && state.hearts.n <= 0) { noHearts(); return; }
-  const u = course.unit(L.unit);
+  if (tooTired('lesson')) { noHearts(); return; }
   const due = G.dueWords(state, app.now());
-  const list = gen().lesson(id, { reviewIds: due.slice(0, 6) });
-  const s = new Session({
-    mode: 'lesson', title: L.title, list, fresh: new Set(L.words),
-    tip: lessonNo(id) === 1 && !state.done[id] ? u : null,
-    onfinish: (r, ses) => {
-      const first = G.finishLesson(state, id, r.accuracy, app.now());
-      const xp = 10 + (r.wrong === 0 ? 5 : r.accuracy >= 0.8 ? 2 : 0);
-      if (r.wrong === 0) state.counts.perfect++;
-      for (const w of L.words) if (!r.words.has(w)) r.words.set(w, true);
-      endScreen(ses, r, { xp, title: r.wrong === 0 ? 'Not one mistake!' : first ? 'Lesson complete' : 'Practiced again', sub: L.title, words: L.words });
-    },
-  });
+  const s = make('lesson', [id], gen().lesson(id, { reviewIds: due.slice(0, 6) }));
+  s.tip = lessonNo(id) === 1 && !state.done[id] ? course.unit(L.unit) : null;
   s.open();
 }
 
 function startQuiz(L) {
-  const u = app.course.unit(L.unit);
-  const s = new Session({
-    mode: 'test', title: L.title, maxWrong: PASS.quiz.wrong, list: gen().quiz([L.unit], PASS.quiz.count),
-    onfinish: (r, ses) => {
-      if (r.failed) { failScreen(ses, r, 'Almost there', `You can miss up to ${PASS.quiz.wrong}. Practice the tricky words, then try the quiz again.`); return; }
-      const first = G.finishLesson(app.state, L.id, r.accuracy, app.now());
-      const last = L.unit === app.course.units.length;
-      endScreen(ses, r, { xp: first ? 25 : 12, title: last && first ? 'You finished the river!' : `${u.title}: passed`, sub: last ? 'All 12 units are done. Keep them fresh in Review.' : `Unit ${L.unit + 1} is open.`, big: true });
-    },
-  });
-  introTest(s, u.title, `${PASS.quiz.count} questions from this unit. You can miss ${PASS.quiz.wrong}. Hearts are safe here.`, 'Start the quiz');
+  const s = make('quiz', [L.id], gen().quiz([L.unit], PASS.quiz.count));
+  introTest(s, app.course.unit(L.unit).title, `${PASS.quiz.count} questions from this unit. You can miss ${PASS.quiz.wrong}. Hearts are safe here.`, 'Start the quiz');
 }
 
 export function startSkip(unitId) {
-  const u = app.course.unit(unitId);
-  const ids = app.course.units.filter((x) => x.id < unitId).map((x) => x.id);
-  const s = new Session({
-    mode: 'test', title: `Skip to ${u.title}`, maxWrong: PASS.skip.wrong, list: gen().quiz(ids, PASS.skip.count),
-    onfinish: (r, ses) => {
-      if (r.failed) { failScreen(ses, r, 'Not yet', 'Nothing was lost. The lessons before this will get you there.'); return; }
-      G.skipTo(app.state, app.course, unitId, app.now());
-      endScreen(ses, r, { xp: 25, title: `Welcome to unit ${unitId}`, sub: 'The words you skipped will show up in Review over the next two weeks.', big: true });
-    },
+  orCarryOn(`skip:${unitId}`, () => {
+    const ids = app.course.units.filter((x) => x.id < unitId).map((x) => x.id);
+    const s = make('skip', [unitId], gen().quiz(ids, PASS.skip.count));
+    introTest(s, `${s.title}?`, `${PASS.skip.count} questions about everything before unit ${unitId}. You can miss ${PASS.skip.wrong}. If you pass, unit ${unitId} opens.`, 'Take the test');
   });
-  introTest(s, `Skip to ${u.title}?`, `${PASS.skip.count} questions about everything before unit ${unitId}. You can miss ${PASS.skip.wrong}. If you pass, unit ${unitId} opens.`, 'Take the test');
 }
 function introTest(session, title, body, yes) {
   const sh = sheet(h('div.ask', art('happy', 'mid'), h('h2', title), h('p', body),
@@ -83,44 +156,23 @@ export function practiceWords(n = 10) {
 }
 
 export function startPractice(ids = practiceWords(), title = 'Practice') {
-  const last = furthest();
   // words can come from lessons ahead of the path if a lesson was left half way
-  const list = gen().practice(ids, last, Math.max(8, Math.min(14, ids.length + 4)));
-  const s = new Session({
-    mode: 'practice', title, list,
-    onfinish: (r, ses) => {
-      app.state.counts.practice++;
-      const heart = app.state.settings.hearts && G.gainHeart(app.state, app.now());
-      endScreen(ses, r, { xp: 10, title: 'Practice done', sub: heart ? 'You got a heart back.' : 'Those words will stick a little longer.', heart, words: ids });
-    },
-  });
-  s.open();
+  orCarryOn(`practice:${title}`, () => make('practice', [ids, title], gen().practice(ids, furthest(), Math.max(8, Math.min(14, ids.length + 4)))).open());
 }
 export function startTones(setIds = null) {
-  const s = new Session({
-    mode: 'practice', title: 'Tones', list: gen().tonePractice(10, setIds),
-    onfinish: (r, ses) => { app.state.counts.tones++; endScreen(ses, r, { xp: 8, title: 'Tones done', sub: 'Little and often works best with tones.' }); },
-  });
-  s.open();
+  orCarryOn(`tones:${setIds?.join() || 'all'}`, () => make('tones', [setIds], gen().tonePractice(10, setIds)).open());
 }
 export function startLetters(kind, items) {
-  const all = app.course.alphabet[kind];
-  const s = new Session({
-    mode: 'practice', title: 'Letters', list: gen().alphabetPractice(kind, items, all, 10),
-    onfinish: (r, ses) => {
-      for (const e of ses.list) if (!ses.missed.has(e.lo)) app.state.letters[e.lo] = (app.state.letters[e.lo] || 0) + 1;
-      endScreen(ses, r, { xp: 8, title: kind === 'reading' ? 'You can read that' : 'Letters done', sub: 'Each letter you get right earns a dot on the chart.' });
-    },
-  });
-  s.open();
+  orCarryOn(`letters:${kind}`, () => make('letters', [kind], gen().alphabetPractice(kind, items, app.course.alphabet[kind], 10)).open());
 }
 export function startSpeaking() {
-  const g = gen();
-  const last = furthest();
-  const pool = app.course.sentencesBy(last).filter((x) => app.audio.has(x.lo));
-  const list = pool.sort(() => Math.random() - 0.5).slice(0, 8).map((x) => g.speak(x, true)).filter(Boolean);
-  if (!list.length) { toast('There are no clips to speak along with yet.'); return; }
-  new Session({ mode: 'practice', title: 'Speaking', list, onfinish: (r, ses) => endScreen(ses, r, { xp: 10, title: 'You said it out loud', sub: 'That is the part most people skip.' }) }).open();
+  orCarryOn('speaking', () => {
+    const g = gen();
+    const pool = app.course.sentencesBy(furthest()).filter((x) => app.audio.has(x.lo));
+    const list = pool.sort(() => Math.random() - 0.5).slice(0, 8).map((x) => g.speak(x, true)).filter(Boolean);
+    if (!list.length) { toast('There are no clips to speak along with yet.'); return; }
+    make('speaking', [], list).open();
+  });
 }
 
 export function noHearts() {
@@ -172,7 +224,7 @@ function failScreen(ses, r, title, body) {
   const missed = [...r.words].filter(([, ok]) => !ok).map(([id]) => id);
   ses.body.append(h('div.end-card', art('sad', 'huge'), h('h1', title), h('p.end-sub', body)));
   ses.setFoot(
-    ses.goButton(missed.length ? 'Practice the tricky words' : 'Practice', () => { ses.close(); startPractice(missed.length >= 3 ? missed : undefined); }),
+    ses.goButton(missed.length ? 'Practice the tricky words' : 'Practice', () => { ses.close(); if (missed.length >= 3) startPractice(missed, 'Tricky words'); else startPractice(); }),
     h('button.btn.quiet', { onclick: () => ses.close() }, 'Back to the path'));
 }
 

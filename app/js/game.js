@@ -49,6 +49,7 @@ export function freshState(now = Date.now()) {
     badges: {}, // badge id -> time earned
     corrections: [],
     letters: {}, // glyph -> times right
+    open: {}, // lessons and practices that were started but not finished, see saved.js
   };
 }
 
@@ -59,8 +60,9 @@ export function migrate(raw, now = Date.now()) {
   const s = { ...base, ...raw };
   for (const k of ['settings', 'streak', 'hearts', 'counts']) s[k] = { ...base[k], ...(raw[k] || {}) };
   s.settings.drive = { ...base.settings.drive, ...(raw.settings?.drive || {}) };
-  for (const k of ['days', 'done', 'srs', 'badges', 'letters']) if (!s[k] || typeof s[k] !== 'object') s[k] = {};
+  for (const k of ['days', 'done', 'srs', 'badges', 'letters', 'open']) if (!s[k] || typeof s[k] !== 'object') s[k] = {};
   if (!Array.isArray(s.corrections)) s.corrections = [];
+  s.open = Object.fromEntries(Object.entries(s.open).filter(([, o]) => Array.isArray(o?.queue) && o.at > 0));
   s.xp = Number(s.xp) || 0;
   s.v = base.v;
   return s;

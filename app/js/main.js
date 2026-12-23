@@ -8,7 +8,7 @@ import { noticeBar, noticeInline, canInstall, installGuide, installSheet } from 
 import { learnScreen } from './learn.js';
 import { reviewScreen, alphabetScreen, tonesScreen, wordsScreen, profileScreen, settingsScreen } from './screens.js';
 import { driveScreen } from './drive.js';
-import { startLesson, startPractice, startSkip, startTones, startLetters, startSpeaking } from './sessions.js';
+import { startLesson, startPractice, startSkip, startTones, startLetters, startSpeaking, offerInterrupted } from './sessions.js';
 import { solution } from './engine.js';
 import { art } from './player.js';
 import * as G from './game.js';
@@ -115,9 +115,11 @@ async function boot() {
   $('#splash')?.remove();
   document.body.classList.add('up');
   if (!app.state.onboarded) welcome();
-  else if (change) streakNews(change);
-  else if (app.offline.justUpdated()) toast('Updated. Your progress is safe.');
-  else if (canInstall()) installSheet();
+  else {
+    if (app.offline.justUpdated()) toast('Updated. Your progress is safe.');
+    if (change) streakNews(change, offerInterrupted);
+    else if (!offerInterrupted() && canInstall()) installSheet();
+  }
 
   // coming back to the app after a while: new day, new hearts
   document.addEventListener('visibilitychange', () => {
@@ -131,9 +133,9 @@ async function boot() {
   noticeBar();
   app.offline.start();
 }
-function streakNews(c) {
-  if (c.type === 'frozen') sheet(h('div.ask', art('happy', 'mid'), icon('snow', 'blue big'), h('h2', 'Your streak is safe'), h('p', `A streak freeze covered ${c.days === 1 ? 'the day' : `the ${c.days} days`} you missed. You are still on ${app.state.streak.count}.`)), { label: 'Streak freeze used' });
-  else sheet(h('div.ask', art('sad', 'mid'), h('h2', 'Your streak ended'), h('p', `You made it to ${c.days} days. Everything you learned is still here, so today can be day one.`)), { label: 'Streak ended' });
+function streakNews(c, onclose) {
+  if (c.type === 'frozen') sheet(h('div.ask', art('happy', 'mid'), icon('snow', 'blue big'), h('h2', 'Your streak is safe'), h('p', `A streak freeze covered ${c.days === 1 ? 'the day' : `the ${c.days} days`} you missed. You are still on ${app.state.streak.count}.`)), { label: 'Streak freeze used', onclose });
+  else sheet(h('div.ask', art('sad', 'mid'), h('h2', 'Your streak ended'), h('p', `You made it to ${c.days} days. Everything you learned is still here, so today can be day one.`)), { label: 'Streak ended', onclose });
 }
 
 if (query.has('test')) {

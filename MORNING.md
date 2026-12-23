@@ -1,6 +1,6 @@
 # Start here
 
-Lao Learn has all 12 units, the Alphabet and Tones sections, review, drive mode and every screen you asked for. It now works fully offline and is ready for Cloudflare Pages. It has no sound yet, because you make the clips on your PC (step 4 below).
+Lao Learn has all 12 units, the Alphabet and Tones sections, review, drive mode and every screen you asked for. It works fully offline and is online through Cloudflare. It has no sound yet, because you make the clips on your PC (step 4 below).
 
 ## Things to know first
 
@@ -11,23 +11,17 @@ Lao Learn has all 12 units, the Alphabet and Tones sections, review, drive mode 
 
 ## Put it on your iPhone
 
-### 1. Put it online with Cloudflare Pages (free)
+### 1. Put it online with Cloudflare (free)
 
-Build command: `python3 tools/build.py`
-Output folder: `dist`
+This is done. Cloudflare is connected to the GitHub repo, and every push to `main` goes online by itself in about a minute. `wrangler.jsonc` tells Cloudflare to build the app and publish only the finished `dist` folder.
 
-1. Sign in at https://dash.cloudflare.com and open **Workers & Pages**.
-2. Tap **Create application**. At the bottom, next to Pages, tap **Get started** (it may say **Continue to Pages**).
-3. Tap **Import an existing Git repository**, then **GitHub**. Sign in to GitHub and allow Cloudflare to use only the `lao-learn` repo.
-4. Choose the repo and tap **Begin setup**.
-5. Project name: this becomes the address, for example `lao-learn.pages.dev`. Pick it once and keep it, because your progress on the phone is tied to the address.
-6. Production branch: `main`. Framework preset: **None**.
-7. Build command: `python3 tools/build.py`. Build output directory: `dist`. No environment variables.
-8. Tap **Save and Deploy** and wait for the build to finish.
+If you ever set it up again: in the Cloudflare dashboard, open **Workers & Pages**, tap **Create application**, import the `lao-learn` repo, keep the project name `lao-learn`, and use these settings:
 
-From then on every push to `main` goes online by itself. The free plan allows 500 builds a month.
+- Build command: `python3 tools/build.py`
+- Deploy command: `npx wrangler deploy`
+- For a Pages project instead: the same build command, and output folder `dist`
 
-Anyone who has the address can open the app, even if the repo is private. Your progress stays on your phone and is never sent anywhere.
+Keep the same address, because progress on each phone is tied to it. Anyone who has the address can open the app. Progress stays on the phone and is never sent anywhere.
 
 ### 2. Add it to your Home Screen
 
@@ -38,8 +32,9 @@ Anyone who has the address can open the app, even if the repo is private. Your p
 
 Always start from the icon. Safari and the Home Screen app keep separate progress and separate copies of the files. To move progress, use Save backup in one and Open backup in the other.
 
-### 3. How offline and updates work
+### 3. How saving, offline and updates work
 
+- Everything you do is saved after every answer. If the app closes in the middle of a lesson, it offers to carry on at the same question. If you leave a lesson yourself, its stop on the path says **Carry on**.
 - If the download is cut off or you close the app, it carries on where it stopped the next time you open it.
 - When a new version is online, the app saves it quietly and then shows an **Update** button. It never updates by itself or during a lesson. Your progress stays.
 - Settings, under **Offline**, shows the status, storage used, app version, and a **Download again** button.
@@ -69,13 +64,14 @@ If the Lao changed, run `make-audio.bat` again. It remakes only those clips. The
 
 ## What was tested
 
-All of this ran on the finished build, served the way Cloudflare Pages serves it. "Closed" means the whole browser was shut down.
+All of this ran on the finished build, served the way Cloudflare serves it. "Closed" means the whole browser was shut down.
 
 | Test | Chromium | WebKit |
 |---|---|---|
 | Open once, network off, close, reopen, finish a lesson in every unit, with and without sound | passed | passed |
 | Every published file is on the phone, byte for byte, before "Ready to use offline" shows | passed | passed |
 | Download cut off by a lost connection and by closing the app: carries on, nothing fetched twice, progress kept | passed | passed |
+| App closed in the middle of a lesson, offline: carries on at the same question, points count once | passed | passed |
 | Update: offered after the lesson, not during it, old version works until you tap, progress and settings kept | passed | passed |
 | Update cut off half way, or a new version going online during the first download | passed | passed |
 | Clips played offline, whole and in pieces (range requests) | passed | passed |
@@ -84,6 +80,8 @@ All of this ran on the finished build, served the way Cloudflare Pages serves it
 | Home Screen guide shows in Safari and not in the installed app | passed | passed |
 | All 72 lessons and quizzes, with and without sound | passed | not run |
 | Notch and home bar, upright and sideways; name, icons and manifest | passed | not run |
+
+The live site was checked too: every file matches this build, and a lesson in every unit was finished there with the network off (Chromium).
 
 WebKit is the engine inside Safari. I used its Linux version at iPhone size, which is close to Safari on iPhone but not the same.
 

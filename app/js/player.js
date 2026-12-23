@@ -1,5 +1,5 @@
 // Runs a session: shows one exercise at a time, checks it, and brings missed ones back.
-import { h, $, $$, svg, icon, pic, sheet, closeSheet, sheetOpen, ask, reduced } from './dom.js';
+import { h, $, $$, svg, icon, pic, sheet, closeSheet, sheetOpen, toast, reduced } from './dom.js';
 import { app, save } from './store.js';
 import { laoLine, soundButtons, say, rom, rich, toneShape, toneName, suggestFix, openWord } from './lao.js';
 import { check, solution, reshuffle } from './engine.js';
@@ -7,15 +7,17 @@ import { displayLao, wordsOf } from './course.js';
 import { sfx } from './sfx.js';
 import { xang } from './xang.js';
 import { Recorder } from './audio.js';
+import { keep, forget, setAside } from './saved.js';
 import * as G from './game.js';
 
 export const art = (mood, cls = '') => svg(xang(mood), cls);
-const speakLater = (lo) => { if (app.state.settings.autoplay && app.audio.has(lo)) setTimeout(() => app.audio.play(lo), 250); };
+const speakLater = (lo) => { if (app.state.settings.autoplay && app.audio.has(lo)) app.audio.soon(() => app.audio.play(lo), 250); };
 const PRAISE = ['Right!', 'Nice!', 'Yes!', 'Well done!', 'Just like that!'];
 
 /**
  * opts: list, title, mode ('lesson' | 'test' | 'practice'), maxWrong (tests),
- *       onfinish(result) -> element or null, tip
+ *       onfinish(result) -> element or null, tip,
+ *       id, kind, args: how to find and rebuild it after the app was closed
  */
 export class Session {
   constructor(opts) {
@@ -26,6 +28,15 @@ export class Session {
     this.words = new Map(); // word id -> true if never missed this session
     this.missed = new Set();
     this.started = app.now();
+    this.steps = 0; // cards and questions already behind us
+  }
+  /** Carry on from a saved copy. */
+  continue(o) {
+    const { queue, total, solved, wrong, first, combo, spoke, steps } = o;
+    Object.assign(this, { queue: queue.slice(), total, solved, wrong, first, combo, spoke, steps, resumed: true });
+    this.words = new Map(o.words); this.missed = new Set(o.missed);
+    this.started = app.now() - o.ms;
+    return this;
   }
 
   get usesHearts() { return this.mode === 'lesson' && app.state.settings.hearts; }
@@ -46,10 +57,11 @@ export class Session {
     addEventListener('keydown', this.onkey);
     app.session = this;
     this.progress();
-    if (this.tip) this.showTip(); else this.next();
+    if (this.resumed) this.advance(); else if (this.tip) this.showTip(); else this.next();
   }
   close() {
     this.over = true;
+    setAside(this.id);
     app.audio.stop();
     this.recorder?.release();
     removeEventListener('keydown', this.onkey);
@@ -59,10 +71,10 @@ export class Session {
     app.session = null;
     app.refresh?.();
   }
-  async leave() {
-    if (this.finished || (this.solved === 0 && this.wrong === 0)) { this.close(); return; }
-    const go = await ask({ title: 'Leave now?', body: 'What you have done in this lesson will not be saved.', yes: 'Keep going', no: 'Leave', art: art('sad', 'mid') });
-    if (go === false && !this.over) this.close();
+  leave() {
+    const kept = !this.finished && this.steps + this.solved + this.wrong > 0;
+    this.close();
+    if (kept) toast('Your place is saved.');
   }
   key(e) {
     if (sheetOpen() || e.target.matches?.('input, textarea')) return;
@@ -100,6 +112,7 @@ export class Session {
   next() {
     app.audio.stop();
     this.recorder?.release();
+    if (this.ex) this.steps++;
     const ex = this.queue.shift();
     if (!ex) { this.finish(); return; }
     this.ex = ex;
@@ -111,6 +124,7 @@ export class Session {
     this.body.replaceChildren(el);
     this.body.scrollTop = 0;
     this.body.focus({ preventScroll: true });
+    if (this.steps) keep(this);
   }
 
   /** Exercises call this when an answer is ready to check. */
@@ -149,6 +163,7 @@ export class Session {
       if (this.usesHearts) { G.loseHeart(app.state, app.now()); save(); this.lives.classList.remove('hit'); void this.lives.offsetWidth; this.lives.classList.add('hit'); }
       if (this.mode !== 'test') this.queue.push(reshuffle(ex, Math.random));
     }
+    keep(this);
     this.progress();
   }
 
@@ -206,13 +221,14 @@ export class Session {
     this.meter.style.visibility = 'hidden';
     this.body.className = 'ex end';
     this.body.replaceChildren(h('div.end-card', art('sad', 'huge'), h('h1', 'Out of hearts'),
-      h('p', `Your next heart arrives in ${mins} ${mins === 1 ? 'minute' : 'minutes'}. A quick practice brings one back right now.`)));
+      h('p', `Your place in this lesson is saved. Your next heart arrives in ${mins} ${mins === 1 ? 'minute' : 'minutes'}, and a quick practice brings one back right now.`)));
     this.setFoot(this.goButton('Practice for a heart', () => { this.close(); app.practice(); }),
       h('button.btn.quiet', { onclick: () => this.close() }, 'Back to the path'));
   }
 
   finish(failed = false) {
     this.finished = true;
+    forget(this.id); // saved together with the points, in onfinish
     app.audio.stop();
     const scored = this.total;
     const result = {
@@ -281,7 +297,7 @@ const loRom = (w, size = 'm') => h('span.lw.big-opt', h('span.lo', { lang: 'lo',
 function bigSound(lo) {
   const b = h('button.big-snd', { 'aria-label': 'Play', onclick: () => say(lo, b) }, icon('sound'));
   const s = h('button.big-snd.slow', { 'aria-label': 'Play slowly', onclick: () => say(lo, s, { rate: 0.65 }) }, icon('slow'));
-  if (app.state.settings.autoplay) setTimeout(() => say(lo, b), 300);
+  if (app.state.settings.autoplay) app.audio.soon(() => say(lo, b), 300);
   return h('div.big-snds', b, s);
 }
 
@@ -512,6 +528,7 @@ Session.prototype.pairsDone = function pairsDone(slips) {
   for (const id of this.ex.words) if (!this.words.has(id)) this.words.set(id, true);
   this.solved++; this.combo++; if (slips === 0) this.first++;
   sfx('right');
+  keep(this);
   this.progress();
   this.foot.className = 'foot result right';
   this.foot.replaceChildren(h('div.result-in', h('div.result-head', art(slips ? 'happy' : 'cheer', 'tiny'), h('div', h('h2', { role: 'status' }, slips ? 'All matched' : 'Perfect match!')))),

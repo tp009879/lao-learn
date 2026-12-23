@@ -1,6 +1,6 @@
 // Tests everything around the lessons in the real app: the Home Screen, backups, corrections, skip tests,
 // hearts, streaks, letter and tone practice, drive mode, settings and small screens.
-//   ONLY=phone,hearts   only some of the tests
+//   ONLY=phone,autosave   only some of the tests
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -198,7 +198,7 @@ const tests = {
     t.ok(log.failed && log.wrongTried === 4, `four wrong fails the quiz (${log.wrongTried})`);
     t.ok((await state()).hearts.n === 5, 'quizzes do not cost hearts');
     await press(page, 'Practice the tricky words');
-    await page.waitForFunction(() => window.__lao.app.session?.title === 'Practice', null, { timeout: 2000 });
+    await page.waitForFunction(() => window.__lao.app.session?.title === 'Tricky words', null, { timeout: 2000 });
   },
 
   async hearts(t) {
@@ -210,7 +210,8 @@ const tests = {
     await press(page, 'Back to the path');
     await page.waitForSelector('.player', { state: 'detached' });
     await page.click('[data-lesson="1-1"]');
-    await press(page, 'Start lesson');
+    t.ok((await page.textContent('.sheet')).includes('Your place is saved: 0 of'), 'the lesson is kept when the hearts run out');
+    await press(page, 'Carry on', '.sheet .btn');
     await page.waitForSelector('.sheet >> text=No hearts left');
     await press(page, 'Practice for a heart');
     await page.waitForFunction(() => window.__lao.app.session, null, { timeout: 2000 });
@@ -220,6 +221,10 @@ const tests = {
     clean(t, log, 'practice');
     s = await state();
     t.ok(s.hearts.n === 1 && s.counts.practice === 1, `a practice brings one heart back, and mistakes there are free (${s.hearts.n})`);
+    await page.click('[data-lesson="1-1"]');
+    log = await play({ id: '1-1', carry: true });
+    clean(t, log, 'lesson after a practice'); t.ok(log.done && log.begin.wrong === 5, `with a heart back, the lesson goes on where it stopped (${log.begin.wrong} mistakes)`);
+    await page.evaluate((x) => { window.__lao.app.state = JSON.parse(x); window.__lao.save(); }, JSON.stringify(s));
     await page.close();
     const saved = { ...s, hearts: { n: 1, at: T0 } };
     const later = await open(t, { state: saved, query: `&at=${T0 + 65 * 60000}` });
@@ -230,6 +235,100 @@ const tests = {
     t.ok((await later.page.textContent('.stat-b.hearts')).includes('∞'), 'hearts can be turned off');
     log = await later.play({ id: '1-1', missEvery: 2, real: true });
     t.ok(log.done && log.wrongTried > 4, 'with hearts off, mistakes never end a lesson');
+  },
+
+  /** Clips never play over the next question, and sound buttons never stay lit. */
+  async clips(t) {
+    const { page, ctx, play } = await open(t, { site: loud });
+    await page.evaluate(() => { const { audio } = window.__lao.app; window.__played = []; const f = audio.playFile; audio.playFile = function playFile(...a) { window.__played.push([a[0], window.__lao.app.session?.steps ?? 'closed']); return f.apply(this, a); }; });
+    // answer and go on at once, faster than the clip that follows an answer
+    const log = await page.evaluate(async () => {
+      const L = window.__lao; L.startLesson('1-2'); const s = L.app.session; const go = () => document.querySelector('.foot .btn.go'); const out = [];
+      s.queue = s.list.filter((e) => e.type === 'pick' && e.dir === 'en').slice(0, 1).concat(s.list.filter((e) => e.type === 'toEnglish').slice(0, 1)); s.next();
+      document.querySelectorAll('.opt')[L.solution()].click(); go().click(); window.__played.length = 0; go().click();
+      out.push(s.ex.type); await new Promise((r) => setTimeout(r, 700)); out.push(window.__played.length); s.close(); await new Promise((r) => setTimeout(r, 500)); out.push(window.__played.length); return out;
+    });
+    t.ok(log[1] <= 1 && log[2] === log[1], `only the new question may speak (${log})`);
+    // tap play, slow, play, slow quickly
+    await page.waitForSelector('.player', { state: 'detached' });
+    await page.evaluate((lo) => { window.__lao.app.go('words'); }, null); await page.waitForTimeout(200);
+    const lit = await page.evaluate(async () => { const b = [...document.querySelectorAll('.snd-b')].slice(0, 4); for (const x of [...b, ...b]) { x.click(); await new Promise((r) => setTimeout(r, 30)); } await new Promise((r) => setTimeout(r, 1500)); return [b.length, document.querySelectorAll('.snd-b.on').length, window.__lao.app.audio.playing]; });
+    t.ok(lit[0] > 1 && lit[1] === 0 && lit[2] === false, `no sound button stays lit after quick taps (${lit})`);
+    await ctx.close();
+  },
+
+  /** A lesson that is cut off carries on, with nothing lost and nothing counted twice. */
+  async autosave(t) {
+    const { page, ctx, state, play } = await open(t, { site: loud, query: `&at=${T0}` });
+    const again = async () => { await page.reload(); await page.waitForSelector('body.up'); }; // as if the phone had closed the app
+    const same = (a, b, what) => t.ok(JSON.stringify(a) === JSON.stringify(b), `${what}: ${JSON.stringify(a)} | ${JSON.stringify(b)}`);
+    // on a question that was not answered yet
+    let half = await play({ id: '1-1', missEvery: 3, stopAt: 5 }); clean(t, half, 'first half');
+    let before = await state(); await again();
+    t.ok((await state()).hearts.n === before.hearts.n, 'hearts lost before stay lost');
+    let log = await play({ id: '1-1', carry: true, stay: true }); clean(t, log, 'second half');
+    same(log.begin, half.stopped, 'it comes back on the same question, with the same score');
+    t.ok(/\d+ of \d+ done/.test(log.offer) && log.title === 'Lesson complete', `it says how far you were, and ends normally (${log.offer}, ${log.title})`);
+    let s = await state();
+    t.ok(s.done['1-1'].n === 1 && s.xp >= 10 && s.xp <= 12 && s.done['1-1'].best < 1, `points count once, and earlier mistakes still count (${s.xp} XP, ${s.done['1-1'].best})`);
+    t.ok(!Object.keys(s.open).length, 'nothing is left over after the end');
+    await again(); t.ok(!await page.locator('.sheet').count() && (await state()).xp === s.xp, 'and nothing is offered again');
+    // after a wrong answer, before Got it
+    half = await play({ id: '1-2', missEvery: 2, stopAt: 2, stopHow: 'answered' });
+    await again(); log = await play({ id: '1-2', carry: true });
+    clean(t, log, 'after a wrong answer'); t.ok(log.begin.wrong === 1 && log.begin.queue === half.stopped.queue - 1 && log.done, 'a wrong answer still counts, and its question comes back later');
+    // after the very last answer: only the end screen is missing
+    const xp = (await state()).xp;
+    await page.evaluate(() => { window.__lao.startLesson('1-3'); const x = window.__lao.app.session; x.queue = x.list.filter((e) => e.type === 'pick').slice(0, 1); x.next(); document.querySelectorAll('.opt')[window.__lao.solution()].click(); document.querySelector('.foot .btn.go').click(); });
+    await again(); await press(page, 'Carry on', '.sheet .btn'); await page.waitForSelector('.end-card h1');
+    t.ok((await state()).xp > xp && (await state()).done['1-3']?.n === 1, 'closing the app after the last answer still gives the points');
+    s = await state(); await again(); t.ok((await state()).xp === s.xp && !await page.locator('.sheet').count(), 'only once');
+    // leaving on purpose: no question, no nagging, and the stop on the path says Carry on
+    half = await play({ id: '1-4', missEvery: 4, stopAt: 4 });
+    await page.click('.player-top .round'); await page.waitForSelector('.player', { state: 'detached' });
+    t.ok((await page.textContent('.toast')).includes('Your place is saved'), 'leaving says the place is saved');
+    t.ok((await page.textContent('.is-here .stop-label')).includes('Carry on'), 'the path says Carry on');
+    await again(); t.ok(!await page.locator('.sheet').count(), 'the app does not ask about a lesson that was left on purpose');
+    await page.click('[data-lesson="1-4"]'); log = await play({ id: '1-4', carry: true, stopAt: 1 }); same(log.begin, half.stopped, 'it carries on from the path');
+    await page.click('.player-top .round'); await page.waitForSelector('.player', { state: 'detached' });
+    await page.click('[data-lesson="1-4"]'); await press(page, 'Start over', '.sheet .btn'); await page.waitForSelector('.player');
+    t.ok(await page.evaluate(() => { const x = window.__lao.app.session; return x.solved === 0 && x.wrong === 0 && !x.resumed; }), 'Start over starts from zero');
+    await page.click('.player-top .round'); await page.waitForSelector('.player', { state: 'detached' });
+    // Not now
+    await play({ id: '1-4', stopAt: 2 }); await again(); await press(page, 'Not now', '.sheet .btn'); await page.waitForSelector('.sheet', { state: 'detached' });
+    await again(); t.ok(!await page.locator('.sheet').count() && (await state()).open['lesson:1-4'], '"Not now" is asked once, and the place stays saved');
+    // a quiz keeps its mistakes, also when one too many was made just before closing
+    await page.evaluate(() => { const { app, G, save } = window.__lao; app.state.open = {}; G.skipTo(app.state, app.course, 2, app.now()); save(); });
+    await play({ id: '1-q', missEvery: 1, stopAt: 3 }); await again();
+    log = await play({ id: '1-q', carry: true, missEvery: 1, stopAt: 1, stopHow: 'answered' }); t.ok(log.begin.wrong === 3 && log.stopped.wrong === 4, `mistakes in a quiz are kept (${log.begin.wrong})`);
+    await again(); await press(page, 'Carry on', '.sheet .btn'); await page.waitForSelector('.end-card h1');
+    t.ok((await page.textContent('.end-card h1')) === 'Almost there', 'closing the app does not rescue a failed quiz'); await press(page, 'Back to the path');
+    // the other kinds
+    for (const [start, args] of [['startSkip', [3]], ['startPractice', []], ['startTones', []], ['startLetters', ['consonants', course.alphabet.consonants.slice(0, 12)]], ['startSpeaking', []]]) {
+      await page.waitForSelector('.player', { state: 'detached' });
+      half = await play({ start, args, stopAt: start === 'startSpeaking' ? 2 : 4 }); clean(t, half, start);
+      await again(); log = await play({ start, args, carry: true }); clean(t, log, `${start}, second half`);
+      same(log.begin, half.stopped, `${start} carries on`);
+    }
+    t.ok((await state()).counts.practice === 1 && Object.keys((await state()).letters).length > 0, 'practices count as usual');
+    // tapping the same practice again offers the saved one, for a day
+    await play({ start: 'startTones', args: [], stopAt: 3 }); await page.click('.player-top .round'); await page.waitForSelector('.player', { state: 'detached' });
+    await page.evaluate(() => { window.__lao.startTones(); }); t.ok((await page.textContent('.sheet')).includes('Tones: '), 'the same practice offers to carry on'); await page.keyboard.press('Escape');
+    await page.evaluate(() => { const o = window.__lao.app.state.open['tones:all']; o.at -= 2 * 86400000; window.__lao.startTones(); }); await page.waitForSelector('.player');
+    t.ok(await page.evaluate(() => !window.__lao.app.session.resumed), 'an old practice is not offered any more'); await page.click('.player-top .round'); await page.waitForSelector('.player', { state: 'detached' });
+    // the course changed: the old questions may no longer be right
+    await play({ id: '2-1', stopAt: 5 });
+    await page.evaluate(() => { const { app, save } = window.__lao; const o = app.state.open['lesson:2-1']; o.texts++; save(); });
+    await again(); t.ok(!await page.locator('.sheet').count(), 'a lesson whose words were changed starts fresh');
+    // a backup takes the open lesson along, and nonsense in it does no harm
+    await play({ id: '2-1', stopAt: 3 });
+    await page.evaluate(() => { const { app, save } = window.__lao; app.state.open.junk = { at: 9e15, kind: 'x' }; app.state.open.junk2 = null; save(); });
+    await again(); t.ok((await page.textContent('.sheet')).includes('Carry on'), 'a damaged entry is ignored');
+    await press(page, 'Not now', '.sheet .btn');
+    for (let i = 0; i < 9; i++) await page.evaluate((x) => { window.__lao.startLetters('consonants', window.__lao.app.course.alphabet.consonants); const z = window.__lao.app.session; z.id = `t${x}`; }, i).then(() => page.evaluate(() => { const z = window.__lao.app.session; z.next(); z.close(); }));
+    t.ok(Object.keys((await state()).open).length === 6, 'only the last few are kept');
+    t.ok(JSON.stringify(await state()).length < 400000, 'the save stays small');
+    await ctx.close();
   },
 
   async streak(t) {
@@ -389,7 +488,6 @@ const tests = {
     const el = page.locator('.opt:has(.lw), .bank .tile').first(); const b = await el.boundingBox();
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.waitForTimeout(700); await page.mouse.up();
     t.ok(await page.locator('.peek, .toast, .sheet').count() > 0, 'holding a Lao answer shows its meaning');
-    // leaving half way asks first
     await page.evaluate(() => { document.querySelectorAll('.peek').forEach((x) => x.remove()); });
   },
 

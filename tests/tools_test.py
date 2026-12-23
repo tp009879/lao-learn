@@ -206,6 +206,10 @@ try:
     os.rename(clip + 'x', clip)
     ok(pre()['version'] == good, 'a stopped build leaves the last good one alone')
 
+    # Cloudflare is told to build the app and to publish only the finished folder
+    cf = json.loads(re.sub(r'(?m)^\s*//.*$', '', open(os.path.join(ROOT, 'wrangler.jsonc'), encoding='utf-8').read()))
+    ok(cf['assets']['directory'] == './dist' and cf['build']['command'] == 'python3 tools/build.py' and cf['name'] == 'lao-learn', 'the Cloudflare settings publish dist')
+
     # nothing secret in the project, now or in any earlier version of it
     git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True)
     if git('rev-parse', 'HEAD').returncode == 0:

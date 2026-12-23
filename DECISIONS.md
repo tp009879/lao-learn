@@ -85,10 +85,15 @@ One system everywhere, produced by rules from the Lao spelling (`tools/lao_rom.p
 - **Only the Update button changes the version.** A new version is saved next to the old one. The old one keeps working, also after closing the app, until you tap Update. The button is hidden during lessons.
 - **The app is saved before the clips**, so lessons open offline even when only part of the sound has arrived.
 - **Progress is stored apart from the app's files.** Updating and "Download again" never touch it.
+- **An open lesson is saved after every answer**, in the same record as your points. Finishing it adds the points and removes the saved copy in one step, so nothing can count twice.
+- **Carrying on:** the app asks when it was closed in the middle of something. If you leave on purpose it doesn't ask, and the path says "Carry on". Lessons and quizzes wait as long as needed, practices for one day. The last 6 are kept.
+- **Leaving a lesson no longer asks "are you sure"**, because nothing is lost.
+- **Running out of hearts pauses a lesson** instead of ending it. You carry on once you have a heart again.
+- **A saved lesson starts fresh if its words were changed** in the meantime, because its questions may no longer be right.
 - **If a new version can't start**, the app offers a fresh copy and keeps your progress.
 - **Sound:** iPhone asks for clips in pieces and Cloudflare Pages sends whole files, so the app cuts the pieces itself.
 - **Storage:** the app asks the phone not to clear its files. iPhone decides by itself. Settings shows the answer under "Protected from cleanup".
-- **Cloudflare Pages** instead of Netlify, as you asked. Cloudflare now suggests its Workers product for new sites, but Pages still works and needs no setup file.
+- **Cloudflare:** the site runs as a Worker, which is what Cloudflare now sets up for new projects. A Worker has no box for the output folder, so `wrangler.jsonc` names it. Without that file Cloudflare published the source folder, and offline saving was off.
 
 ## Audio
 

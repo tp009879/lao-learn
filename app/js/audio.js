@@ -66,30 +66,37 @@ export class AudioBox {
     this.last = { lo, file };
     return this.playFile(file, rate);
   }
+  /** Play by itself after a moment, unless something else happens first. */
+  soon(play, ms) { clearTimeout(this.timer); this.timer = setTimeout(play, ms); }
   async playFile(file, rate = 1) {
     const turn = ++this.turn;
+    clearTimeout(this.timer);
     try {
       const b = await this.blob(file);
       if (turn !== this.turn) return false;
-      return await this.playBlob(b, rate, turn);
+      return await this.playBlob(b, rate);
     } catch { return false; }
   }
-  playBlob(blob, rate = 1, turn = ++this.turn) {
+  playBlob(blob, rate = 1) {
     return new Promise((resolve) => {
       const el = this.el;
+      this.turn++; clearTimeout(this.timer);
+      this.now?.(false); // whoever waits for the clip this one replaces is told it is over
       if (this.url) URL.revokeObjectURL(this.url);
       this.url = URL.createObjectURL(blob);
       this.playing = true;
-      const done = (ok) => { el.onended = el.onerror = el.onpause = null; if (turn === this.turn) this.playing = false; resolve(ok); };
+      // a clip that was replaced may still report back later, and must not touch the new one
+      const done = (ok) => { if (this.now === done) { this.now = null; this.playing = false; el.onended = el.onerror = el.onpause = null; } resolve(ok); };
+      this.now = done;
       el.onended = () => done(true);
       el.onerror = () => done(false);
       el.src = this.url;
       el.preservesPitch = true; el.webkitPreservesPitch = true;
       el.defaultPlaybackRate = rate; el.playbackRate = rate;
-      el.play().then(() => { el.onpause = () => { if (!el.ended) done(false); }; }, () => done(false));
+      el.play().then(() => { if (this.now === done) el.onpause = () => { if (!el.ended) done(false); }; }, () => done(false));
     });
   }
-  stop() { this.turn++; this.playing = false; this.el.pause(); }
+  stop() { this.turn++; clearTimeout(this.timer); this.playing = false; this.el.pause(); this.now?.(false); }
 }
 
 export function audioMode(type) {

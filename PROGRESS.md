@@ -27,11 +27,11 @@ Everything in the request is built. See `MORNING.md` for how to use it.
 - [x] Whole app saved on the phone, with progress, resume, "Ready to use offline", an Update button and an Offline panel in Settings
 - [x] Guide for adding it to the Home Screen, and a check of the notch and home bar
 - [x] Offline, update and cut-off download tests in Chromium and WebKit
-- [x] Build for Cloudflare Pages, with a check for keys
+- [x] Online through Cloudflare, built from GitHub after every push, with a check for keys
+- [x] Autosave: a lesson that is cut off carries on at the same question
 
 ## Next
 
-- [ ] Get the project onto GitHub and connect Cloudflare Pages (steps in `MORNING.md`)
 - [ ] Add the real icons, and redraw Xang from `icon.svg`
 - [ ] Run the audio script on the Windows PC
 - [ ] Try it on a real iPhone

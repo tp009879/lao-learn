@@ -2,7 +2,8 @@
 import { h, icon, pic, stupa, svg, sheet } from './dom.js';
 import { app } from './store.js';
 import { art, tipCards } from './player.js';
-import { startLesson, startSkip, startPractice, PASS } from './sessions.js';
+import { startLesson, startSkip, startPractice, carryOn, doneSoFar, PASS } from './sessions.js';
+import { saved } from './saved.js';
 
 import * as G from './game.js';
 
@@ -82,7 +83,7 @@ function unitBlock(u, index, now) {
     const btn = h('button.stop', { class: `${rec ? 'done' : ''} ${here ? 'here' : ''} ${isOpen ? '' : 'locked'} ${L.quiz ? 'quiz' : ''}`, 'data-lesson': id, 'aria-label': `${L.quiz ? 'Quiz' : 'Lesson'}: ${L.title}, ${status}`, onclick: () => stopSheet(L, isOpen) },
       art1, rec && h('span.tick', icon('check')), !isOpen && h('span.tick.shut', icon('lock')));
     const label = h('span.stop-label', { class: right ? 'left' : 'right', 'aria-hidden': 'true' },
-      h('b', L.quiz ? 'Unit quiz' : L.title), here && h('em', state.done['1-1'] ? 'Up next' : 'Start here'));
+      h('b', L.quiz ? 'Unit quiz' : L.title), here && h('em', saved(sessionId(L)) ? 'Carry on' : state.done['1-1'] ? 'Up next' : 'Start here'));
     const li = h('li', { class: `stop-row ${here ? 'is-here' : ''}`, style: { top: `${pts[i][1]}px`, '--x': `${x}px` } }, btn, label);
     if (here) li.append(h('span.guide', { class: right ? 'right' : 'left', 'aria-hidden': 'true' }, art('happy')));
     stops.append(li);
@@ -102,6 +103,8 @@ function lessonPic(L) {
   return pic(w?.pic || 'speech-balloon', 'stop-pic');
 }
 
+const sessionId = (L) => `${L.quiz ? 'quiz' : 'lesson'}:${L.id}`;
+
 function stopSheet(L, isOpen) {
   const { state, course } = app;
   if (!isOpen) {
@@ -113,6 +116,7 @@ function stopSheet(L, isOpen) {
     return;
   }
   const rec = state.done[L.id];
+  const half = saved(sessionId(L));
   const words = L.quiz ? [] : L.words.map((id) => course.words.get(id));
   const s = sheet(h('div.ask.lesson-card',
     L.quiz ? stupa('ask-pic') : lessonPic(L),
@@ -120,7 +124,9 @@ function stopSheet(L, isOpen) {
     L.quiz ? h('p', `${PASS.quiz.count} questions. You can miss ${PASS.quiz.wrong}.`)
       : h('p', `${words.length} new words: ${words.map((w) => w.en.replace(/ \(.*?\)/g, '')).join(', ')}`),
     rec && !rec.skipped && h('p.hint', `Best so far: ${Math.round(rec.best * 100)}% right first time`),
-    h('button.btn', { onclick: () => { s.close(); startLesson(L.id); } }, L.quiz ? (rec ? 'Take the quiz again' : 'Go to the quiz') : rec ? 'Do it again' : 'Start lesson')), { label: L.title });
+    half && h('p.hint', `Your place is saved: ${doneSoFar(half)}.`),
+    half && h('button.btn', { onclick: () => { s.close(); carryOn(sessionId(L)); } }, 'Carry on'),
+    h('button.btn', { class: half ? 'quiet' : '', onclick: () => { s.close(); startLesson(L.id); } }, half ? 'Start over' : L.quiz ? (rec ? 'Take the quiz again' : 'Go to the quiz') : rec ? 'Do it again' : 'Start lesson')), { label: L.title });
 }
 
 export function tipSheet(u) {

@@ -27,7 +27,7 @@ function notice(o) {
     if (o.why === 'offline') return { kind: 'offline', title: o.saved ? `Download paused at ${percent(o)}%` : 'Not saved for offline use yet', text: 'It carries on by itself when you are back online.', meter: percent(o), ...again };
     return { kind: 'trouble', title: `Download stopped at ${percent(o)}%`, text: 'What arrived is kept. It will try again by itself.', meter: percent(o), ...again };
   }
-  if (o.phase === 'ready' && o.announce) return { kind: 'ready', icon: 'check', title: 'Ready to use offline', text: `Every lesson, picture ${app.audio.any ? 'and recording ' : ''}is saved on this phone.`, button: 'OK', act: () => { o.shown(); o.set(); } };
+  if (o.phase === 'ready' && o.announce) return { kind: 'ready', icon: 'check', title: 'Ready to use offline', text: `Every lesson${app.audio.any ? ', picture and recording' : ' and picture'} is saved on this phone.`, button: 'OK', act: () => { o.shown(); o.set(); } };
   return null;
 }
 
